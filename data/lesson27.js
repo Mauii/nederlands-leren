@@ -1,62 +1,62 @@
 /* Les 27 — Taal en variatie (C2). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 27, level: "C2", title: "Taal en variatie",
-  tt: "Language and variation | اللغة وتنوّعها | زبان و گوناگونی | Ziman û cûrbecûrî | زمان و جۆراوجۆری | Luqadda iyo kala duwanaanshaha | Язык и его разновидности | Мова та її різновиди | Լեզու և տարբերակներ",
+  tt: "Language and variation | اللغة وتنوّعها | زبان و گوناگونی | Ziman û cûrbecûrî | زمان و جۆراوجۆری | Luqadda iyo kala duwanaanshaha | Язык и его разновидности | Мова та її різновиди | Լեզու և տարբերակներ | Dil ve çeşitlilik",
   words: `
 # 🗺️ Varianten
-🏘️ het dialect ~ dialecten | dialect | اللهجة | گویش | zarava | شێوەزار | lahjad | диалект | діалект | բարբառ
+🏘️ het dialect ~ dialecten | dialect | اللهجة | گویش | zarava | شێوەزار | lahjad | диалект | діалект | բարբառ | lehçe, ağız
 > Mijn opa spreekt een Limburgs dialect. | My grandpa speaks a Limburg dialect.
-📏 de standaardtaal | standard language | اللغة المعيارية | زبان معیار | zimanê standard | زمانی ستاندارد | luqadda heerka ah | литературный язык | літературна мова | գրական լեզու
+📏 de standaardtaal | standard language | اللغة المعيارية | زبان معیار | zimanê standard | زمانی ستاندارد | luqadda heerka ah | литературный язык | літературна мова | գրական լեզու | standart dil
 > Op school en in de media gebruikt men de standaardtaal. | At school and in the media the standard language is used.
-🗣️ de spreektaal | spoken language, colloquial language | اللغة المحكية | زبان گفتاری | zimanê axaftinê | زمانی قسەکردن | luqadda hadalka | разговорный язык | розмовна мова | խոսակցական լեզու
+🗣️ de spreektaal | spoken language, colloquial language | اللغة المحكية | زبان گفتاری | zimanê axaftinê | زمانی قسەکردن | luqadda hadalka | разговорный язык | розмовна мова | խոսակցական լեզու | konuşma dili, günlük dil
 > In de spreektaal zeggen we vaak ie in plaats van hij. | In spoken language we often say ie instead of hij.
-✍️ de schrijftaal | written language | اللغة المكتوبة | زبان نوشتاری | zimanê nivîsandinê | زمانی نووسین | luqadda qoraalka | письменный язык | письмова мова | գրավոր լեզու
+✍️ de schrijftaal | written language | اللغة المكتوبة | زبان نوشتاری | zimanê nivîsandinê | زمانی نووسین | luqadda qoraalka | письменный язык | письмова мова | գրավոր լեզու | yazı dili
 > Schrijftaal is vaak formeel, spreektaal is vaak informeel. | Written language is often formal, spoken language often informal.
-👂 het accent ~ accenten | accent | اللكنة | لهجه | aksan | شێوەی گۆکردن | lahjad (ku dhawaaqid) | акцент | акцент | առոգանություն
+👂 het accent ~ accenten | accent | اللكنة | لهجه | aksan | شێوەی گۆکردن | lahjad (ku dhawaaqid) | акцент | акцент | առոգանություն | aksan
 > Je hoort aan zijn accent dat hij uit Antwerpen komt. | You can hear from his accent that he comes from Antwerp.
-🧭 de streek ~ streken | region, area | المنطقة | منطقه | herêm | ناوچە | gobol | местность, край | край, місцевість | տարածաշրջան
+🧭 de streek ~ streken | region, area | المنطقة | منطقه | herêm | ناوچە | gobol | местность, край | край, місцевість | տարածաշրջան | bölge, yöre
 > In elke streek klinkt het Nederlands anders. | Dutch sounds different in every region.
-🔀 de variant ~ varianten | variant, variety | الشكل، البديل | گونه | guhertoy | جۆر | nooc | вариант | варіант | տարբերակ
+🔀 de variant ~ varianten | variant, variety | الشكل، البديل | گونه | guhertoy | جۆر | nooc | вариант | варіант | տարբերակ | varyant, çeşit
 > Het Vlaams is een variant van het Nederlands. | Flemish is a variety of Dutch.
-🇧🇪 het Vlaams | Flemish (Dutch in Belgium) | الفلمنكية | فلاماندی | Flamî | فلەمەنی | Flemish | фламандский | фламандська | ֆլամանդերեն
+🇧🇪 het Vlaams | Flemish (Dutch in Belgium) | الفلمنكية | فلاماندی | Flamî | فلەمەنی | Flemish | фламандский | фламандська | ֆլամանդերեն | Flamanca (Belçika'daki Hollandaca)
 > In het Vlaams zeg je vaak gij in plaats van jij. | In Flemish you often say gij instead of jij.
-🏝️ het Fries | Frisian | الفريزية | فریزی | Frîzî | فریزی | Frisian | фризский | фризька | ֆրիզերեն
+🏝️ het Fries | Frisian | الفريزية | فریزی | Frîzî | فریزی | Frisian | фризский | фризька | ֆրիզերեն | Frizce
 > Het Fries is de tweede officiële taal van Nederland. | Frisian is the second official language of the Netherlands.
-🛹 de jongerentaal | youth slang | لغة الشباب | زبان جوانان | zimanê ciwanan | زمانی گەنجان | luqadda dhallinyarada | молодёжный сленг | молодіжний сленг | երիտասարդական ժարգոն
+🛹 de jongerentaal | youth slang | لغة الشباب | زبان جوانان | zimanê ciwanan | زمانی گەنجان | luqadda dhallinyarada | молодёжный сленг | молодіжний сленг | երիտասարդական ժարգոն | gençlerin argosu
 > In jongerentaal hoor je veel Engelse en Arabische woorden. | In youth slang you hear many English and Arabic words.
 # 🔤 Taal en woorden
-🤱 de moedertaal ~ moedertalen | mother tongue | اللغة الأم | زبان مادری | zimanê dayikê | زمانی دایک | afka hooyo | родной язык | рідна мова | մայրենի լեզու
+🤱 de moedertaal ~ moedertalen | mother tongue | اللغة الأم | زبان مادری | zimanê dayikê | زمانی دایک | afka hooyo | родной язык | рідна мова | մայրենի լեզու | ana dil
 > Mijn moedertaal is Tigrinya, maar ik spreek ook Arabisch. | My mother tongue is Tigrinya, but I also speak Arabic.
-🧳 het leenwoord ~ leenwoorden | loanword | الكلمة الدخيلة | واژهٔ قرضی | peyva deynkirî | وشەی خوازراو | erey amaah ah | заимствованное слово | запозичене слово | փոխառյալ բառ
+🧳 het leenwoord ~ leenwoorden | loanword | الكلمة الدخيلة | واژهٔ قرضی | peyva deynkirî | وشەی خوازراو | erey amaah ah | заимствованное слово | запозичене слово | փոխառյալ բառ | alıntı kelime
 > Computer en weekend zijn leenwoorden uit het Engels. | Computer and weekend are loanwords from English.
-🔡 de spelling | spelling | الإملاء | املا | rastnivîs | ڕێنووس | higaad | орфография | правопис | ուղղագրություն
+🔡 de spelling | spelling | الإملاء | املا | rastnivîs | ڕێنووس | higaad | орфография | правопис | ուղղագրություն | yazım, imla
 > De Nederlandse spelling is in Nederland en België hetzelfde. | Dutch spelling is the same in the Netherlands and Belgium.
 # 📏 Eigenschappen
-🌐 meertalig | multilingual | متعدّد اللغات | چندزبانه | pirzimanî | فرەزمان | luqado badan | многоязычный | багатомовний | բազմալեզու
+🌐 meertalig | multilingual | متعدّد اللغات | چندزبانه | pirzimanî | فرەزمان | luqado badan | многоязычный | багатомовний | բազմալեզու | çok dilli
 > Veel kinderen van nieuwkomers groeien meertalig op. | Many children of newcomers grow up multilingual.
-↔️ tweetalig | bilingual | ثنائي اللغة | دوزبانه | duzimanî | دووزمانە | laba luqadood | двуязычный | двомовний | երկլեզու
+↔️ tweetalig | bilingual | ثنائي اللغة | دوزبانه | duzimanî | دووزمانە | laba luqadood | двуязычный | двомовний | երկլեզու | iki dilli
 > Brussel is officieel tweetalig: Frans en Nederlands. | Brussels is officially bilingual: French and Dutch.
-📍 regionaal | regional | إقليمي | منطقه‌ای | herêmî | ناوچەیی | gobol ahaan | региональный | регіональний | տարածաշրջանային
+📍 regionaal | regional | إقليمي | منطقه‌ای | herêmî | ناوچەیی | gobol ahaan | региональный | регіональний | տարածաշրջանային | bölgesel
 > Er is veel regionale variatie in de uitspraak. | There is a lot of regional variation in pronunciation.
-🔊 verstaanbaar | intelligible, easy to understand | مفهوم | قابل فهم | têgihîştbar | تێگەیشتراو | la fahmi karo | понятный, внятный | зрозумілий | հասկանալի
+🔊 verstaanbaar | intelligible, easy to understand | مفهوم | قابل فهم | têgihîştbar | تێگەیشتراو | la fahmi karo | понятный, внятный | зрозумілий | հասկանալի | anlaşılır
 > Spreek langzaam, dan ben je beter verstaanbaar. | Speak slowly, then you are easier to understand.
-📻 ouderwets | old-fashioned | قديم الطراز | قدیمی | kevneperest | کۆن | duug ah | старомодный | старомодний | հնաոճ
+📻 ouderwets | old-fashioned | قديم الطراز | قدیمی | kevneperest | کۆن | duug ah | старомодный | старомодний | հնաոճ | eski moda
 > Dat woord is een beetje ouderwets. | That word is a bit old-fashioned.
 # 🔁 Werkwoorden
-👂 verstaan | to understand (hear clearly) | يفهم (ما يُسمع) | فهمیدن (شنیدن) | fêm kirin (bihîstin) | تێگەیشتن (بیستن) | fahmid (maqal) | понимать (на слух) | розуміти (на слух) | լսելով հասկանալ
+👂 verstaan | to understand (hear clearly) | يفهم (ما يُسمع) | فهمیدن (شنیدن) | fêm kirin (bihîstin) | تێگەیشتن (بیستن) | fahmid (maqal) | понимать (на слух) | розуміти (на слух) | լսելով հասկանալ | anlamak (net duymak)
 > Ik versta je niet, het is hier te druk. | I can't hear you, it's too busy here.
-🌈 variëren | to vary | يتنوّع | متغیر بودن | cuda bûn | جیاواز بوون | kala duwanaansho | варьироваться | варіювати | տարբերվել
+🌈 variëren | to vary | يتنوّع | متغیر بودن | cuda bûn | جیاواز بوون | kala duwanaansho | варьироваться | варіювати | տարբերվել | değişmek, farklılık göstermek
 > De prijzen variëren per streek. | Prices vary by region.
-👄 uitspreken | to pronounce | ينطق | تلفظ کردن | bilêv kirin | گۆکردن | ku dhawaaqid | произносить | вимовляти | արտասանել
+👄 uitspreken | to pronounce | ينطق | تلفظ کردن | bilêv kirin | گۆکردن | ku dhawaaqid | произносить | вимовляти | արտասանել | telaffuz etmek
 > Hoe spreek je dit woord uit? | How do you pronounce this word?
-📥 ontlenen | to borrow (words, ideas) | يقتبس، يستعير | وام گرفتن (واژه) | deyn kirin (peyv) | خوازتن (وشە) | amaahasho (erayo) | заимствовать | запозичувати | փոխառել
+📥 ontlenen | to borrow (words, ideas) | يقتبس، يستعير | وام گرفتن (واژه) | deyn kirin (peyv) | خوازتن (وشە) | amaahasho (erayo) | заимствовать | запозичувати | փոխառել | (kelime, fikir) ödünç almak
 > Het Nederlands heeft veel woorden aan het Frans ontleend. | Dutch has borrowed many words from French.
-🦎 zich aanpassen | to adapt (oneself) | يتكيّف | خود را وفق دادن | xwe guncandin | خۆگونجاندن | la qabsasho | приспосабливаться | пристосовуватися | հարմարվել
+🦎 zich aanpassen | to adapt (oneself) | يتكيّف | خود را وفق دادن | xwe guncandin | خۆگونجاندن | la qabsasho | приспосабливаться | пристосовуватися | հարմարվել | uyum sağlamak
 > Kinderen passen zich snel aan een nieuwe taal aan. | Children adapt quickly to a new language.
-🔄 wisselen | to switch, to change | يبدّل | عوض کردن | guhertin | گۆڕین | beddelid | менять, переключаться | змінювати, перемикатися | փոխել
+🔄 wisselen | to switch, to change | يبدّل | عوض کردن | guhertin | گۆڕین | beddelid | менять, переключаться | змінювати, перемикатися | փոխել | değiştirmek, geçiş yapmak
 > Thuis wisselen we vaak tussen Dari en Nederlands. | At home we often switch between Dari and Dutch.
-🔠 spellen | to spell | يتهجّى | هجی کردن | herf bi herf gotin | پیت بە پیت گوتن | higgaadin | писать по буквам | писати по літерах | տառերով ասել
+🔠 spellen | to spell | يتهجّى | هجی کردن | herf bi herf gotin | پیت بە پیت گوتن | higgaadin | писать по буквам | писати по літерах | տառերով ասել | hecelemek
 > Kunt u uw achternaam even spellen? | Could you spell your surname, please?
 `,
   grammar: [

@@ -1,62 +1,62 @@
 /* Les 24 — Recht, beleid en samenleving (C1). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 24, level: "C1", title: "Recht, beleid en samenleving",
-  tt: "Law, policy and society | القانون والسياسات والمجتمع | حقوق، سیاست و جامعه | Qanûn, siyaset û civak | یاسا، سیاسەت و کۆمەڵگا | Sharciga, siyaasadda iyo bulshada | Право, политика и общество | Право, політика і суспільство | Իրավունք, քաղաքականություն և հասարակություն",
+  tt: "Law, policy and society | القانون والسياسات والمجتمع | حقوق، سیاست و جامعه | Qanûn, siyaset û civak | یاسا، سیاسەت و کۆمەڵگا | Sharciga, siyaasadda iyo bulshada | Право, политика и общество | Право, політика і суспільство | Իրավունք, քաղաքականություն և հասարակություն | Hukuk, politika ve toplum",
   words: `
 # ⚖️ Recht
-📕 de wet ~ wetten | law (statute) | القانون | قانون | qanûn | یاسا | sharci | закон | закон | օրենք
+📕 de wet ~ wetten | law (statute) | القانون | قانون | qanûn | یاسا | sharci | закон | закон | օրենք | kanun, yasa
 > Iedereen moet zich aan de wet houden. | Everyone has to obey the law.
-📘 de grondwet ~ grondwetten | constitution | الدستور | قانون اساسی | destûr | دەستوور | dastuur | конституция | конституція | սահմանադրություն
+📘 de grondwet ~ grondwetten | constitution | الدستور | قانون اساسی | destûr | دەستوور | dastuur | конституция | конституція | սահմանադրություն | anayasa
 > Artikel 1 van de grondwet verbiedt discriminatie. | Article 1 of the constitution prohibits discrimination.
-🧑‍⚖️ de rechter ~ rechters | judge | القاضي | قاضی | dadger | دادوەر | garsoore | судья | суддя | դատավոր
+🧑‍⚖️ de rechter ~ rechters | judge | القاضي | قاضی | dadger | دادوەر | garsoore | судья | суддя | դատավոր | hâkim, yargıç
 > De rechter besliste dat de huurder mocht blijven. | The judge decided that the tenant could stay.
-🏛️ de rechtbank ~ rechtbanken | court (of law) | المحكمة | دادگاه | dadgeh | دادگا | maxkamad | суд | суд | դատարան
+🏛️ de rechtbank ~ rechtbanken | court (of law) | المحكمة | دادگاه | dadgeh | دادگا | maxkamad | суд | суд | դատարան | mahkeme
 > De zaak komt volgende maand voor de rechtbank. | The case comes before the court next month.
-💼 de advocaat ~ advocaten | lawyer | المحامي | وکیل | parêzer | پارێزەر | qareen | адвокат | адвокат | փաստաբան
+💼 de advocaat ~ advocaten | lawyer | المحامي | وکیل | parêzer | پارێزەر | qareen | адвокат | адвокат | փաստաբան | avukat
 > Als asielzoeker heb je recht op een gratis advocaat. | As an asylum seeker you are entitled to a free lawyer.
-📂 de procedure ~ procedures | procedure | الإجراء | روال، رویه | prosedûr | ڕێکار | habraac | процедура | процедура | ընթացակարգ
+📂 de procedure ~ procedures | procedure | الإجراء | روال، رویه | prosedûr | ڕێکار | habraac | процедура | процедура | ընթացակարգ | prosedür, işlem
 > De procedure kan maanden duren. | The procedure can take months.
-🛂 de asielaanvraag ~ asielaanvragen | asylum application | طلب اللجوء | درخواست پناهندگی | daxwaza penaberiyê | داواکاری پەنابەری | codsiga magangalyo | заявление о предоставлении убежища | заява про надання притулку | ապաստանի դիմում
+🛂 de asielaanvraag ~ asielaanvragen | asylum application | طلب اللجوء | درخواست پناهندگی | daxwaza penaberiyê | داواکاری پەنابەری | codsiga magangalyo | заявление о предоставлении убежища | заява про надання притулку | ապաստանի դիմում | sığınma başvurusu
 > Na de asielaanvraag volgt een gesprek met de IND. | After the asylum application there is an interview with the IND.
-🪪 de naturalisatie | naturalisation | التجنّس | گرفتن تابعیت | welatîbûn | وەرگرتنی ڕەگەزنامە | dhalasho qaadasho | натурализация | натуралізація | քաղաքացիություն ստանալը
+🪪 de naturalisatie | naturalisation | التجنّس | گرفتن تابعیت | welatîbûn | وەرگرتنی ڕەگەزنامە | dhalasho qaadasho | натурализация | натуралізація | քաղաքացիություն ստանալը | vatandaşlığa alınma
 > Voor naturalisatie moet je minstens vijf jaar in Nederland wonen. | For naturalisation you must have lived in the Netherlands for at least five years.
 # 🏛️ Samenleving
-📜 het beleid | policy | السياسة (الإجراءات) | سیاست، خط‌مشی | siyaset | سیاسەت | siyaasad | политика (курс) | політика (курс) | քաղաքականություն
+📜 het beleid | policy | السياسة (الإجراءات) | سیاست، خط‌مشی | siyaset | سیاسەت | siyaasad | политика (курс) | політика (курс) | քաղաքականություն | politika (kamu politikası)
 > Het nieuwe beleid moet de wachttijden verkorten. | The new policy is meant to shorten waiting times.
-🏢 de overheid ~ overheden | government, the authorities | الحكومة، السلطات | دولت، مقامات | hikûmet, rayedarî | حکومەت، دەسەڵات | dowladda | государство, власти | держава, влада | պետություն, իշխանություններ
+🏢 de overheid ~ overheden | government, the authorities | الحكومة، السلطات | دولت، مقامات | hikûmet, rayedarî | حکومەت، دەسەڵات | dowladda | государство, власти | держава, влада | պետություն, իշխանություններ | devlet, yetkililer
 > De overheid betaalt een deel van de kosten. | The government pays part of the costs.
-👥 de burger ~ burgers | citizen | المواطن | شهروند | welatî | هاووڵاتی | muwaadin | гражданин | громадянин | քաղաքացի
+👥 de burger ~ burgers | citizen | المواطن | شهروند | welatî | هاووڵاتی | muwaadin | гражданин | громадянин | քաղաքացի | vatandaş
 > Alle burgers hebben dezelfde rechten en plichten. | All citizens have the same rights and duties.
-🌍 de samenleving ~ samenlevingen | society | المجتمع | جامعه | civak | کۆمەڵگا | bulshada | общество | суспільство | հասարակություն
+🌍 de samenleving ~ samenlevingen | society | المجتمع | جامعه | civak | کۆمەڵگا | bulshada | общество | суспільство | հասարակություն | toplum
 > Taal is de sleutel tot deelname aan de samenleving. | Language is the key to participation in society.
-🗳️ de democratie ~ democratieën | democracy | الديمقراطية | دموکراسی | demokrasî | دیموکراسی | dimuqraadiyad | демократия | демократія | ժողովրդավարություն
+🗳️ de democratie ~ democratieën | democracy | الديمقراطية | دموکراسی | demokrasî | دیموکراسی | dimuqraadiyad | демократия | демократія | ժողովրդավարություն | demokrasi
 > In een democratie kiezen de burgers hun vertegenwoordigers. | In a democracy citizens choose their representatives.
-🕊️ de vrijheid ~ vrijheden | freedom | الحرّية | آزادی | azadî | ئازادی | xorriyad | свобода | свобода | ազատություն
+🕊️ de vrijheid ~ vrijheden | freedom | الحرّية | آزادی | azadî | ئازادی | xorriyad | свобода | свобода | ազատություն | özgürlük
 > De vrijheid van meningsuiting is een grondrecht. | Freedom of expression is a fundamental right.
-🟰 de gelijkheid | equality | المساواة | برابری | wekhevî | یەکسانی | sinnaan | равенство | рівність | հավասարություն
+🟰 de gelijkheid | equality | المساواة | برابری | wekhevî | یەکسانی | sinnaan | равенство | рівність | հավասարություն | eşitlik
 > Gelijkheid tussen mannen en vrouwen staat in de wet. | Equality between men and women is laid down in law.
-🚫 de discriminatie | discrimination | التمييز | تبعیض | cudakarî | جیاکاری | takoor | дискриминация | дискримінація | խտրականություն
+🚫 de discriminatie | discrimination | التمييز | تبعیض | cudakarî | جیاکاری | takoor | дискриминация | дискримінація | խտրականություն | ayrımcılık
 > Discriminatie op de arbeidsmarkt is helaas nog steeds een probleem. | Discrimination in the labour market is unfortunately still a problem.
 # 📏 Eigenschappen
-🚔 strafbaar | punishable, a criminal offence | يعاقب عليه القانون | قابل مجازات | cezayî | سزادار | ciqaab leh | наказуемый | караний | պատժելի
+🚔 strafbaar | punishable, a criminal offence | يعاقب عليه القانون | قابل مجازات | cezayî | سزادار | ciqaab leh | наказуемый | караний | պատժելի | cezalandırılabilir, suç sayılan
 > Discrimineren is strafbaar. | Discrimination is a criminal offence.
-📏 wettelijk | legal, statutory | قانوني | قانونی | qanûnî | یاسایی | sharci ah | установленный законом | передбачений законом | օրինական
+📏 wettelijk | legal, statutory | قانوني | قانونی | qanûnî | یاسایی | sharci ah | установленный законом | передбачений законом | օրինական | yasal
 > Wat is het wettelijk minimumloon? | What is the statutory minimum wage?
-⛔ illegaal | illegal | غير قانوني | غیرقانونی | neqanûnî | نایاسایی | sharci darro | незаконный | незаконний | անօրինական
+⛔ illegaal | illegal | غير قانوني | غیرقانونی | neqanûnî | نایاسایی | sharci darro | незаконный | незаконний | անօրինական | yasa dışı
 > Zonder vergunning is het illegaal om hier te bouwen. | Without a permit it is illegal to build here.
 # 🔁 Werkwoorden
-🙅 discrimineren | to discriminate | يميّز ضدّ | تبعیض قائل شدن | cudakarî kirin | جیاکاری کردن | takoorid | дискриминировать | дискримінувати | խտրականություն դնել
+🙅 discrimineren | to discriminate | يميّز ضدّ | تبعیض قائل شدن | cudakarî kirin | جیاکاری کردن | takoorid | дискриминировать | дискримінувати | խտրականություն դնել | ayrımcılık yapmak
 > Een werkgever mag niet discrimineren op afkomst of geloof. | An employer may not discriminate on the basis of origin or religion.
-📏 naleven | to comply with, to observe | يلتزم بـ | رعایت کردن | pêk anîn | پابەندبوون | u hoggaansamid | соблюдать | дотримуватися | պահպանել
+📏 naleven | to comply with, to observe | يلتزم بـ | رعایت کردن | pêk anîn | پابەندبوون | u hoggaansamid | соблюдать | дотримуватися | պահպանել | (kurallara) uymak
 > Iedereen moet de regels naleven. | Everyone must comply with the rules.
-👮 handhaven | to enforce; to maintain | يطبّق؛ يحافظ على | اجرا کردن؛ حفظ کردن | bicîh kirin; parastin | جێبەجێکردن؛ پاراستن | dhaqan gelin; ilaalin | обеспечивать соблюдение; поддерживать | забезпечувати дотримання; підтримувати | կիրառել; պահպանել
+👮 handhaven | to enforce; to maintain | يطبّق؛ يحافظ على | اجرا کردن؛ حفظ کردن | bicîh kirin; parastin | جێبەجێکردن؛ پاراستن | dhaqan gelin; ilaalin | обеспечивать соблюдение; поддерживать | забезпечувати дотримання; підтримувати | կիրառել; պահպանել | (yasayı) uygulamak; sürdürmek, korumak
 > De politie handhaaft de openbare orde. | The police maintain public order.
-🎁 toekennen | to grant, to award | يمنح | اعطا کردن | dan | پێبەخشین | siin | предоставлять, присуждать | надавати, присуджувати | շնորհել
+🎁 toekennen | to grant, to award | يمنح | اعطا کردن | dan | پێبەخشین | siin | предоставлять, присуждать | надавати, присуджувати | շնորհել | (hak, ödül) vermek, tanımak
 > Mijn uitkering is toegekend. | My benefit has been granted.
-✋ afwijzen | to reject, to turn down | يرفض | رد کردن | red kirin | ڕەتکردنەوە | diidid | отклонять | відхиляти | մերժել
+✋ afwijzen | to reject, to turn down | يرفض | رد کردن | red kirin | ڕەتکردنەوە | diidid | отклонять | відхиляти | մերժել | reddetmek
 > Zijn aanvraag werd afgewezen, maar hij ging in beroep. | His application was rejected, but he appealed.
-↩️ intrekken | to withdraw, to revoke; to move in | يسحب، يلغي؛ ينتقل للسكن | پس گرفتن، لغو کردن؛ نقل مکان کردن | vekişandin, betal kirin; bi cih bûn | کشاندنەوە، هەڵوەشاندنەوە؛ گواستنەوە | dib u celin; u guurid | отзывать; въезжать | відкликати; в'їжджати | հետ կանչել; տեղափոխվել
+↩️ intrekken | to withdraw, to revoke; to move in | يسحب، يلغي؛ ينتقل للسكن | پس گرفتن، لغو کردن؛ نقل مکان کردن | vekişandin, betal kirin; bi cih bûn | کشاندنەوە، هەڵوەشاندنەوە؛ گواستنەوە | dib u celin; u guurid | отзывать; въезжать | відкликати; в'їжджати | հետ կանչել; տեղափոխվել | geri çekmek, iptal etmek; (birinin yanına) taşınmak
 > De vergunning kan worden ingetrokken. | The permit can be revoked.
 `,
   grammar: [

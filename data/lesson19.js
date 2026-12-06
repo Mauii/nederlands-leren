@@ -1,61 +1,61 @@
 /* Les 19 — Studeren in het hoger onderwijs (B2). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 19, level: "B2", title: "Studeren in het hoger onderwijs",
-  tt: "Studying in higher education | الدراسة في التعليم العالي | تحصیل در آموزش عالی | Xwendina bilind | خوێندنی باڵا | Waxbarashada sare | Учёба в высшем учебном заведении | Навчання у вищій школі | Ուսում բարձրագույն կրթությունում",
+  tt: "Studying in higher education | الدراسة في التعليم العالي | تحصیل در آموزش عالی | Xwendina bilind | خوێندنی باڵا | Waxbarashada sare | Учёба в высшем учебном заведении | Навчання у вищій школі | Ուսում բարձրագույն կրթությունում | Yükseköğretimde okumak",
   words: `
 # 🎓 Hoger onderwijs
-🎓 het hoger onderwijs | higher education | التعليم العالي | آموزش عالی | xwendina bilind | خوێندنی باڵا | waxbarashada sare | высшее образование | вища освіта | բարձրագույն կրթություն
+🎓 het hoger onderwijs | higher education | التعليم العالي | آموزش عالی | xwendina bilind | خوێندنی باڵا | waxbarashada sare | высшее образование | вища освіта | բարձրագույն կրթություն | yükseköğretim
 > Steeds meer statushouders willen in het hoger onderwijs studeren. | More and more refugees want to study in higher education.
-🏫 de hogeschool ~ hogescholen | university of applied sciences | معهد التعليم العالي التطبيقي | دانشکدهٔ علوم کاربردی | zanîngeha zanistên sepandî | پەیمانگای باڵا | kulliyadda cilmiga la dabaqo | вуз прикладных наук | заклад прикладних наук | կիրառական գիտությունների համալսարան
+🏫 de hogeschool ~ hogescholen | university of applied sciences | معهد التعليم العالي التطبيقي | دانشکدهٔ علوم کاربردی | zanîngeha zanistên sepandî | پەیمانگای باڵا | kulliyadda cilmiga la dabaqo | вуз прикладных наук | заклад прикладних наук | կիրառական գիտությունների համալսարան | uygulamalı bilimler yüksekokulu
 > Ze studeert verpleegkunde aan de hogeschool. | She studies nursing at the university of applied sciences.
-🏛️ de faculteit ~ faculteiten | faculty | الكلية | دانشکده | fakulte | کۆلیژ | kulliyad | факультет | факультет | ֆակուլտետ
+🏛️ de faculteit ~ faculteiten | faculty | الكلية | دانشکده | fakulte | کۆلیژ | kulliyad | факультет | факультет | ֆակուլտետ | fakülte
 > De faculteit Rechten ligt in het centrum. | The Faculty of Law is in the centre.
-🎓 de bachelor ~ bachelors | bachelor's (degree) | البكالوريوس | کارشناسی | lîsans | بەکالۆریۆس | shahaadada koowaad | бакалавриат | бакалаврат | բակալավր
+🎓 de bachelor ~ bachelors | bachelor's (degree) | البكالوريوس | کارشناسی | lîsans | بەکالۆریۆس | shahaadada koowaad | бакалавриат | бакалаврат | բակալավր | lisans (bachelor)
 > Een bachelor duurt meestal drie of vier jaar. | A bachelor's usually takes three or four years.
-🎓 de master ~ masters | master's (degree) | الماجستير | کارشناسی ارشد | master | ماستەر | shahaadada labaad | магистратура | магістратура | մագիստրատուրա
+🎓 de master ~ masters | master's (degree) | الماجستير | کارشناسی ارشد | master | ماستەر | shahaadada labaad | магистратура | магістратура | մագիստրատուրա | yüksek lisans (master)
 > Na mijn bachelor wil ik een master doen. | After my bachelor's I want to do a master's.
-🧑‍🏫 het college ~ colleges | lecture | المحاضرة | کلاس درس (دانشگاه) | ders (zanîngeh) | وانەی زانکۆ | muxaadaro | лекция | лекція | դասախոսություն
+🧑‍🏫 het college ~ colleges | lecture | المحاضرة | کلاس درس (دانشگاه) | ders (zanîngeh) | وانەی زانکۆ | muxaadaro | лекция | лекція | դասախոսություն | ders (üniversitede), konferans
 > Het college begint om kwart over negen. | The lecture begins at a quarter past nine.
-📝 het tentamen ~ tentamens | (university) exam | الامتحان الجامعي | امتحان دانشگاه | îmtîhana zanîngehê | تاقیکردنەوەی زانکۆ | imtixaanka jaamacadda | экзамен (в вузе) | іспит (у виші) | քննություն (բուհում)
+📝 het tentamen ~ tentamens | (university) exam | الامتحان الجامعي | امتحان دانشگاه | îmtîhana zanîngehê | تاقیکردنەوەی زانکۆ | imtixaanka jaamacadda | экзамен (в вузе) | іспит (у виші) | քննություն (բուհում) | (üniversite) sınavı
 > Volgende week heb ik drie tentamens. | Next week I have three exams.
-📚 de scriptie ~ scripties | thesis, dissertation | الأطروحة | پایان‌نامه | teza | نامەی دەرچوون | qoraal cilmiyeed | дипломная работа | дипломна робота | ավարտական աշխատանք
+📚 de scriptie ~ scripties | thesis, dissertation | الأطروحة | پایان‌نامه | teza | نامەی دەرچوون | qoraal cilmiyeed | дипломная работа | дипломна робота | ավարտական աշխատանք | tez, bitirme tezi
 > Ik schrijf mijn scriptie over migratie. | I am writing my thesis on migration.
-🔢 het studiepunt ~ studiepunten | credit (ECTS) | الوحدة الدراسية | واحد درسی | xala xwendinê | خاڵی خوێندن | dhibcaha waxbarashada | кредит (ECTS) | кредит (ECTS) | կրեդիտ
+🔢 het studiepunt ~ studiepunten | credit (ECTS) | الوحدة الدراسية | واحد درسی | xala xwendinê | خاڵی خوێندن | dhibcaha waxbarashada | кредит (ECTS) | кредит (ECTS) | կրեդիտ | kredi (AKTS)
 > Een jaar is zestig studiepunten. | A year is sixty credits.
-💶 de studiefinanciering | student finance | منحة الدراسة | کمک‌هزینهٔ تحصیلی | fînansekirina xwendinê | دارایی خوێندن | maalgelinta waxbarashada | студенческое финансирование | студентське фінансування | ուսանողական ֆինանսավորում
+💶 de studiefinanciering | student finance | منحة الدراسة | کمک‌هزینهٔ تحصیلی | fînansekirina xwendinê | دارایی خوێندن | maalgelinta waxbarashada | студенческое финансирование | студентське фінансування | ուսանողական ֆինանսավորում | öğrenim kredisi, öğrenci desteği
 > Via DUO kun je studiefinanciering aanvragen. | You can apply for student finance through DUO.
-🧾 het collegegeld | tuition fees | الرسوم الدراسية | شهریه | heqê xwendinê | کرێی خوێندن | lacagta waxbarashada | плата за обучение | плата за навчання | ուսման վարձ
+🧾 het collegegeld | tuition fees | الرسوم الدراسية | شهریه | heqê xwendinê | کرێی خوێندن | lacagta waxbarashada | плата за обучение | плата за навчання | ուսման վարձ | öğrenim ücreti, harç
 > Het collegegeld wordt elk jaar betaald. | Tuition fees are paid every year.
-⏰ de deadline ~ deadlines | deadline | الموعد النهائي | مهلت | dawiya demê | دوا ماوە | waqtiga kama dambaysta | крайний срок | крайній термін | վերջնաժամկետ
+⏰ de deadline ~ deadlines | deadline | الموعد النهائي | مهلت | dawiya demê | دوا ماوە | waqtiga kama dambaysta | крайний срок | крайній термін | վերջնաժամկետ | son teslim tarihi
 > De deadline voor de opdracht is vrijdag. | The deadline for the assignment is Friday.
-🗓️ het rooster ~ roosters | timetable, schedule | الجدول | برنامهٔ زمانی | bername | خشتە | jadwal | расписание | розклад | դասացուցակ
+🗓️ het rooster ~ roosters | timetable, schedule | الجدول | برنامهٔ زمانی | bername | خشتە | jadwal | расписание | розклад | դասացուցակ | ders programı
 > Kijk op het rooster wanneer je les hebt. | Check the timetable to see when you have class.
-🚪 de toelating | admission | القبول | پذیرش | qebûlkirin | وەرگرتن | ogolaansho | приём, зачисление | вступ, зарахування | ընդունելություն
+🚪 de toelating | admission | القبول | پذیرش | qebûlkirin | وەرگرتن | ogolaansho | приём, зачисление | вступ, зарахування | ընդունելություն | kabul (okula)
 > Voor de toelating heb je een diploma en een taalbewijs nodig. | For admission you need a diploma and proof of language.
-🏅 de erkenning ~ erkenningen | recognition | الاعتراف | به رسمیت شناختن | nasandin | دانپێدانان | aqoonsi | признание | визнання | ճանաչում
+🏅 de erkenning ~ erkenningen | recognition | الاعتراف | به رسمیت شناختن | nasandin | دانپێدانان | aqoonsi | признание | визнання | ճանաչում | tanınma, denklik
 > Ik heb erkenning van mijn diploma aangevraagd. | I have applied for recognition of my diploma.
-✏️ de aantekening ~ aantekeningen | note | الملاحظة | یادداشت | nîşe | تێبینی | qoraal | заметка, конспект | нотатка, конспект | նշում
+✏️ de aantekening ~ aantekeningen | note | الملاحظة | یادداشت | nîşe | تێبینی | qoraal | заметка, конспект | нотатка, конспект | նշում | not (alınan not)
 > Tijdens het college maak ik aantekeningen. | During the lecture I take notes.
-📜 de vooropleiding ~ vooropleidingen | previous education | التعليم السابق | تحصیلات قبلی | xwendina berê | خوێندنی پێشوو | waxbarashadii hore | предыдущее образование | попередня освіта | նախնական կրթություն
+📜 de vooropleiding ~ vooropleidingen | previous education | التعليم السابق | تحصیلات قبلی | xwendina berê | خوێندنی پێشوو | waxbarashadii hore | предыдущее образование | попередня освіта | նախնական կրթություն | önceki eğitim
 > Welke vooropleiding heb je nodig voor deze studie? | What previous education do you need for this course?
 # 📏 Eigenschappen
-📌 verplicht | compulsory, obligatory | إلزامي | اجباری | mecbûrî | ناچاری | qasab | обязательный | обов'язковий | պարտադիր
+📌 verplicht | compulsory, obligatory | إلزامي | اجباری | mecbûrî | ناچاری | qasab | обязательный | обов'язковий | պարտադիր | zorunlu
 > De werkgroepen zijn verplicht. | The seminars are compulsory.
-🧭 zelfstandig | independent(ly) | مستقلّ | مستقل | serbixwe | سەربەخۆ | madax-bannaan | самостоятельный | самостійний | ինքնուրույն
+🧭 zelfstandig | independent(ly) | مستقلّ | مستقل | serbixwe | سەربەخۆ | madax-bannaan | самостоятельный | самостійний | ինքնուրույն | bağımsız, kendi başına
 > Aan de universiteit moet je zelfstandig werken. | At university you have to work independently.
 # 🔁 Werkwoorden
-🎉 afstuderen | to graduate | يتخرّج | فارغ‌التحصیل شدن | mezûn bûn | دەرچوون لە زانکۆ | ka qalinjebin | окончить вуз | закінчити виш | ավարտել (բուհը)
+🎉 afstuderen | to graduate | يتخرّج | فارغ‌التحصیل شدن | mezûn bûn | دەرچوون لە زانکۆ | ka qalinjebin | окончить вуз | закінчити виш | ավարտել (բուհը) | mezun olmak
 > Hij is vorig jaar afgestudeerd als ingenieur. | He graduated as an engineer last year.
-📥 inleveren | to hand in | يسلّم | تحویل دادن | radest kirin | ڕادەستکردن | gudbin | сдавать | здавати | հանձնել
+📥 inleveren | to hand in | يسلّم | تحویل دادن | radest kirin | ڕادەستکردن | gudbin | сдавать | здавати | հանձնել | teslim etmek
 > Je moet je essay voor vrijdag inleveren. | You must hand in your essay before Friday.
-📋 samenvatten | to summarise | يلخّص | خلاصه کردن | kurte kirin | پوختەکردن | soo koobid | резюмировать | підсумовувати | ամփոփել
+📋 samenvatten | to summarise | يلخّص | خلاصه کردن | kurte kirin | پوختەکردن | soo koobid | резюмировать | підсумовувати | ամփոփել | özetlemek
 > Kun je de tekst in vijf zinnen samenvatten? | Can you summarise the text in five sentences?
-🖊️ zich aanmelden | to register, to sign up | يسجّل | ثبت‌نام کردن | xwe tomar kirin | خۆتۆمارکردن | isku diiwaangelin | записываться | реєструватися | գրանցվել
+🖊️ zich aanmelden | to register, to sign up | يسجّل | ثبت‌نام کردن | xwe tomar kirin | خۆتۆمارکردن | isku diiwaangelin | записываться | реєструватися | գրանցվել | kaydolmak, başvurmak
 > Je moet je voor 1 mei aanmelden. | You must register before 1 May.
-✅ erkennen | to recognise, to acknowledge | يعترف بـ | به رسمیت شناختن | nas kirin | دانپێدانان | aqoonsasho | признавать | визнавати | ճանաչել
+✅ erkennen | to recognise, to acknowledge | يعترف بـ | به رسمیت شناختن | nas kirin | دانپێدانان | aqoonsasho | признавать | визнавати | ճանաչել | tanımak (resmî olarak), kabul etmek
 > Niet alle buitenlandse diploma's worden erkend. | Not all foreign diplomas are recognised.
-🧑‍🏫 begeleiden | to supervise, to guide | يشرف على | راهنمایی کردن | rêberî kirin | ڕێنمایی کردن | hagid | сопровождать, руководить | супроводжувати, керувати | ղեկավարել, ուղեկցել
+🧑‍🏫 begeleiden | to supervise, to guide | يشرف على | راهنمایی کردن | rêberî kirin | ڕێنمایی کردن | hagid | сопровождать, руководить | супроводжувати, керувати | ղեկավարել, ուղեկցել | rehberlik etmek, danışmanlık yapmak
 > Een docent begeleidt mij bij mijn scriptie. | A lecturer supervises my thesis.
 `,
   grammar: [

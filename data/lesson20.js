@@ -1,62 +1,62 @@
 /* Les 20 — Op het werk: overleg en vergaderen (B2). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 20, level: "B2", title: "Op het werk: overleg en vergaderen",
-  tt: "At work: consulting and meetings | في العمل: التشاور والاجتماعات | در محل کار: مشورت و جلسه | Li kar: şêwr û civîn | لە کار: ڕاوێژ و کۆبوونەوە | Shaqada: wadatashi iyo shirar | На работе: совещания и обсуждения | На роботі: наради та обговорення | Աշխատանքում՝ խորհրդակցություններ և ժողովներ",
+  tt: "At work: consulting and meetings | في العمل: التشاور والاجتماعات | در محل کار: مشورت و جلسه | Li kar: şêwr û civîn | لە کار: ڕاوێژ و کۆبوونەوە | Shaqada: wadatashi iyo shirar | На работе: совещания и обсуждения | На роботі: наради та обговорення | Աշխատանքում՝ խորհրդակցություններ և ժողովներ | İşte: görüşme ve toplantılar",
   words: `
 # 🗂️ Vergaderen
-🗣️ het overleg | consultation, meeting | التشاور | مشورت، جلسه | şêwr | ڕاوێژ | wadatashi | совещание, обсуждение | нарада, обговорення | խորհրդակցություն
+🗣️ het overleg | consultation, meeting | التشاور | مشورت، جلسه | şêwr | ڕاوێژ | wadatashi | совещание, обсуждение | нарада, обговорення | խորհրդակցություն | görüşme, toplantı
 > Elke maandag hebben we teamoverleg. | Every Monday we have a team meeting.
-📋 de agenda ~ agenda's | agenda; diary | جدول الأعمال؛ المفكّرة | دستور جلسه؛ سررسید | rojev; ajenda | بەرنامەی کار؛ ڕۆژژمێر | ajandaha | повестка дня; ежедневник | порядок денний; щоденник | օրակարգ; օրացույց
+📋 de agenda ~ agenda's | agenda; diary | جدول الأعمال؛ المفكّرة | دستور جلسه؛ سررسید | rojev; ajenda | بەرنامەی کار؛ ڕۆژژمێر | ajandaha | повестка дня; ежедневник | порядок денний; щоденник | օրակարգ; օրացույց | gündem; ajanda
 > Wat staat er vandaag op de agenda? | What is on the agenda today?
-✍️ de notulen | minutes (of a meeting) | محضر الاجتماع | صورت‌جلسه | protokola civînê | کۆنووسی کۆبوونەوە | qoraalka shirka | протокол | протокол | արձանագրություն
+✍️ de notulen | minutes (of a meeting) | محضر الاجتماع | صورت‌جلسه | protokola civînê | کۆنووسی کۆبوونەوە | qoraalka shirka | протокол | протокол | արձանագրություն | toplantı tutanağı
 > Wie maakt vandaag de notulen? | Who is taking the minutes today?
-🧑‍⚖️ de voorzitter ~ voorzitters | chair(person) | رئيس الجلسة | رئیس جلسه | serok | سەرۆک | guddoomiye | председатель | голова | նախագահ
+🧑‍⚖️ de voorzitter ~ voorzitters | chair(person) | رئيس الجلسة | رئیس جلسه | serok | سەرۆک | guddoomiye | председатель | голова | նախագահ | başkan (toplantı)
 > De voorzitter opent de vergadering om negen uur. | The chair opens the meeting at nine o'clock.
-💡 het voorstel ~ voorstellen | proposal, suggestion | الاقتراح | پیشنهاد | pêşniyar | پێشنیار | soo jeedin | предложение | пропозиція | առաջարկ
+💡 het voorstel ~ voorstellen | proposal, suggestion | الاقتراح | پیشنهاد | pêşniyar | پێشنیار | soo jeedin | предложение | пропозиція | առաջարկ | öneri, teklif
 > Ik heb een voorstel: laten we de vergadering korter maken. | I have a suggestion: let's make the meeting shorter.
-⚖️ de beslissing ~ beslissingen | decision | القرار | تصمیم | biryar | بڕیار | go'aan | решение | рішення | որոշում
+⚖️ de beslissing ~ beslissingen | decision | القرار | تصمیم | biryar | بڕیار | go'aan | решение | рішення | որոշում | karar
 > Die beslissing nemen we samen. | We will make that decision together.
-✅ de taak ~ taken | task | المهمّة | وظیفه، کار | kar, wezîfe | کار، ئەرک | hawl | задача | завдання | խնդիր, պարտականություն
+✅ de taak ~ taken | task | المهمّة | وظیفه، کار | kar, wezîfe | کار، ئەرک | hawl | задача | завдання | խնդիր, պարտականություն | görev
 > We verdelen de taken voor deze week. | We divide the tasks for this week.
-🎯 het doel ~ doelen | goal, aim | الهدف | هدف | armanc | ئامانج | hadaf | цель | мета | նպատակ
+🎯 het doel ~ doelen | goal, aim | الهدف | هدف | armanc | ئامانج | hadaf | цель | мета | նպատակ | hedef, amaç
 > Wat is het doel van deze vergadering? | What is the aim of this meeting?
 # 🏢 Organisatie
-🧑‍💼 de leidinggevende ~ leidinggevenden | manager, supervisor | المدير، المسؤول | مدیر، سرپرست | rêvebir | بەڕێوەبەر | maamule | руководитель | керівник | ղեկավար
+🧑‍💼 de leidinggevende ~ leidinggevenden | manager, supervisor | المدير، المسؤول | مدیر، سرپرست | rêvebir | بەڕێوەبەر | maamule | руководитель | керівник | ղեկավար | yönetici, amir
 > Bespreek je vakantie eerst met je leidinggevende. | Discuss your holiday with your manager first.
-🏬 de afdeling ~ afdelingen | department | القسم | بخش | beş | بەش | waax | отдел | відділ | բաժին
+🏬 de afdeling ~ afdelingen | department | القسم | بخش | beş | بەش | waax | отдел | відділ | բաժին | bölüm, departman
 > Hij werkt op een andere afdeling. | He works in a different department.
-📁 het project ~ projecten | project | المشروع | پروژه | proje | پرۆژە | mashruuc | проект | проєкт | նախագիծ
+📁 het project ~ projecten | project | المشروع | پروژه | proje | پرۆژە | mashruuc | проект | проєкт | նախագիծ | proje
 > Het project moet in juni klaar zijn. | The project has to be finished in June.
-📊 de presentatie ~ presentaties | presentation | العرض التقديمي | ارائه | pêşkêşî | پێشکەشکردن | bandhig | презентация | презентація | ներկայացում
+📊 de presentatie ~ presentaties | presentation | العرض التقديمي | ارائه | pêşkêşî | پێشکەشکردن | bandhig | презентация | презентація | ներկայացում | sunum
 > Morgen geef ik een presentatie over onze resultaten. | Tomorrow I'm giving a presentation on our results.
-📄 het verslag ~ verslagen | report | التقرير | گزارش | rapor | ڕاپۆرت | warbixin | отчёт | звіт | հաշվետվություն
+📄 het verslag ~ verslagen | report | التقرير | گزارش | rapor | ڕاپۆرت | warbixin | отчёт | звіт | հաշվետվություն | rapor
 > Kun je een kort verslag van het gesprek schrijven? | Can you write a short report of the conversation?
-🤹 de verantwoordelijkheid ~ verantwoordelijkheden | responsibility | المسؤولية | مسئولیت | berpirsiyarî | بەرپرسیارێتی | mas'uuliyad | ответственность | відповідальність | պատասխանատվություն
+🤹 de verantwoordelijkheid ~ verantwoordelijkheden | responsibility | المسؤولية | مسئولیت | berpirsiyarî | بەرپرسیارێتی | mas'uuliyad | ответственность | відповідальність | պատասխանատվություն | sorumluluk
 > Ik neem de verantwoordelijkheid voor dit project. | I take responsibility for this project.
-🏋️ de werkdruk | workload, work pressure | ضغط العمل | فشار کاری | barê kar | فشاری کار | culeyska shaqada | рабочая нагрузка | робоче навантаження | աշխատանքային ծանրաբեռնվածություն
+🏋️ de werkdruk | workload, work pressure | ضغط العمل | فشار کاری | barê kar | فشاری کار | culeyska shaqada | рабочая нагрузка | робоче навантаження | աշխատանքային ծանրաբեռնվածություն | iş yükü
 > De werkdruk is erg hoog op onze afdeling. | The workload in our department is very high.
 # 📏 Eigenschappen
-🙋 verantwoordelijk | responsible | مسؤول | مسئول | berpirsiyar | بەرپرسیار | mas'uul | ответственный | відповідальний | պատասխանատու
+🙋 verantwoordelijk | responsible | مسؤول | مسئول | berpirsiyar | بەرپرسیار | mas'uul | ответственный | відповідальний | պատասխանատու | sorumlu
 > Wie is verantwoordelijk voor de planning? | Who is responsible for the planning?
-⚡ efficiënt | efficient | فعّال | کارآمد | bibandor | کارا | waxtar leh | эффективный | ефективний | արդյունավետ
+⚡ efficiënt | efficient | فعّال | کارآمد | bibandor | کارا | waxtar leh | эффективный | ефективний | արդյունավետ | verimli
 > We moeten efficiënter vergaderen. | We need to hold meetings more efficiently.
-🪜 haalbaar | feasible, achievable | قابل للتحقيق | شدنی | pêkan | ئەنجامدراو، دەکرێت | la gaari karo | осуществимый | здійсненний | իրագործելի
+🪜 haalbaar | feasible, achievable | قابل للتحقيق | شدنی | pêkan | ئەنجامدراو، دەکرێت | la gaari karo | осуществимый | здійсненний | իրագործելի | yapılabilir, ulaşılabilir
 > Is deze planning wel haalbaar? | Is this schedule actually feasible?
 # 🔁 Werkwoorden
-🤝 overleggen | to consult, to discuss | يتشاور | مشورت کردن | şêwirîn | ڕاوێژکردن | la tashi | совещаться | радитися | խորհրդակցել
+🤝 overleggen | to consult, to discuss | يتشاور | مشورت کردن | şêwirîn | ڕاوێژکردن | la tashi | совещаться | радитися | խորհրդակցել | görüşmek, danışmak
 > Ik moet even met mijn collega overleggen. | I need to consult my colleague for a moment.
-🙌 deelnemen | to take part, to participate | يشارك | شرکت کردن | beşdar bûn | بەشداربوون | ka qaybgal | участвовать | брати участь | մասնակցել
+🙌 deelnemen | to take part, to participate | يشارك | شرکت کردن | beşdar bûn | بەشداربوون | ka qaybgal | участвовать | брати участь | մասնակցել | katılmak
 > Alle medewerkers nemen deel aan de training. | All employees take part in the training.
-🔗 afhangen | to depend | يعتمد على | بستگی داشتن | girêdayî bûn | پەیوەستبوون | ku xirnaan | зависеть | залежати | կախված լինել
+🔗 afhangen | to depend | يعتمد على | بستگی داشتن | girêdayî bûn | پەیوەستبوون | ku xirnaan | зависеть | залежати | կախված լինել | bağlı olmak
 > Dat hangt af van het budget. | That depends on the budget.
-😤 zich ergeren | to be annoyed | ينزعج | آزرده شدن | aciz bûn | بێزاربوون | ka xanaaqid | раздражаться | дратуватися | նյարդայնանալ
+😤 zich ergeren | to be annoyed | ينزعج | آزرده شدن | aciz bûn | بێزاربوون | ka xanaaqid | раздражаться | дратуватися | նյարդայնանալ | sinirlenmek, rahatsız olmak
 > Ik erger me aan mensen die altijd te laat komen. | I get annoyed by people who are always late.
-↩️ reageren | to react, to respond | يتفاعل، يردّ | واکنش نشان دادن | bersiv dan | کاردانەوە نیشاندان | ka jawaab celin | реагировать | реагувати | արձագանքել
+↩️ reageren | to react, to respond | يتفاعل، يردّ | واکنش نشان دادن | bersiv dan | کاردانەوە نیشاندان | ka jawaab celin | реагировать | реагувати | արձագանքել | tepki vermek, karşılık vermek
 > Hoe reageerde je leidinggevende op je voorstel? | How did your manager react to your proposal?
-⏸️ uitstellen | to postpone | يؤجّل | به تعویق انداختن | paşde xistin | دواخستن | dib u dhigid | откладывать | відкладати | հետաձգել
+⏸️ uitstellen | to postpone | يؤجّل | به تعویق انداختن | paşde xistin | دواخستن | dib u dhigid | откладывать | відкладати | հետաձգել | ertelemek
 > De vergadering wordt uitgesteld tot volgende week. | The meeting is postponed until next week.
-➗ verdelen | to divide, to share out | يوزّع | تقسیم کردن | parve kirin | دابەشکردن | qaybin | распределять | розподіляти | բաժանել
+➗ verdelen | to divide, to share out | يوزّع | تقسیم کردن | parve kirin | دابەشکردن | qaybin | распределять | розподіляти | բաժանել | bölüştürmek, dağıtmak
 > We verdelen het werk eerlijk. | We divide the work fairly.
 `,
   grammar: [

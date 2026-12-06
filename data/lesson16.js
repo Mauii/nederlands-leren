@@ -1,63 +1,63 @@
 /* Les 16 — Werk zoeken en solliciteren (B1). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 16, level: "B1", title: "Werk zoeken en solliciteren",
-  tt: "Looking for work and applying | البحث عن عمل والتقدّم للوظائف | کاریابی و درخواست شغل | Li kar gerîn û serlêdan | گەڕان بەدوای کار و داواکاری | Shaqo raadin iyo codsasho | Поиск работы и отклик на вакансии | Пошук роботи та подання заявок | Աշխատանք փնտրել և դիմել",
+  tt: "Looking for work and applying | البحث عن عمل والتقدّم للوظائف | کاریابی و درخواست شغل | Li kar gerîn û serlêdan | گەڕان بەدوای کار و داواکاری | Shaqo raadin iyo codsasho | Поиск работы и отклик на вакансии | Пошук роботи та подання заявок | Աշխատանք փնտրել և դիմել | İş aramak ve başvurmak",
   words: `
 # 📋 Solliciteren
-📢 de vacature ~ vacatures | vacancy | الوظيفة الشاغرة | آگهی استخدام | kara vala | بەتاڵی کار | shaqo bannaan | вакансия | вакансія | թափուր աշխատատեղ
+📢 de vacature ~ vacatures | vacancy | الوظيفة الشاغرة | آگهی استخدام | kara vala | بەتاڵی کار | shaqo bannaan | вакансия | вакансія | թափուր աշխատատեղ | iş ilanı, açık pozisyon
 > Ik heb een interessante vacature gezien. | I have seen an interesting vacancy.
-✉️ de sollicitatie ~ sollicitaties | (job) application | طلب التوظيف | درخواست شغل | serlêdana kar | داواکاری کار | codsi shaqo | отклик, заявление о приёме | заява про роботу | աշխատանքի դիմում
+✉️ de sollicitatie ~ sollicitaties | (job) application | طلب التوظيف | درخواست شغل | serlêdana kar | داواکاری کار | codsi shaqo | отклик, заявление о приёме | заява про роботу | աշխատանքի դիմում | iş başvurusu
 > Ik heb al tien sollicitaties verstuurd. | I have already sent ten applications.
-🗣️ het sollicitatiegesprek ~ sollicitatiegesprekken | job interview | مقابلة العمل | مصاحبهٔ کاری | hevpeyvîna kar | چاوپێکەوتنی کار | wareysi shaqo | собеседование | співбесіда | հարցազրույց
+🗣️ het sollicitatiegesprek ~ sollicitatiegesprekken | job interview | مقابلة العمل | مصاحبهٔ کاری | hevpeyvîna kar | چاوپێکەوتنی کار | wareysi shaqo | собеседование | співбесіда | հարցազրույց | iş görüşmesi
 > Morgen heb ik een sollicitatiegesprek. | Tomorrow I have a job interview.
-📄 het cv ~ cv's | CV, résumé | السيرة الذاتية | رزومه | CV | ژیاننامە | taariikh nololeed | резюме | резюме | ինքնակենսագրություն
+📄 het cv ~ cv's | CV, résumé | السيرة الذاتية | رزومه | CV | ژیاننامە | taariikh nololeed | резюме | резюме | ինքնակենսագրություն | özgeçmiş (CV)
 > Zet je werkervaring in je cv. | Put your work experience in your CV.
-🏢 de werkgever ~ werkgevers | employer | ربّ العمل | کارفرما | kardêr | خاوەنکار | loo-shaqeeye | работодатель | роботодавець | գործատու
+🏢 de werkgever ~ werkgevers | employer | ربّ العمل | کارفرما | kardêr | خاوەنکار | loo-shaqeeye | работодатель | роботодавець | գործատու | işveren
 > Mijn werkgever is tevreden over mij. | My employer is satisfied with me.
-👷 de werknemer ~ werknemers | employee | الموظّف | کارمند | karmend | کارمەند | shaqaale | работник | працівник | աշխատող
+👷 de werknemer ~ werknemers | employee | الموظّف | کارمند | karmend | کارمەند | shaqaale | работник | працівник | աշխատող | çalışan, işçi
 > Het bedrijf heeft honderd werknemers. | The company has a hundred employees.
-🧳 de ervaring ~ ervaringen | experience | الخبرة، التجربة | تجربه | ezmûn | ئەزموون | khibrad | опыт | досвід | փորձ
+🧳 de ervaring ~ ervaringen | experience | الخبرة، التجربة | تجربه | ezmûn | ئەزموون | khibrad | опыт | досвід | փորձ | deneyim
 > Heeft u ervaring in de bouw? | Do you have experience in construction?
-🛠️ de vaardigheid ~ vaardigheden | skill | المهارة | مهارت | jêhatîbûn | لێهاتوویی | xirfad | навык | навичка | հմտություն
+🛠️ de vaardigheid ~ vaardigheden | skill | المهارة | مهارت | jêhatîbûn | لێهاتوویی | xirfad | навык | навичка | հմտություն | beceri
 > Computervaardigheden zijn belangrijk. | Computer skills are important.
-🎓 de stage ~ stages | internship, work placement | التدريب العملي | کارآموزی | stajê | ڕاهێنانی کار | tababar shaqo | стажировка | стажування | պրակտիկա
+🎓 de stage ~ stages | internship, work placement | التدريب العملي | کارآموزی | stajê | ڕاهێنانی کار | tababar shaqo | стажировка | стажування | պրակտիկա | staj
 > Ik loop stage bij een garage. | I am doing an internship at a garage.
-🏬 het uitzendbureau ~ uitzendbureaus | employment agency | وكالة التوظيف المؤقّت | آژانس کاریابی | ajansa karê demkî | ئاژانسی کاری کاتی | xafiiska shaqo-raadinta | кадровое агентство | кадрове агентство | աշխատանքի գործակալություն
+🏬 het uitzendbureau ~ uitzendbureaus | employment agency | وكالة التوظيف المؤقّت | آژانس کاریابی | ajansa karê demkî | ئاژانسی کاری کاتی | xafiiska shaqo-raadinta | кадровое агентство | кадрове агентство | աշխատանքի գործակալություն | geçici iş ajansı
 > Via een uitzendbureau vond hij snel werk. | Through an employment agency he found work quickly.
-💶 de uitkering ~ uitkeringen | (social security) benefit | الإعانة | مستمری، کمک‌هزینه | alîkariya civakî | یارمەتی کۆمەڵایەتی | gunno | пособие | допомога (соціальна) | նպաստ
+💶 de uitkering ~ uitkeringen | (social security) benefit | الإعانة | مستمری، کمک‌هزینه | alîkariya civakî | یارمەتی کۆمەڵایەتی | gunno | пособие | допомога (соціальна) | նպաստ | sosyal yardım, ödenek
 > Als je werk vindt, stopt je uitkering. | If you find work, your benefit stops.
-🏷️ de functie ~ functies | position, job title; function | المنصب؛ الوظيفة | سمت؛ کارکرد | pozîsyon; fonksiyon | پۆست؛ ئەرک | jago; shaqeyn | должность; функция | посада; функція | պաշտոն; գործառույթ
+🏷️ de functie ~ functies | position, job title; function | المنصب؛ الوظيفة | سمت؛ کارکرد | pozîsyon; fonksiyon | پۆست؛ ئەرک | jago; shaqeyn | должность; функция | посада; функція | պաշտոն; գործառույթ | pozisyon, görev; işlev
 > Voor deze functie moet je goed Nederlands spreken. | For this position you must speak good Dutch.
-🚗 het rijbewijs ~ rijbewijzen | driving licence | رخصة القيادة | گواهینامه | ehliyet | مۆڵەتی شۆفێری | sharciga baabuur-wadista | водительские права | посвідчення водія | վարորդական իրավունք
+🚗 het rijbewijs ~ rijbewijzen | driving licence | رخصة القيادة | گواهینامه | ehliyet | مۆڵەتی شۆفێری | sharciga baabuur-wadista | водительские права | посвідчення водія | վարորդական իրավունք | ehliyet, sürücü belgesi
 > Een rijbewijs is een pluspunt. | A driving licence is a plus.
-🔥 de motivatie | motivation | الدافع | انگیزه | motîvasyon | پاڵنەر | dhiirrigelin | мотивация | мотивація | մոտիվացիա
+🔥 de motivatie | motivation | الدافع | انگیزه | motîvasyon | پاڵنەر | dhiirrigelin | мотивация | мотивація | մոտիվացիա | motivasyon
 > In je brief schrijf je over je motivatie. | In your letter you write about your motivation.
 # 🌟 Eigenschappen
-🕒 parttime | part-time | بدوام جزئي | پاره‌وقت | demkî, nîvdem | نیوەکات | waqti-dhiman | неполный рабочий день | неповний робочий день | կես դրույքով
+🕒 parttime | part-time | بدوام جزئي | پاره‌وقت | demkî, nîvdem | نیوەکات | waqti-dhiman | неполный рабочий день | неповний робочий день | կես դրույքով | yarı zamanlı
 > Ik werk parttime, drie dagen per week. | I work part-time, three days a week.
-🤸 flexibel | flexible | مرن | انعطاف‌پذیر | nerm, guherbar | نەرم | dabacsan | гибкий | гнучкий | ճկուն
+🤸 flexibel | flexible | مرن | انعطاف‌پذیر | nerm, guherbar | نەرم | dabacsan | гибкий | гнучкий | ճկուն | esnek
 > Ik ben flexibel en kan ook in het weekend werken. | I am flexible and can also work at the weekend.
-💪 gemotiveerd | motivated | متحمّس | با انگیزه | motîvekirî | بە پاڵنەر | dhiirran | мотивированный | вмотивований | մոտիվացված
+💪 gemotiveerd | motivated | متحمّس | با انگیزه | motîvekirî | بە پاڵنەر | dhiirran | мотивированный | вмотивований | մոտիվացված | istekli, motive
 > Ik ben een gemotiveerde werknemer. | I am a motivated employee.
-🤝 betrouwbaar | reliable | موثوق | قابل اعتماد | pêbawer | متمانەپێکراو | la isku halleyn karo | надёжный | надійний | վստահելի
+🤝 betrouwbaar | reliable | موثوق | قابل اعتماد | pêbawer | متمانەپێکراو | la isku halleyn karo | надёжный | надійний | վստահելի | güvenilir
 > Een goede werknemer is betrouwbaar en op tijd. | A good employee is reliable and on time.
 # 🔁 Werkwoorden
-🔮 zullen | to be going to; shall, will | سوف | خواستن (آینده)؛ بیا … | dê (dema bê) | دە- (داهاتوو) | doonaa | быть (будущее); давай(те) | бути (майбутнє); давай(те) | -ու է (ապառնի)
+🔮 zullen | to be going to; shall, will | سوف | خواستن (آینده)؛ بیا … | dê (dema bê) | دە- (داهاتوو) | doonaa | быть (будущее); давай(те) | бути (майбутнє); давай(те) | -ու է (ապառնի) | -ecek, -acak (gelecek); -elim (öneri)
 > Ik zal je helpen met je cv. | I will help you with your CV.
-📝 solliciteren | to apply (for a job) | يتقدّم لوظيفة | درخواست کار دادن | serlêdan kirin | داوای کار کردن | codsasho shaqo | откликаться на вакансию | подаватися на вакансію | դիմել աշխատանքի
+📝 solliciteren | to apply (for a job) | يتقدّم لوظيفة | درخواست کار دادن | serlêdan kirin | داوای کار کردن | codsasho shaqo | откликаться на вакансию | подаватися на вакансію | դիմել աշխատանքի | (işe) başvurmak
 > Ik wil solliciteren naar de functie van kok. | I want to apply for the position of cook.
-✅ aannemen | to hire; to accept | يوظّف؛ يقبل | استخدام کردن؛ پذیرفتن | kar dan; qebûl kirin | دامەزراندن؛ وەرگرتن | shaqaaleysiin; aqbalid | принимать на работу; принимать | приймати на роботу; приймати | աշխատանքի ընդունել; ընդունել
+✅ aannemen | to hire; to accept | يوظّف؛ يقبل | استخدام کردن؛ پذیرفتن | kar dan; qebûl kirin | دامەزراندن؛ وەرگرتن | shaqaaleysiin; aqbalid | принимать на работу; принимать | приймати на роботу; приймати | աշխատանքի ընդունել; ընդունել | işe almak; kabul etmek
 > Ze hebben me aangenomen! | They have hired me!
-🚪 ontslaan | to dismiss, to fire | يفصل (من العمل) | اخراج کردن | ji kar derxistin | دەرکردن لە کار | shaqada ka eryid | увольнять | звільняти | աշխատանքից ազատել
+🚪 ontslaan | to dismiss, to fire | يفصل (من العمل) | اخراج کردن | ji kar derxistin | دەرکردن لە کار | shaqada ka eryid | увольнять | звільняти | աշխատանքից ազատել | işten çıkarmak
 > Hij is ontslagen omdat het bedrijf failliet ging. | He was dismissed because the company went bankrupt.
-📚 zich voorbereiden | to prepare (oneself) | يستعدّ | آماده شدن | xwe amade kirin | خۆئامادەکردن | isu diyaarin | готовиться | готуватися | նախապատրաստվել
+📚 zich voorbereiden | to prepare (oneself) | يستعدّ | آماده شدن | xwe amade kirin | خۆئامادەکردن | isu diyaarin | готовиться | готуватися | նախապատրաստվել | hazırlanmak
 > Ik bereid me goed voor op het gesprek. | I am preparing well for the interview.
-🎁 bieden | to offer | يعرض، يقدّم | پیشنهاد دادن | pêşkêş kirin | پێشکەشکردن | bixin, soo bandhigid | предлагать | пропонувати | առաջարկել
+🎁 bieden | to offer | يعرض، يقدّم | پیشنهاد دادن | pêşkêş kirin | پێشکەشکردن | bixin, soo bandhigid | предлагать | пропонувати | առաջարկել | sunmak, teklif etmek
 > Wij bieden een goed salaris en leuke collega's. | We offer a good salary and nice colleagues.
-🗝️ beheersen | to master (a skill, a language) | يتقن | تسلط داشتن | serwer bûn | شارەزابوون | si fiican u yaqaan | владеть (языком, навыком) | володіти (мовою, навичкою) | տիրապետել
+🗝️ beheersen | to master (a skill, a language) | يتقن | تسلط داشتن | serwer bûn | شارەزابوون | si fiican u yaqaan | владеть (языком, навыком) | володіти (мовою, навичкою) | տիրապետել | (bir beceriye, dile) hâkim olmak
 > Ik beheers vier talen. | I have a command of four languages.
-👥 samenwerken | to work together, to cooperate | يتعاون | همکاری کردن | hevkarî kirin | هاوکاری کردن | wada shaqeyn | сотрудничать | співпрацювати | համագործակցել
+👥 samenwerken | to work together, to cooperate | يتعاون | همکاری کردن | hevkarî kirin | هاوکاری کردن | wada shaqeyn | сотрудничать | співпрацювати | համագործակցել | birlikte çalışmak, iş birliği yapmak
 > Ik kan goed samenwerken in een team. | I work well in a team.
 `,
   grammar: [

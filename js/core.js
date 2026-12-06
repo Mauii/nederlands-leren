@@ -1,6 +1,6 @@
 /* Nederlands leren — data registry. Each data/lessonXX.js calls NL.lesson({...}).
  *
- * Translations are columns separated by " | ", always in this order:   en | ar | fa | kmr | ckb | so | ru | uk | hy
+ * Translations are columns separated by " | ", always in this order:   en | ar | fa | kmr | ckb | so | ru | uk | hy | tr
  * (a column may stay empty; then English is shown)
  *
  * words:   "# 👋 Categorie", then one word per line:   🍞 het brood ~ broden | bread | خبز | …
@@ -17,7 +17,7 @@
  */
 (function () {
   "use strict";
-  const TR = ["en", "ar", "fa", "kmr", "ckb", "so", "ru", "uk", "hy"];
+  const TR = ["en", "ar", "fa", "kmr", "ckb", "so", "ru", "uk", "hy", "tr"];
   const lines = t => String(t || "").split("\n").map(x => x.trim()).filter(Boolean);
   const EMOJI = /^((?:[0-9#*]\uFE0F?\u20E3|\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D|\u20E3|\p{Extended_Pictographic}|\p{Emoji_Modifier}|\p{Regional_Indicator})*)\s+/u;
   /** "nl | en | ar …" -> { nl, t: { en, ar, … } } */

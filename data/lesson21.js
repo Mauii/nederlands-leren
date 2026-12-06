@@ -1,62 +1,62 @@
 /* Les 21 — Formele brieven en e-mails (B2). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 21, level: "B2", title: "Formele brieven en e-mails",
-  tt: "Formal letters and e-mails | الرسائل والبريد الإلكتروني الرسمي | نامه‌ها و ایمیل‌های رسمی | Name û e-nameyên fermî | نامە و ئیمەیڵی فەرمی | Waraaqaha iyo iimaylada rasmiga ah | Официальные письма и e-mail | Офіційні листи та e-mail | Պաշտոնական նամակներ և էլ. նամակներ",
+  tt: "Formal letters and e-mails | الرسائل والبريد الإلكتروني الرسمي | نامه‌ها و ایمیل‌های رسمی | Name û e-nameyên fermî | نامە و ئیمەیڵی فەرمی | Waraaqaha iyo iimaylada rasmiga ah | Официальные письма и e-mail | Офіційні листи та e-mail | Պաշտոնական նամակներ և էլ. նամակներ | Resmî mektuplar ve e-postalar",
   words: `
 # ✉️ Brieven
-📎 de bijlage ~ bijlagen | attachment, enclosure | المرفق | پیوست | pêvek | هاوپێچ | lifaaq | приложение, вложение | додаток, вкладення | կցորդ
+📎 de bijlage ~ bijlagen | attachment, enclosure | المرفق | پیوست | pêvek | هاوپێچ | lifaaq | приложение, вложение | додаток, вкладення | կցորդ | ek (dosya)
 > In de bijlage vindt u mijn cv. | In the attachment you will find my CV.
-📤 de afzender ~ afzenders | sender | المرسِل | فرستنده | şandkar | نێرەر | diraha | отправитель | відправник | ուղարկող
+📤 de afzender ~ afzenders | sender | المرسِل | فرستنده | şandkar | نێرەر | diraha | отправитель | відправник | ուղարկող | gönderen
 > Op de envelop staat de naam van de afzender. | The sender's name is on the envelope.
-📥 de ontvanger ~ ontvangers | recipient | المستلِم | گیرنده | wergir | وەرگر | qaataha | получатель | одержувач | ստացող
+📥 de ontvanger ~ ontvangers | recipient | المستلِم | گیرنده | wergir | وەرگر | qaataha | получатель | одержувач | ստացող | alıcı
 > Controleer het adres van de ontvanger. | Check the recipient's address.
-👋 de aanhef | salutation (opening of a letter) | التحية الافتتاحية | عبارت آغازین نامه | silava destpêkê | سڵاوی سەرەتا | salaanta bilowga | обращение (в письме) | звертання (у листі) | դիմելաձև
+👋 de aanhef | salutation (opening of a letter) | التحية الافتتاحية | عبارت آغازین نامه | silava destpêkê | سڵاوی سەرەتا | salaanta bilowga | обращение (в письме) | звертання (у листі) | դիմելաձև | hitap (mektup başı)
 > In een formele brief is de aanhef meestal: Geachte heer, mevrouw. | In a formal letter the salutation is usually: Dear Sir or Madam.
-🔖 het kenmerk ~ kenmerken | reference (number); feature | الرقم المرجعي؛ ميزة | شمارهٔ پرونده؛ ویژگی | jimareya referansê; taybetmendî | ژمارەی ئاماژە؛ تایبەتمەندی | lambarka tixraaca; astaan | номер (ссылки); признак | номер (посилання); ознака | հղման համար; հատկանիշ
+🔖 het kenmerk ~ kenmerken | reference (number); feature | الرقم المرجعي؛ ميزة | شمارهٔ پرونده؛ ویژگی | jimareya referansê; taybetmendî | ژمارەی ئاماژە؛ تایبەتمەندی | lambarka tixraaca; astaan | номер (ссылки); признак | номер (посилання); ознака | հղման համար; հատկանիշ | referans (numarası); özellik
 > Vermeld altijd het kenmerk van onze brief. | Always state the reference of our letter.
 # 📨 Vragen en antwoorden
-🙏 het verzoek ~ verzoeken | request | الطلب | درخواست | daxwaz | داوا | codsi | просьба | прохання | խնդրանք
+🙏 het verzoek ~ verzoeken | request | الطلب | درخواست | daxwaz | داوا | codsi | просьба | прохання | խնդրանք | rica, talep
 > Uw verzoek wordt binnen vier weken behandeld. | Your request will be dealt with within four weeks.
-💬 de reactie ~ reacties | reaction, reply | الردّ | پاسخ، واکنش | bersiv | وەڵام، کاردانەوە | jawaab | реакция, ответ | реакція, відповідь | արձագանք, պատասխան
+💬 de reactie ~ reacties | reaction, reply | الردّ | پاسخ، واکنش | bersiv | وەڵام، کاردانەوە | jawaab | реакция, ответ | реакція, відповідь | արձագանք, պատասխան | tepki, cevap
 > Bedankt voor uw snelle reactie. | Thank you for your quick reply.
-✔️ de bevestiging ~ bevestigingen | confirmation | التأكيد | تأیید | piştrastkirin | پشتڕاستکردنەوە | xaqiijin | подтверждение | підтвердження | հաստատում
+✔️ de bevestiging ~ bevestigingen | confirmation | التأكيد | تأیید | piştrastkirin | پشتڕاستکردنەوە | xaqiijin | подтверждение | підтвердження | հաստատում | onay
 > U krijgt een bevestiging per e-mail. | You will receive a confirmation by e-mail.
-✋ het bezwaar ~ bezwaren | objection (bezwaar maken = to lodge an objection) | الاعتراض | اعتراض | îtiraz | ناڕەزایی | diidmo | возражение | заперечення | առարկություն
+✋ het bezwaar ~ bezwaren | objection (bezwaar maken = to lodge an objection) | الاعتراض | اعتراض | îtiraz | ناڕەزایی | diidmo | возражение | заперечення | առարկություն | itiraz (bezwaar maken = itiraz etmek)
 > Bent u het niet eens met de beslissing? Dan kunt u bezwaar maken. | Do you disagree with the decision? Then you can lodge an objection.
-🧾 de factuur ~ facturen | invoice, bill | الفاتورة | صورت‌حساب | fatûre | پسوولە | biil | счёт (фактура) | рахунок | հաշիվ-ապրանքագիր
+🧾 de factuur ~ facturen | invoice, bill | الفاتورة | صورت‌حساب | fatûre | پسوولە | biil | счёт (фактура) | рахунок | հաշիվ-ապրանքագիր | fatura
 > De factuur moet binnen dertig dagen betaald worden. | The invoice must be paid within thirty days.
-⏳ de termijn ~ termijnen | period, time limit | المهلة | مهلت | dem, mawe | ماوە | muddo | срок | строк | ժամկետ
+⏳ de termijn ~ termijnen | period, time limit | المهلة | مهلت | dem, mawe | ماوە | muddo | срок | строк | ժամկետ | süre
 > Binnen welke termijn moet ik reageren? | Within what time limit must I respond?
-🔔 de herinnering ~ herinneringen | reminder; memory | التذكير؛ الذكرى | یادآوری؛ خاطره | bîranîn | بیرخستنەوە؛ بیرەوەری | xusuusin | напоминание; воспоминание | нагадування; спогад | հիշեցում; հիշողություն
+🔔 de herinnering ~ herinneringen | reminder; memory | التذكير؛ الذكرى | یادآوری؛ خاطره | bîranîn | بیرخستنەوە؛ بیرەوەری | xusuusin | напоминание; воспоминание | нагадування; спогад | հիշեցում; հիշողություն | hatırlatma; anı
 > Ik heb een herinnering gekregen, want ik was vergeten te betalen. | I received a reminder because I had forgotten to pay.
-☎️ de klantenservice | customer service | خدمة العملاء | خدمات مشتریان | servîsa xerîdaran | خزمەتگوزاری کڕیاران | adeegga macaamiisha | служба поддержки клиентов | служба підтримки клієнтів | հաճախորդների սպասարկում
+☎️ de klantenservice | customer service | خدمة العملاء | خدمات مشتریان | servîsa xerîdaran | خزمەتگوزاری کڕیاران | adeegga macaamiisha | служба поддержки клиентов | служба підтримки клієнтів | հաճախորդների սպասարկում | müşteri hizmetleri
 > Bel de klantenservice als u vragen heeft. | Call customer service if you have questions.
 # 📏 Eigenschappen
-💼 zakelijk | businesslike, formal | رسمي، عملي | رسمی، کاری | fermî | فەرمی | rasmi | деловой | діловий | գործնական
+💼 zakelijk | businesslike, formal | رسمي، عملي | رسمی، کاری | fermî | فەرمی | rasmi | деловой | діловий | գործնական | resmî, iş ile ilgili
 > Schrijf een zakelijke e-mail: kort en duidelijk. | Write a businesslike e-mail: short and clear.
-🕐 tijdig | in time, on time | في الوقت المناسب | به‌موقع | di wextê xwe de | لە کاتی خۆیدا | waqtigeeda | своевременно | вчасно | ժամանակին
+🕐 tijdig | in time, on time | في الوقت المناسب | به‌موقع | di wextê xwe de | لە کاتی خۆیدا | waqtigeeda | своевременно | вчасно | ժամանակին | zamanında
 > Zorg dat u tijdig betaalt. | Make sure you pay on time.
-🔜 spoedig | soon, shortly | قريباً | به‌زودی | zû | بەم زووانە | dhawaan | вскоре | незабаром | շուտով
+🔜 spoedig | soon, shortly | قريباً | به‌زودی | zû | بەم زووانە | dhawaan | вскоре | незабаром | շուտով | yakında, en kısa zamanda
 > Wij nemen spoedig contact met u op. | We will contact you shortly.
 # 🔁 Werkwoorden
-✅ bevestigen | to confirm | يؤكّد | تأیید کردن | piştrast kirin | پشتڕاستکردنەوە | xaqiijin | подтверждать | підтверджувати | հաստատել
+✅ bevestigen | to confirm | يؤكّد | تأیید کردن | piştrast kirin | پشتڕاستکردنەوە | xaqiijin | подтверждать | підтверджувати | հաստատել | onaylamak
 > Kunt u de afspraak per e-mail bevestigen? | Could you confirm the appointment by e-mail?
-📬 ontvangen | to receive | يستلم | دریافت کردن | wergirtin | وەرگرتن | helid | получать | отримувати | ստանալ
+📬 ontvangen | to receive | يستلم | دریافت کردن | wergirtin | وەرگرتن | helid | получать | отримувати | ստանալ | almak (teslim almak)
 > Wij hebben uw aanvraag in goede orde ontvangen. | We have duly received your application.
-🙏 verzoeken | to request | يطلب | درخواست کردن | daxwaz kirin | داواکردن | codsasho | просить | просити | խնդրել
+🙏 verzoeken | to request | يطلب | درخواست کردن | daxwaz kirin | داواکردن | codsasho | просить | просити | խնդրել | rica etmek, talep etmek
 > Wij verzoeken u het formulier voor 1 juni terug te sturen. | We request that you return the form before 1 June.
-❌ annuleren | to cancel | يلغي | لغو کردن | betal kirin | هەڵوەشاندنەوە | baajin | отменять | скасовувати | չեղարկել
+❌ annuleren | to cancel | يلغي | لغو کردن | betal kirin | هەڵوەشاندنەوە | baajin | отменять | скасовувати | չեղարկել | iptal etmek
 > Ik wil mijn afspraak van morgen annuleren. | I would like to cancel my appointment for tomorrow.
-ℹ️ informeren | to inform | يُعلِم | مطلع کردن | agahdar kirin | ئاگادارکردنەوە | ogeysiin | информировать | інформувати | տեղեկացնել
+ℹ️ informeren | to inform | يُعلِم | مطلع کردن | agahdar kirin | ئاگادارکردنەوە | ogeysiin | информировать | інформувати | տեղեկացնել | bilgilendirmek
 > Wij informeren u per brief over de beslissing. | We will inform you about the decision by letter.
-↩️ beantwoorden | to answer, to reply to | يجيب على | پاسخ دادن | bersiv dan | وەڵامدانەوە | ka jawaabid | отвечать на | відповідати на | պատասխանել
+↩️ beantwoorden | to answer, to reply to | يجيب على | پاسخ دادن | bersiv dan | وەڵامدانەوە | ka jawaabid | отвечать на | відповідати на | պատասխանել | cevaplamak
 > Ik heb zijn e-mail nog niet beantwoord. | I haven't answered his e-mail yet.
-📞 opnemen | to pick up (the phone); (contact opnemen) to get in touch; to record | يردّ (على الهاتف)؛ يتواصل؛ يسجّل | برداشتن (تلفن)؛ تماس گرفتن؛ ضبط کردن | telefonê vekirin; têkilî danîn; tomar kirin | وەڵامدانەوەی تەلەفۆن؛ پەیوەندی کردن؛ تۆمارکردن | qaadid (telefoon); la xiriirid; duubid | брать трубку; связываться; записывать | брати слухавку; зв'язуватися; записувати | պատասխանել (հեռախոսին); կապ հաստատել; ձայնագրել
+📞 opnemen | to pick up (the phone); (contact opnemen) to get in touch; to record | يردّ (على الهاتف)؛ يتواصل؛ يسجّل | برداشتن (تلفن)؛ تماس گرفتن؛ ضبط کردن | telefonê vekirin; têkilî danîn; tomar kirin | وەڵامدانەوەی تەلەفۆن؛ پەیوەندی کردن؛ تۆمارکردن | qaadid (telefoon); la xiriirid; duubid | брать трубку; связываться; записывать | брати слухавку; зв'язуватися; записувати | պատասխանել (հեռախոսին); կապ հաստատել; ձայնագրել | (telefonu) açmak; (contact opnemen) iletişime geçmek; kaydetmek
 > Neem bij vragen contact met ons op. | If you have any questions, please get in touch with us.
-📎 bijvoegen | to attach, to enclose | يرفق | پیوست کردن | pêve kirin | هاوپێچکردن | ku lifaaqid | прилагать | додавати | կցել
+📎 bijvoegen | to attach, to enclose | يرفق | پیوست کردن | pêve kirin | هاوپێچکردن | ku lifaaqid | прилагать | додавати | կցել | eklemek (ek olarak)
 > Voeg een kopie van uw paspoort bij. | Enclose a copy of your passport.
-🙅 weigeren | to refuse | يرفض | رد کردن | red kirin | ڕەتکردنەوە | diidid | отказывать | відмовляти | մերժել
+🙅 weigeren | to refuse | يرفض | رد کردن | red kirin | ڕەتکردنەوە | diidid | отказывать | відмовляти | մերժել | reddetmek
 > De gemeente heeft mijn aanvraag geweigerd. | The municipality has refused my application.
 `,
   grammar: [

@@ -1,72 +1,72 @@
 /* Les 13 — School en onderwijs (A2). Woorden en uitleg in alle talen; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 13, level: "A2", title: "School en onderwijs",
-  tt: "School and education | المدرسة والتعليم | مدرسه و آموزش | Dibistan û perwerde | قوتابخانە و پەروەردە | Dugsi iyo waxbarasho | Школа и образование | Школа й освіта | Դպրոց և կրթություն",
+  tt: "School and education | المدرسة والتعليم | مدرسه و آموزش | Dibistan û perwerde | قوتابخانە و پەروەردە | Dugsi iyo waxbarasho | Школа и образование | Школа й освіта | Դպրոց և կրթություն | Okul ve eğitim",
   words: `
 # 🎒 Op school
-🧒 de leerling ~ leerlingen | pupil | التلميذ | دانش‌آموز | xwendekar | قوتابی | arday | ученик | учень | աշակերտ
+🧒 de leerling ~ leerlingen | pupil | التلميذ | دانش‌آموز | xwendekar | قوتابی | arday | ученик | учень | աշակերտ | öğrenci (okul)
 > Er zitten vijfentwintig leerlingen in de klas. | There are twenty-five pupils in the class.
-🧑‍🎓 de student ~ studenten | student | الطالب الجامعي | دانشجو | xwendekar (zanîngeh) | خوێندکار | arday jaamacadeed | студент | студент | ուսանող
+🧑‍🎓 de student ~ studenten | student | الطالب الجامعي | دانشجو | xwendekar (zanîngeh) | خوێندکار | arday jaamacadeed | студент | студент | ուսանող | öğrenci (üniversite)
 > Mijn zus is student in Leuven. | My sister is a student in Leuven.
-👩‍🏫 de juf ~ juffen | (female) teacher, Miss | المعلّمة | خانم معلم | mamosteya | مامۆستا (ژن) | macallimad | учительница | вчителька | ուսուցչուհի
+👩‍🏫 de juf ~ juffen | (female) teacher, Miss | المعلّمة | خانم معلم | mamosteya | مامۆستا (ژن) | macallimad | учительница | вчителька | ուսուցչուհի | öğretmen hanım
 > De juf van mijn dochter is heel lief. | My daughter's teacher is very kind.
-📓 het huiswerk | homework | الواجب المنزلي | تکلیف | karê malê | ئەرکی ماڵەوە | layliga guriga | домашнее задание | домашнє завдання | տնային աշխատանք
+📓 het huiswerk | homework | الواجب المنزلي | تکلیف | karê malê | ئەرکی ماڵەوە | layliga guriga | домашнее задание | домашнє завдання | տնային աշխատանք | ev ödevi
 > Heb je je huiswerk al gemaakt? | Have you done your homework yet?
-📝 de toets ~ toetsen | test | الاختبار | آزمون | ezmûn | تاقیکردنەوە | imtixaan yar | контрольная | контрольна | ստուգողական
+📝 de toets ~ toetsen | test | الاختبار | آزمون | ezmûn | تاقیکردنەوە | imtixaan yar | контрольная | контрольна | ստուգողական | sınav, test
 > Morgen hebben we een toets. | Tomorrow we have a test.
-🎓 het examen ~ examens | exam | الامتحان | امتحان | îmtîhan | ئەزموون | imtixaan | экзамен | іспит | քննություն
+🎓 het examen ~ examens | exam | الامتحان | امتحان | îmtîhan | ئەزموون | imtixaan | экзамен | іспит | քննություն | sınav
 > Ik doe in juni het inburgeringsexamen. | I am taking the civic integration exam in June.
-📜 het diploma ~ diploma's | diploma, certificate | الشهادة | مدرک، دیپلم | dîploma | بڕوانامە | shahaado | диплом | диплом | դիպլոմ
+📜 het diploma ~ diploma's | diploma, certificate | الشهادة | مدرک، دیپلم | dîploma | بڕوانامە | shahaado | диплом | диплом | դիպլոմ | diploma, sertifika
 > Mijn diploma uit Iran is hier niet geldig. | My diploma from Iran is not valid here.
-🏫 de universiteit ~ universiteiten | university | الجامعة | دانشگاه | zanîngeh | زانکۆ | jaamacad | университет | університет | համալսարան
+🏫 de universiteit ~ universiteiten | university | الجامعة | دانشگاه | zanîngeh | زانکۆ | jaamacad | университет | університет | համալսարան | üniversite
 > Hij studeert geneeskunde aan de universiteit. | He studies medicine at university.
-🛠️ de opleiding ~ opleidingen | training, course of study | التدريب، التكوين | دورهٔ آموزشی | perwerde | ڕاهێنان، خوێندن | tababar | обучение, образование | навчання, освіта | ուսուցում, կրթական ծրագիր
+🛠️ de opleiding ~ opleidingen | training, course of study | التدريب، التكوين | دورهٔ آموزشی | perwerde | ڕاهێنان، خوێندن | tababar | обучение, образование | навчання, освіта | ուսուցում, կրթական ծրագիր | eğitim, öğrenim programı
 > Ze volgt een opleiding tot verpleegkundige. | She is training to be a nurse.
-📚 het vak ~ vakken | (school) subject | المادّة الدراسية | درس، رشته | ders, mijar | بابەت | maado | предмет | предмет | առարկա
+📚 het vak ~ vakken | (school) subject | المادّة الدراسية | درس، رشته | ders, mijar | بابەت | maado | предмет | предмет | առարկա | ders (okul dersi)
 > Wiskunde is mijn lievelingsvak. | Maths is my favourite subject.
-🔢 het cijfer ~ cijfers | mark, grade; digit | العلامة؛ الرقم | نمره؛ رقم | not; hejmar | نمرە؛ ژمارە | dhibcaha; tiro | оценка; цифра | оцінка; цифра | գնահատական; թվանշան
+🔢 het cijfer ~ cijfers | mark, grade; digit | العلامة؛ الرقم | نمره؛ رقم | not; hejmar | نمرە؛ ژمارە | dhibcaha; tiro | оценка; цифра | оцінка; цифра | գնահատական; թվանշան | not; rakam
 > Ik heb een acht voor mijn toets. | I got an eight for my test.
-📖 het woordenboek ~ woordenboeken | dictionary | القاموس | فرهنگ لغت | ferheng | فەرهەنگ | qaamuus | словарь | словник | բառարան
+📖 het woordenboek ~ woordenboeken | dictionary | القاموس | فرهنگ لغت | ferheng | فەرهەنگ | qaamuus | словарь | словник | բառարան | sözlük
 > Zoek het woord op in het woordenboek. | Look up the word in the dictionary.
-☕ de pauze ~ pauzes | break | الاستراحة | زنگ تفریح، استراحت | bêhnvedan | پشوو | nasasho | перемена, перерыв | перерва | ընդմիջում
+☕ de pauze ~ pauzes | break | الاستراحة | زنگ تفریح، استراحت | bêhnvedan | پشوو | nasasho | перемена, перерыв | перерва | ընդմիջում | teneffüs, mola
 > In de pauze spelen de kinderen buiten. | At break the children play outside.
-💬 het antwoord ~ antwoorden | answer | الجواب | جواب | bersiv | وەڵام | jawaab | ответ | відповідь | պատասխան
+💬 het antwoord ~ antwoorden | answer | الجواب | جواب | bersiv | وەڵام | jawaab | ответ | відповідь | պատասխան | cevap
 > Weet jij het antwoord? | Do you know the answer?
-❌ de fout ~ fouten | mistake | الخطأ | اشتباه، غلط | şaşî | هەڵە | qalad | ошибка | помилка | սխալ
+❌ de fout ~ fouten | mistake | الخطأ | اشتباه، غلط | şaşî | هەڵە | qalad | ошибка | помилка | սխալ | hata, yanlış
 > Iedereen maakt fouten. | Everyone makes mistakes.
-💡 slim | clever, smart | ذكي | باهوش | jîr | زیرەک | caqli badan | умный | розумний | խելացի
+💡 slim | clever, smart | ذكي | باهوش | jîr | زیرەک | caqli badan | умный | розумний | խելացի | akıllı, zeki
 > Jouw dochter is erg slim. | Your daughter is very clever.
 # 🔁 Werkwoorden
-🧑‍🎓 studeren | to study (at college/university) | يدرس | تحصیل کردن | xwendin (zanîngeh) | خوێندن | wax barasho | учиться (в вузе) | навчатися (у виші) | սովորել (բուհում)
+🧑‍🎓 studeren | to study (at college/university) | يدرس | تحصیل کردن | xwendin (zanîngeh) | خوێندن | wax barasho | учиться (в вузе) | навчатися (у виші) | սովորել (բուհում) | okumak (yükseköğrenim), öğrenim görmek
 > Ik wil later rechten studeren. | Later I want to study law.
-🔁 oefenen | to practise | يتمرّن | تمرین کردن | pratîk kirin | ڕاهێنان کردن | ku celcelin | упражняться | вправлятися | վարժվել
+🔁 oefenen | to practise | يتمرّن | تمرین کردن | pratîk kirin | ڕاهێنان کردن | ku celcelin | упражняться | вправлятися | վարժվել | alıştırma yapmak, pratik yapmak
 > Je moet elke dag oefenen. | You must practise every day.
-🧑‍🏫 uitleggen | to explain | يشرح | توضیح دادن | şirove kirin | ڕوونکردنەوە | sharxid | объяснять | пояснювати | բացատրել
+🧑‍🏫 uitleggen | to explain | يشرح | توضیح دادن | şirove kirin | ڕوونکردنەوە | sharxid | объяснять | пояснювати | բացատրել | açıklamak
 > Kunt u dat nog een keer uitleggen? | Can you explain that once more?
-🙋 antwoorden | to answer | يجيب | جواب دادن | bersiv dan | وەڵامدانەوە | ka jawaabid | отвечать | відповідати | պատասխանել
+🙋 antwoorden | to answer | يجيب | جواب دادن | bersiv dan | وەڵامدانەوە | ka jawaabid | отвечать | відповідати | պատասխանել | cevap vermek
 > Hij antwoordt niet op mijn vraag. | He is not answering my question.
-🎉 slagen | to pass (an exam) | ينجح | قبول شدن | serkeftin | دەرچوون | ku guulaysan | сдать (экзамен) | скласти (іспит) | հանձնել (քննությունը)
+🎉 slagen | to pass (an exam) | ينجح | قبول شدن | serkeftin | دەرچوون | ku guulaysan | сдать (экзамен) | скласти (іспит) | հանձնել (քննությունը) | (sınavı) geçmek
 > Ik ben geslaagd voor mijn examen! | I have passed my exam!
-😞 zakken | to fail (an exam) | يرسب | رد شدن | ketin | دەرنەچوون | ku dhicid | провалить (экзамен) | провалити (іспит) | կտրվել (քննությունից)
+😞 zakken | to fail (an exam) | يرسب | رد شدن | ketin | دەرنەچوون | ku dhicid | провалить (экзамен) | провалити (іспит) | կտրվել (քննությունից) | (sınavda) kalmak
 > Hij is gezakt, maar hij probeert het opnieuw. | He failed, but he is trying again.
-🤔 denken | to think | يفكّر، يظنّ | فکر کردن | fikirîn | بیرکردنەوە | ka fikirid | думать | думати | մտածել
+🤔 denken | to think | يفكّر، يظنّ | فکر کردن | fikirîn | بیرکردنەوە | ka fikirid | думать | думати | մտածել | düşünmek
 > Ik denk dat het antwoord goed is. | I think the answer is right.
-🧠 onthouden | to remember, to memorise | يحفظ، يتذكّر | به خاطر سپردن | ji ber kirin | لەبیرهێشتنەوە | xasuusta ku hayn | запоминать | запам'ятовувати | հիշել, մտապահել
+🧠 onthouden | to remember, to memorise | يحفظ، يتذكّر | به خاطر سپردن | ji ber kirin | لەبیرهێشتنەوە | xasuusta ku hayn | запоминать | запам'ятовувати | հիշել, մտապահել | aklında tutmak, ezberlemek
 > Ik kan die woorden niet onthouden. | I can't remember those words.
-😶 vergeten | to forget | ينسى | فراموش کردن | ji bîr kirin | لەبیرکردن | ilaawid | забывать | забувати | մոռանալ
+😶 vergeten | to forget | ينسى | فراموش کردن | ji bîr kirin | لەبیرکردن | ilaawid | забывать | забувати | մոռանալ | unutmak
 > Ik ben mijn boek vergeten. | I have forgotten my book.
-🔁 herhalen | to repeat; to revise | يكرّر؛ يراجع | تکرار کردن؛ مرور کردن | dubare kirin | دووبارەکردنەوە | ku celin | повторять | повторювати | կրկնել
+🔁 herhalen | to repeat; to revise | يكرّر؛ يراجع | تکرار کردن؛ مرور کردن | dubare kirin | دووبارەکردنەوە | ku celin | повторять | повторювати | կրկնել | tekrar etmek; tekrar çalışmak
 > Herhaal de nieuwe woorden elke dag. | Revise the new words every day.
-🗨️ zeggen | to say | يقول | گفتن | gotin | گوتن | odhan, dhihid | говорить, сказать | казати, сказати | ասել
+🗨️ zeggen | to say | يقول | گفتن | gotin | گوتن | odhan, dhihid | говорить, сказать | казати, сказати | ասել | söylemek
 > Wat zegt de juf? | What does the teacher say?
-💪 proberen | to try | يحاول | سعی کردن، امتحان کردن | ceribandin, hewl dan | هەوڵدان | isku dayid | пробовать, стараться | пробувати, намагатися | փորձել
+💪 proberen | to try | يحاول | سعی کردن، امتحان کردن | ceribandin, hewl dan | هەوڵدان | isku dayid | пробовать, стараться | пробувати, намагатися | փորձել | denemek
 > Probeer het nog een keer! | Try it once more!
-🧰 gebruiken | to use | يستعمل | استفاده کردن | bi kar anîn | بەکارهێنان | isticmaalid | использовать | використовувати | օգտագործել
+🧰 gebruiken | to use | يستعمل | استفاده کردن | bi kar anîn | بەکارهێنان | isticmaalid | использовать | використовувати | օգտագործել | kullanmak
 > Mag ik je woordenboek gebruiken? | May I use your dictionary?
-👣 volgen | to follow; to take (a course) | يتبع؛ يحضر (دورة) | دنبال کردن؛ گذراندن (دوره) | şopandin; xwendin (kurs) | شوێنکەوتن؛ خوێندن (خول) | raacid; qaadasho (koorso) | следовать; проходить (курс) | слідувати; проходити (курс) | հետևել; անցնել (դասընթաց)
+👣 volgen | to follow; to take (a course) | يتبع؛ يحضر (دورة) | دنبال کردن؛ گذراندن (دوره) | şopandin; xwendin (kurs) | شوێنکەوتن؛ خوێندن (خول) | raacid; qaadasho (koorso) | следовать; проходить (курс) | слідувати; проходити (курс) | հետևել; անցնել (դասընթաց) | takip etmek; (bir kursa) katılmak
 > Ik volg een cursus Nederlands. | I am taking a Dutch course.
-🤝 kennen | to know (a person, a place, a language) | يعرف (شخصاً، مكاناً) | شناختن، بلد بودن | nas kirin | ناسین | aqoon | знать (кого-то, что-то) | знати (когось, щось) | ճանաչել, իմանալ
+🤝 kennen | to know (a person, a place, a language) | يعرف (شخصاً، مكاناً) | شناختن، بلد بودن | nas kirin | ناسین | aqoon | знать (кого-то, что-то) | знати (когось, щось) | ճանաչել, իմանալ | tanımak; bilmek (kişi, yer, dil)
 > Ken jij mijn buurman? | Do you know my neighbour?
 `,
   grammar: [
@@ -82,7 +82,8 @@ NL.lesson({
         so: "<b>en</b> (iyo), <b>maar</b> (laakiin), <b>of</b> (ama), <b>want</b> (maxaa yeelay) iyo <b>dus</b> (sidaas darteed) waxaad isku xirtaa laba <b>weedhood oo waaweyn</b>. Kala horreynta erayadu isma beddesho: falku wuxuu ku jiraa booska 2aad. <b>Ik leer Nederlands, want ik woon in Nederland.</b> <b>Hij is ziek, maar hij komt toch.</b> <b>Wil je thee of wil je koffie?</b> <b>dus</b> kadib waa la rogi karaa: <b>Het regent, dus ik neem de bus.</b> ama <b>… dus neem ik de bus.</b>",
         ru: "Союзами <b>en</b> (и), <b>maar</b> (но), <b>of</b> (или), <b>want</b> (потому что) и <b>dus</b> (поэтому) соединяют два <b>главных предложения</b>. Порядок слов не меняется: глагол остаётся на втором месте. <b>Ik leer Nederlands, want ik woon in Nederland.</b> <b>Hij is ziek, maar hij komt toch.</b> <b>Wil je thee of wil je koffie?</b> После <b>dus</b> возможна и инверсия: <b>Het regent, dus ik neem de bus.</b> или <b>… dus neem ik de bus.</b>",
         uk: "Сполучниками <b>en</b> (і), <b>maar</b> (але), <b>of</b> (або), <b>want</b> (бо) і <b>dus</b> (тож) з'єднують два <b>головні речення</b>. Порядок слів не змінюється: дієслово лишається на другому місці. <b>Ik leer Nederlands, want ik woon in Nederland.</b> <b>Hij is ziek, maar hij komt toch.</b> <b>Wil je thee of wil je koffie?</b> Після <b>dus</b> можлива й інверсія: <b>Het regent, dus ik neem de bus.</b> або <b>… dus neem ik de bus.</b>",
-        hy: "<b>en</b> (և), <b>maar</b> (բայց), <b>of</b> (կամ), <b>want</b> (որովհետև) և <b>dus</b> (ուրեմն) շաղկապներով միացնում ես երկու <b>գլխավոր նախադասություն</b>։ Բառերի շարքը չի փոխվում՝ բայը մնում է երկրորդ տեղում։ <b>Ik leer Nederlands, want ik woon in Nederland.</b> <b>Hij is ziek, maar hij komt toch.</b> <b>Wil je thee of wil je koffie?</b> <b>dus</b>-ից հետո հնարավոր է նաև շրջում՝ <b>Het regent, dus ik neem de bus.</b> կամ <b>… dus neem ik de bus.</b>"
+        hy: "<b>en</b> (և), <b>maar</b> (բայց), <b>of</b> (կամ), <b>want</b> (որովհետև) և <b>dus</b> (ուրեմն) շաղկապներով միացնում ես երկու <b>գլխավոր նախադասություն</b>։ Բառերի շարքը չի փոխվում՝ բայը մնում է երկրորդ տեղում։ <b>Ik leer Nederlands, want ik woon in Nederland.</b> <b>Hij is ziek, maar hij komt toch.</b> <b>Wil je thee of wil je koffie?</b> <b>dus</b>-ից հետո հնարավոր է նաև շրջում՝ <b>Het regent, dus ik neem de bus.</b> կամ <b>… dus neem ik de bus.</b>",
+        tr: "<b>en</b> (ve), <b>maar</b> (ama), <b>of</b> (ya da), <b>want</b> (çünkü) ve <b>dus</b> (yani, bu yüzden) ile iki <em>ana cümle</em> birleştirilir. Kelime sırası değişmez: fiil 2. sırada kalır. <b>Ik leer Nederlands, want ik woon in Nederland.</b> (Hollandaca öğreniyorum, çünkü Hollanda'da yaşıyorum.) <b>Hij is ziek, maar hij komt toch.</b> (Hasta ama yine de geliyor.) <b>Wil je thee of wil je koffie?</b> <b>dus</b> kelimesinden sonra devrik sıra da olabilir: <b>Het regent, dus ik neem de bus.</b> ya da <b>… dus neem ik de bus.</b>",
       },
       t: ["Hoofdzin + hoofdzin\nzin 1 | voegwoord | zin 2\nIk ben moe, | want | ik heb slecht geslapen.\nHij is ziek, | maar | hij komt toch.\nIk kook | en | jij wast af.\nHet regent, | dus | ik neem de bus."],
       ex: `Ik ga niet naar school, want ik ben ziek. | I'm not going to school, because I am ill.
@@ -101,7 +102,8 @@ Hij heeft geen fiets, dus hij loopt. | He doesn't have a bike, so he walks.`
         so: "<b>omdat</b> (sababtoo ah), <b>dat</b> (in), <b>als</b> (haddii, marka), <b>wanneer</b> (marka), <b>of</b> (in) iyo <b>terwijl</b> (inta) kadib waxaa bilaabma <b>weedh hoosaad</b>. Weedha hoosaadka <b>falalka oo dhan waxay galaan dhammaadka</b>: <b>Ik leer Nederlands, omdat ik in Nederland <u>woon</u>.</b> <b>Ik denk dat hij morgen <u>komt</u>.</b> <b>Ik weet niet of ze thuis <u>is</u>.</b> Laba fal: <b>…, omdat ik werk <u>wil vinden</u>.</b> <b>want</b> iyo <b>omdat</b> isku macno, laakiin kala horreynta way kala duwan tahay: <b>want ik woon hier</b> / <b>omdat ik hier woon</b>.",
         ru: "После <b>omdat</b> (потому что), <b>dat</b> (что), <b>als</b> (если, когда), <b>wanneer</b> (когда), <b>of</b> (ли) и <b>terwijl</b> (пока, в то время как) начинается <b>придаточное предложение</b>. В придаточном <b>все глаголы стоят в конце</b>: <b>Ik leer Nederlands, omdat ik in Nederland <u>woon</u>.</b> <b>Ik denk dat hij morgen <u>komt</u>.</b> <b>Ik weet niet of ze thuis <u>is</u>.</b> С двумя глаголами: <b>…, omdat ik werk <u>wil vinden</u>.</b> <b>want</b> и <b>omdat</b> значат одно и то же, но порядок слов разный: <b>want ik woon hier</b> / <b>omdat ik hier woon</b>.",
         uk: "Після <b>omdat</b> (тому що), <b>dat</b> (що), <b>als</b> (якщо, коли), <b>wanneer</b> (коли), <b>of</b> (чи) і <b>terwijl</b> (поки, тоді як) починається <b>підрядне речення</b>. У підрядному <b>усі дієслова стоять у кінці</b>: <b>Ik leer Nederlands, omdat ik in Nederland <u>woon</u>.</b> <b>Ik denk dat hij morgen <u>komt</u>.</b> <b>Ik weet niet of ze thuis <u>is</u>.</b> Із двома дієсловами: <b>…, omdat ik werk <u>wil vinden</u>.</b> <b>want</b> і <b>omdat</b> означають те саме, але порядок слів різний: <b>want ik woon hier</b> / <b>omdat ik hier woon</b>.",
-        hy: "<b>omdat</b> (որովհետև), <b>dat</b> (որ), <b>als</b> (եթե, երբ), <b>wanneer</b> (երբ), <b>of</b> (արդյոք) և <b>terwijl</b> (մինչդեռ) շաղկապներից հետո սկսվում է <b>երկրորդական նախադասություն</b>։ Երկրորդական նախադասության մեջ <b>բոլոր բայերը վերջում են</b>՝ <b>Ik leer Nederlands, omdat ik in Nederland <u>woon</u>.</b> <b>Ik denk dat hij morgen <u>komt</u>.</b> <b>Ik weet niet of ze thuis <u>is</u>.</b> Երկու բայով՝ <b>…, omdat ik werk <u>wil vinden</u>.</b> <b>want</b>-ը և <b>omdat</b>-ը նույն իմաստն ունեն, բայց բառակարգը տարբեր է՝ <b>want ik woon hier</b> / <b>omdat ik hier woon</b>։"
+        hy: "<b>omdat</b> (որովհետև), <b>dat</b> (որ), <b>als</b> (եթե, երբ), <b>wanneer</b> (երբ), <b>of</b> (արդյոք) և <b>terwijl</b> (մինչդեռ) շաղկապներից հետո սկսվում է <b>երկրորդական նախադասություն</b>։ Երկրորդական նախադասության մեջ <b>բոլոր բայերը վերջում են</b>՝ <b>Ik leer Nederlands, omdat ik in Nederland <u>woon</u>.</b> <b>Ik denk dat hij morgen <u>komt</u>.</b> <b>Ik weet niet of ze thuis <u>is</u>.</b> Երկու բայով՝ <b>…, omdat ik werk <u>wil vinden</u>.</b> <b>want</b>-ը և <b>omdat</b>-ը նույն իմաստն ունեն, բայց բառակարգը տարբեր է՝ <b>want ik woon hier</b> / <b>omdat ik hier woon</b>։",
+        tr: "<b>omdat</b> (çünkü), <b>dat</b> (-dığı, ki), <b>als</b> (-se, -ince), <b>wanneer</b> (-diğinde), <b>of</b> (-ip -mediği) ve <b>terwijl</b> (-ken) kelimelerinden sonra bir <em>yan cümle</em> başlar. Yan cümlede <em>bütün fiiller sona gider</em>, tıpkı Türkçedeki gibi: <b>Ik leer Nederlands, omdat ik in Nederland <u>woon</u>.</b> <b>Ik denk dat hij morgen <u>komt</u>.</b> (Yarın geleceğini düşünüyorum.) <b>Ik weet niet of ze thuis <u>is</u>.</b> (Evde olup olmadığını bilmiyorum.) İki fiille: <b>…, omdat ik werk <u>wil vinden</u>.</b> <b>want</b> ve <b>omdat</b> aynı anlama gelir, ama kelime sırası farklıdır: <b>want ik woon hier</b> / <b>omdat ik hier woon</b>.",
       },
       t: ["Bijzin: werkwoord(en) achteraan\nhoofdzin | voegwoord | bijzin\nIk leer Nederlands, | omdat | ik hier woon.\nIk denk | dat | hij morgen komt.\nIk weet niet | of | ze thuis is.\nIk bel je | als | ik klaar ben.\nIk blijf thuis, | omdat | ik moet werken.", "want of omdat?\nwant (hoofdzin) | omdat (bijzin)\n…, want ik ben ziek. | …, omdat ik ziek ben.\n…, want ik heb geen tijd. | …, omdat ik geen tijd heb."],
       ex: `Ik kom niet, omdat ik ziek ben. | I'm not coming because I am ill.
@@ -120,7 +122,8 @@ Als je vragen hebt, kun je mij bellen. | If you have questions, you can call me.
         so: "Saddex fal oo 'ogaansho' ah: <b>weten</b> = xaqiiq ama macluumaad: <b>Ik weet het antwoord.</b> <b>Weet u waar het station is?</b> <b>kennen</b> = aqoon qof, meel, shay ama luqad: <b>Ik ken haar.</b> <b>Ken je Utrecht?</b> <b>kunnen</b> = awood, xirfad: <b>Ik kan zwemmen.</b> <b>Hij kan goed Nederlands.</b> (Luqadda waxaa loo isticmaali karaa <b>kennen</b> iyo <b>kunnen</b> labadaba.)",
         ru: "Три глагола «знать»: <b>weten</b> = факт, информация: <b>Ik weet het antwoord.</b> <b>Weet u waar het station is?</b> <b>kennen</b> = знать человека, место, вещь или язык: <b>Ik ken haar.</b> <b>Ken je Utrecht?</b> <b>kunnen</b> = уметь, навык: <b>Ik kan zwemmen.</b> <b>Hij kan goed Nederlands.</b> (О языке можно сказать и <b>kennen</b>, и <b>kunnen</b>.)",
         uk: "Три дієслова «знати»: <b>weten</b> = факт, інформація: <b>Ik weet het antwoord.</b> <b>Weet u waar het station is?</b> <b>kennen</b> = знати людину, місце, річ чи мову: <b>Ik ken haar.</b> <b>Ken je Utrecht?</b> <b>kunnen</b> = уміти, навичка: <b>Ik kan zwemmen.</b> <b>Hij kan goed Nederlands.</b> (Про мову можна сказати і <b>kennen</b>, і <b>kunnen</b>.)",
-        hy: "Երեք բայ «իմանալ» իմաստով՝ <b>weten</b> = փաստ կամ տեղեկություն՝ <b>Ik weet het antwoord.</b> <b>Weet u waar het station is?</b> <b>kennen</b> = ճանաչել մարդու, վայր, բան կամ լեզու՝ <b>Ik ken haar.</b> <b>Ken je Utrecht?</b> <b>kunnen</b> = կարողանալ, հմտություն՝ <b>Ik kan zwemmen.</b> <b>Hij kan goed Nederlands.</b> (Լեզվի համար կարելի է ասել և՛ <b>kennen</b>, և՛ <b>kunnen</b>։)"
+        hy: "Երեք բայ «իմանալ» իմաստով՝ <b>weten</b> = փաստ կամ տեղեկություն՝ <b>Ik weet het antwoord.</b> <b>Weet u waar het station is?</b> <b>kennen</b> = ճանաչել մարդու, վայր, բան կամ լեզու՝ <b>Ik ken haar.</b> <b>Ken je Utrecht?</b> <b>kunnen</b> = կարողանալ, հմտություն՝ <b>Ik kan zwemmen.</b> <b>Hij kan goed Nederlands.</b> (Լեզվի համար կարելի է ասել և՛ <b>kennen</b>, և՛ <b>kunnen</b>։)",
+        tr: "‘Bilmek’ için üç fiil vardır: <b>weten</b> = bir bilgiyi bilmek: <b>Ik weet het antwoord.</b> (Cevabı biliyorum.) <b>Weet u waar het station is?</b> <b>kennen</b> = bir kişiyi, yeri, şeyi ya da dili iyi tanımak: <b>Ik ken haar.</b> (Onu tanıyorum.) <b>Ken je Utrecht?</b> <b>kunnen</b> = bir şeyi yapabilmek, bir beceri: <b>Ik kan zwemmen.</b> (Yüzebilirim.) <b>Hij kan goed Nederlands.</b> (İyi Hollandaca biliyor.) (Bir dil için hem <b>kennen</b> hem <b>kunnen</b> kullanılabilir.)",
       },
       t: ["weten, kennen, kunnen\nwerkwoord | waarvoor? | voorbeeld\nweten | feit, informatie | Ik weet zijn adres.\nkennen | persoon, plaats, taal | Ik ken zijn moeder.\nkunnen | vaardigheid | Ik kan fietsen."],
       ex: `Weet jij hoe laat de les begint? | Do you know what time the lesson starts?

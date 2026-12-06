@@ -1,62 +1,62 @@
 /* Les 28 — Stijl en literatuur (C2). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 28, level: "C2", title: "Stijl en literatuur",
-  tt: "Style and literature | الأسلوب والأدب | سبک و ادبیات | Şêwaz û wêje | شێواز و ئەدەب | Qaabka iyo suugaanta | Стиль и литература | Стиль і література | Ոճ և գրականություն",
+  tt: "Style and literature | الأسلوب والأدب | سبک و ادبیات | Şêwaz û wêje | شێواز و ئەدەب | Qaabka iyo suugaanta | Стиль и литература | Стиль і література | Ոճ և գրականություն | Üslup ve edebiyat",
   words: `
 # 📚 Literatuur
-📚 de literatuur | literature | الأدب | ادبیات | wêje | ئەدەب | suugaan | литература | література | գրականություն
+📚 de literatuur | literature | الأدب | ادبیات | wêje | ئەدەب | suugaan | литература | література | գրականություն | edebiyat
 > Ze studeert Nederlandse taal en literatuur. | She studies Dutch language and literature.
-📕 de roman ~ romans | novel | الرواية | رمان | roman | ڕۆمان | sheeko dheer | роман | роман | վեպ
+📕 de roman ~ romans | novel | الرواية | رمان | roman | ڕۆمان | sheeko dheer | роман | роман | վեպ | roman
 > Deze roman speelt zich af in Rotterdam. | This novel is set in Rotterdam.
-📜 het gedicht ~ gedichten | poem | القصيدة | شعر | helbest | شیعر | gabay | стихотворение | вірш | բանաստեղծություն
+📜 het gedicht ~ gedichten | poem | القصيدة | شعر | helbest | شیعر | gabay | стихотворение | вірш | բանաստեղծություն | şiir
 > Op school leerden we een gedicht uit ons hoofd. | At school we learnt a poem by heart.
-🪶 de dichter ~ dichters | poet | الشاعر | شاعر | helbestvan | شاعیر | gabayaa | поэт | поет | բանաստեղծ
+🪶 de dichter ~ dichters | poet | الشاعر | شاعر | helbestvan | شاعیر | gabayaa | поэт | поет | բանաստեղծ | şair
 > Lucebert is een bekende Nederlandse dichter. | Lucebert is a well-known Dutch poet.
-✒️ de schrijver ~ schrijvers | writer, author | الكاتب | نویسنده | nivîskar | نووسەر | qoraa | писатель | письменник | գրող
+✒️ de schrijver ~ schrijvers | writer, author | الكاتب | نویسنده | nivîskar | نووسەر | qoraa | писатель | письменник | գրող | yazar
 > Hella Haasse was een beroemde schrijver. | Hella Haasse was a famous writer.
-👓 de lezer ~ lezers | reader | القارئ | خواننده | xwîner | خوێنەر | akhriste | читатель | читач | ընթերցող
+👓 de lezer ~ lezers | reader | القارئ | خواننده | xwîner | خوێنەر | akhriste | читатель | читач | ընթերցող | okur
 > De schrijver spreekt de lezer direct aan. | The writer addresses the reader directly.
-🌍 de vertaling ~ vertalingen | translation | الترجمة | ترجمه | werger | وەرگێڕان | turjumaad | перевод | переклад | թարգմանություն
+🌍 de vertaling ~ vertalingen | translation | الترجمة | ترجمه | werger | وەرگێڕان | turjumaad | перевод | переклад | թարգմանություն | çeviri
 > Dit boek bestaat ook in Arabische vertaling. | This book also exists in Arabic translation.
 # 🎭 Het verhaal
-🗣️ de verteller ~ vertellers | narrator | الراوي | راوی | vegêr | گێڕەرەوە | sheeko-sheege | рассказчик | оповідач | պատմող
+🗣️ de verteller ~ vertellers | narrator | الراوي | راوی | vegêr | گێڕەرەوە | sheeko-sheege | рассказчик | оповідач | պատմող | anlatıcı
 > In dit boek is de verteller een kind. | In this book the narrator is a child.
-🎭 het personage ~ personages | character (in a story) | الشخصية | شخصیت (داستان) | kesayet | کارەکتەر | jilaa (sheeko) | персонаж | персонаж | կերպար
+🎭 het personage ~ personages | character (in a story) | الشخصية | شخصیت (داستان) | kesayet | کارەکتەر | jilaa (sheeko) | персонаж | персонаж | կերպար | karakter (hikâyede)
 > Welk personage vind je het sympathiekst? | Which character do you like best?
-🦸 de hoofdpersoon ~ hoofdpersonen | main character | الشخصية الرئيسية | شخصیت اصلی | lehengê sereke | کارەکتەری سەرەکی | jilaaga ugu muhiimsan | главный герой | головний герой | գլխավոր հերոս
+🦸 de hoofdpersoon ~ hoofdpersonen | main character | الشخصية الرئيسية | شخصیت اصلی | lehengê sereke | کارەکتەری سەرەکی | jilaaga ugu muhiimsan | главный герой | головний герой | գլխավոր հերոս | ana karakter, başkahraman
 > De hoofdpersoon is een jonge vrouw uit Aleppo. | The main character is a young woman from Aleppo.
-⚡ de spanning ~ spanningen | suspense; tension | التشويق؛ التوتّر | هیجان؛ تنش | heyecan; alozî | چاوەڕوانی؛ گرژی | xiiso; kacsanaan | напряжение | напруга | լարվածություն
+⚡ de spanning ~ spanningen | suspense; tension | التشويق؛ التوتّر | هیجان؛ تنش | heyecan; alozî | چاوەڕوانی؛ گرژی | xiiso; kacsanaan | напряжение | напруга | լարվածություն | gerilim, heyecan; gerginlik
 > De spanning stijgt in elk hoofdstuk. | The suspense rises in every chapter.
 # 🖌️ Stijl
-🖌️ de stijl ~ stijlen | style | الأسلوب | سبک | şêwaz | شێواز | qaab | стиль | стиль | ոճ
+🖌️ de stijl ~ stijlen | style | الأسلوب | سبک | şêwaz | شێواز | qaab | стиль | стиль | ոճ | üslup, stil
 > Ik houd van haar eenvoudige stijl. | I love her simple style.
-🌈 de beeldspraak | imagery, figurative language | الصور البلاغية | صور خیال | wênesazî | وێنەی ئەدەبی | sarbeeb | образность | образність | պատկերավորություն
+🌈 de beeldspraak | imagery, figurative language | الصور البلاغية | صور خیال | wênesazî | وێنەی ئەدەبی | sarbeeb | образность | образність | պատկերավորություն | mecaz, imgelem
 > De schrijver gebruikt veel beeldspraak. | The writer uses a lot of imagery.
-🌊 de metafoor ~ metaforen | metaphor | الاستعارة | استعاره | mecaz | خوازە | sarbeeb | метафора | метафора | փոխաբերություն
+🌊 de metafoor ~ metaforen | metaphor | الاستعارة | استعاره | mecaz | خوازە | sarbeeb | метафора | метафора | փոխաբերություն | metafor, eğretileme
 > Een zee van tijd is een metafoor. | A sea of time is a metaphor.
-🎼 poëtisch | poetic | شاعري | شاعرانه | helbestî | شاعیرانە | gabay ahaan | поэтический | поетичний | բանաստեղծական
+🎼 poëtisch | poetic | شاعري | شاعرانه | helbestî | شاعیرانە | gabay ahaan | поэтический | поетичний | բանաստեղծական | şiirsel
 > Hij schrijft heel poëtisch over de zee. | He writes very poetically about the sea.
-🖼️ beeldend | vivid, graphic; visual (art) | تصويري، حيّ | تصویری، زنده | zindî, bi wêne | وێنەیی، زیندوو | muuqaal leh | образный, наглядный | образний, наочний | պատկերավոր
+🖼️ beeldend | vivid, graphic; visual (art) | تصويري، حيّ | تصویری، زنده | zindî, bi wêne | وێنەیی، زیندوو | muuqaal leh | образный, наглядный | образний, наочний | պատկերավոր | canlı, imgeli; görsel (sanat)
 > Ze beschrijft de stad heel beeldend. | She describes the city very vividly.
-😮 spannend | exciting, thrilling | مشوّق | هیجان‌انگیز | bi heyecan | پڕ لە چاوەڕوانی | xiiso badan | захватывающий | захопливий | հետաքրքիր, լարված
+😮 spannend | exciting, thrilling | مشوّق | هیجان‌انگیز | bi heyecan | پڕ لە چاوەڕوانی | xiiso badan | захватывающий | захопливий | հետաքրքիր, լարված | heyecanlı, sürükleyici
 > Het boek was zo spannend dat ik niet kon stoppen met lezen. | The book was so exciting that I couldn't stop reading.
-🎯 treffend | apt, striking | دقيق، معبّر | بجا، گویا | li cih | گونجاو | ku habboon | меткий | влучний | դիպուկ
+🎯 treffend | apt, striking | دقيق، معبّر | بجا، گویا | li cih | گونجاو | ku habboon | меткий | влучний | դիպուկ | yerinde, çarpıcı
 > Dat is een treffende beschrijving van het leven in een asielzoekerscentrum. | That is an apt description of life in an asylum seekers' centre.
 # 🔁 Werkwoorden
-💭 uitdrukken | to express | يعبّر عن | بیان کردن | derbirîn | دەربڕین | muujin | выражать | висловлювати | արտահայտել
+💭 uitdrukken | to express | يعبّر عن | بیان کردن | derbirîn | دەربڕین | muujin | выражать | висловлювати | արտահայտել | ifade etmek
 > Het is moeilijk om gevoelens in een andere taal uit te drukken. | It is difficult to express feelings in another language.
-🕊️ symboliseren | to symbolise | يرمز إلى | نماد بودن | sembolîze kirin | هێمای … بوون | astaan u noqosho | символизировать | символізувати | խորհրդանշել
+🕊️ symboliseren | to symbolise | يرمز إلى | نماد بودن | sembolîze kirin | هێمای … بوون | astaan u noqosho | символизировать | символізувати | խորհրդանշել | simgelemek
 > De duif symboliseert vrede. | The dove symbolises peace.
-🔍 interpreteren | to interpret | يفسّر | تفسیر کردن | şîrove kirin | لێکدانەوە | fasiran | интерпретировать | тлумачити | մեկնաբանել
+🔍 interpreteren | to interpret | يفسّر | تفسیر کردن | şîrove kirin | لێکدانەوە | fasiran | интерпретировать | тлумачити | մեկնաբանել | yorumlamak
 > Je kunt dit gedicht op verschillende manieren interpreteren. | You can interpret this poem in different ways.
-🦄 verzinnen | to make up, to invent | يختلق، يبتكر | از خود درآوردن، ساختن | afirandin | لە خەیاڵدا دروستکردن | allifid | придумывать | вигадувати | հորինել
+🦄 verzinnen | to make up, to invent | يختلق، يبتكر | از خود درآوردن، ساختن | afirandin | لە خەیاڵدا دروستکردن | allifid | придумывать | вигадувати | հորինել | uydurmak, icat etmek
 > Kinderen verzinnen graag verhalen. | Children love making up stories.
-📖 voorlezen | to read aloud | يقرأ بصوت عالٍ | بلند خواندن | bi dengê bilind xwendin | بە دەنگی بەرز خوێندنەوە | cod dheer u akhriyid | читать вслух | читати вголос | բարձրաձայն կարդալ
+📖 voorlezen | to read aloud | يقرأ بصوت عالٍ | بلند خواندن | bi dengê bilind xwendin | بە دەنگی بەرز خوێندنەوە | cod dheer u akhriyid | читать вслух | читати вголос | բարձրաձայն կարդալ | yüksek sesle okumak
 > Ik lees mijn kinderen elke avond voor. | I read to my children every evening.
-🥹 ontroeren | to move (emotionally) | يؤثّر في (عاطفياً) | متأثر کردن | dil hejandin | دڵ هەژاندن | dareen kicin | трогать (до глубины души) | зворушувати | հուզել
+🥹 ontroeren | to move (emotionally) | يؤثّر في (عاطفياً) | متأثر کردن | dil hejandin | دڵ هەژاندن | dareen kicin | трогать (до глубины души) | зворушувати | հուզել | duygulandırmak
 > Het verhaal ontroerde me diep. | The story moved me deeply.
-✍️ dichten | to write poetry | ينظم الشعر | شعر سرودن | helbest nivîsandin | شیعر نووسین | gabay tirin | сочинять стихи | писати вірші | բանաստեղծություն գրել
+✍️ dichten | to write poetry | ينظم الشعر | شعر سرودن | helbest nivîsandin | شیعر نووسین | gabay tirin | сочинять стихи | писати вірші | բանաստեղծություն գրել | şiir yazmak
 > In haar vrije tijd dicht ze in het Perzisch en het Nederlands. | In her free time she writes poetry in Persian and Dutch.
 `,
   grammar: [

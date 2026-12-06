@@ -1,62 +1,62 @@
 /* Les 25 — Nuance en toon (C1). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 25, level: "C1", title: "Nuance en toon",
-  tt: "Nuance and tone | الفروق الدقيقة والنبرة | ظرافت و لحن | Nuans û awaz | وردەکاری و تۆن | Faahfaahin iyo codka | Нюансы и тон | Нюанси і тон | Նրբերանգ և տոն",
+  tt: "Nuance and tone | الفروق الدقيقة والنبرة | ظرافت و لحن | Nuans û awaz | وردەکاری و تۆن | Faahfaahin iyo codka | Нюансы и тон | Нюанси і тон | Նրբերանգ և տոն | Nüans ve ton",
   words: `
 # 🎭 Toon
-🎨 de nuance ~ nuances | nuance, shade of meaning | الفارق الدقيق | ظرافت، تفاوت ظریف | nuans | جیاوازیی ورد | farqi yar | нюанс | нюанс | նրբերանգ
+🎨 de nuance ~ nuances | nuance, shade of meaning | الفارق الدقيق | ظرافت، تفاوت ظریف | nuans | جیاوازیی ورد | farqi yar | нюанс | нюанс | նրբերանգ | nüans, ince fark
 > In de discussie ontbrak de nuance. | The nuance was missing in the discussion.
-🎵 de toon ~ tonen | tone | النبرة | لحن | awaz | تۆن، شێواز | cod, qaab | тон | тон | տոն
+🎵 de toon ~ tonen | tone | النبرة | لحن | awaz | تۆن، شێواز | cod, qaab | тон | тон | տոն | ton, ses tonu
 > Het gaat niet om wat je zegt, maar om de toon. | It's not about what you say, but about the tone.
-😏 de ironie | irony | السخرية | کنایه | îronî | گاڵتەجاڕی | maad-qosol | ирония | іронія | հեգնանք
+😏 de ironie | irony | السخرية | کنایه | îronî | گاڵتەجاڕی | maad-qosol | ирония | іронія | հեգնանք | ironi
 > Hij zei het met een beetje ironie. | He said it with a touch of irony.
-🖼️ de indruk ~ indrukken | impression | الانطباع | برداشت، تأثیر | bandor | کاریگەری، تێڕوانین | aragti | впечатление | враження | տպավորություն
+🖼️ de indruk ~ indrukken | impression | الانطباع | برداشت، تأثیر | bandor | کاریگەری، تێڕوانین | aragti | впечатление | враження | տպավորություն | izlenim
 > Ze maakte een goede indruk tijdens het gesprek. | She made a good impression during the interview.
-🤷 het misverstand ~ misverstanden | misunderstanding | سوء الفهم | سوءتفاهم | şaşfêmkirin | تێنەگەیشتن | is-faham-waa | недоразумение | непорозуміння | թյուրիմացություն
+🤷 het misverstand ~ misverstanden | misunderstanding | سوء الفهم | سوءتفاهم | şaşfêmkirin | تێنەگەیشتن | is-faham-waa | недоразумение | непорозуміння | թյուրիմացություն | yanlış anlama
 > Ik denk dat er een misverstand is. | I think there is a misunderstanding.
-🎯 de bedoeling ~ bedoelingen | intention | النيّة، القصد | قصد، منظور | mebest | مەبەست | ujeeddo | намерение | намір | մտադրություն
+🎯 de bedoeling ~ bedoelingen | intention | النيّة، القصد | قصد، منظور | mebest | مەبەست | ujeeddo | намерение | намір | մտադրություն | niyet, amaç
 > Het was niet mijn bedoeling om je te kwetsen. | It was not my intention to hurt you.
-🎩 de beleefdheid | politeness | الأدب، اللباقة | ادب | edeb | ڕێزداری | edeb | вежливость | ввічливість | քաղաքավարություն
+🎩 de beleefdheid | politeness | الأدب، اللباقة | ادب | edeb | ڕێزداری | edeb | вежливость | ввічливість | քաղաքավարություն | nezaket
 > Uit beleefdheid zei ze niets. | Out of politeness she said nothing.
-🎈 de overdrijving ~ overdrijvingen | exaggeration | المبالغة | اغراق | zêdegavî | زیادەڕۆیی | buunbuunin | преувеличение | перебільшення | չափազանցություն
+🎈 de overdrijving ~ overdrijvingen | exaggeration | المبالغة | اغراق | zêdegavî | زیادەڕۆیی | buunbuunin | преувеличение | перебільшення | չափազանցություն | abartı
 > Duizend keer? Dat is een overdrijving! | A thousand times? That's an exaggeration!
-💐 het compliment ~ complimenten | compliment | الإطراء | تعریف، تمجید | pesn | ستایش | amaan | комплимент | комплімент | հաճոյախոսություն
+💐 het compliment ~ complimenten | compliment | الإطراء | تعریف، تمجید | pesn | ستایش | amaan | комплимент | комплімент | հաճոյախոսություն | iltifat
 > Dank je voor het compliment! | Thank you for the compliment!
 # 🎚️ Zwakker en sterker
-🤏 enigszins | somewhat, slightly | إلى حدّ ما | تا حدی | hinekî | تاڕادەیەک | xoogaa | несколько, слегка | дещо, трохи | որոշ չափով
+🤏 enigszins | somewhat, slightly | إلى حدّ ما | تا حدی | hinekî | تاڕادەیەک | xoogaa | несколько, слегка | дещо, трохи | որոշ չափով | biraz, bir ölçüde
 > Ik ben het enigszins met je eens. | I somewhat agree with you.
-📶 tamelijk | fairly, reasonably | إلى حدّ ما | نسبتاً | bi qasî | بەڕادەیەک | ilaa xad | довольно | доволі | բավական
+📶 tamelijk | fairly, reasonably | إلى حدّ ما | نسبتاً | bi qasî | بەڕادەیەک | ilaa xad | довольно | доволі | բավական | oldukça
 > Mijn Nederlands is tamelijk goed. | My Dutch is fairly good.
-😬 nogal | rather, quite | نوعاً ما | نسبتاً | hinekî zêde | تاڕادەیەک | xoogaa badan | довольно | досить | բավականին
+😬 nogal | rather, quite | نوعاً ما | نسبتاً | hinekî zêde | تاڕادەیەک | xoogaa badan | довольно | досить | բավականին | epey, oldukça
 > Het was nogal druk in de trein. | It was rather busy on the train.
-📈 behoorlijk | considerable; quite (a lot); decent | كبير؛ لائق | قابل توجه؛ مناسب | baş, zêde | باش، زۆر | aad; habboon | значительный; порядочный | неабиякий; пристойний | բավականին; պատշաճ
+📈 behoorlijk | considerable; quite (a lot); decent | كبير؛ لائق | قابل توجه؛ مناسب | baş, zêde | باش، زۆر | aad; habboon | значительный; порядочный | неабиякий; пристойний | բավականին; պատշաճ | epey; dişe dokunur, düzgün
 > Dat is een behoorlijk bedrag. | That is a considerable amount.
-🔝 uiterst | extremely | للغاية | بسیار، فوق‌العاده | pir zêde | لە ڕادەبەدەر | aad iyo aad | крайне | вкрай | չափազանց
+🔝 uiterst | extremely | للغاية | بسیار، فوق‌العاده | pir zêde | لە ڕادەبەدەر | aad iyo aad | крайне | вкрай | չափազանց | son derece
 > Dit is een uiterst gevoelig onderwerp. | This is an extremely sensitive topic.
-🤔 vermoedelijk | presumably, probably | على الأرجح | احتمالاً | dibe ku | لەوانەیە | malaha | предположительно | імовірно | ենթադրաբար
+🤔 vermoedelijk | presumably, probably | على الأرجح | احتمالاً | dibe ku | لەوانەیە | malaha | предположительно | імовірно | ենթադրաբար | muhtemelen, tahminen
 > De trein heeft vermoedelijk een half uur vertraging. | The train is probably half an hour late.
-🌤️ wellicht | perhaps | ربّما | شاید | belkî | لەوانەیە | laga yaabee | возможно | можливо | միգուցե
+🌤️ wellicht | perhaps | ربّما | شاید | belkî | لەوانەیە | laga yaabee | возможно | можливо | միգուցե | belki
 > Wellicht kunnen we volgende week afspreken. | Perhaps we can meet next week.
-🔀 eventueel | possibly, if necessary | عند الحاجة، ربّما | احتمالاً، در صورت لزوم | heke pêwîst be | ئەگەر پێویست بێت | haddii loo baahdo | при необходимости | за потреби | անհրաժեշտության դեպքում
+🔀 eventueel | possibly, if necessary | عند الحاجة، ربّما | احتمالاً، در صورت لزوم | heke pêwîst be | ئەگەر پێویست بێت | haddii loo baahdo | при необходимости | за потреби | անհրաժեշտության դեպքում | gerekirse, olası
 > Eventueel kunnen we het per e-mail regelen. | If necessary, we can arrange it by e-mail.
 # 📏 Eigenschappen
-😉 ironisch | ironic | ساخر | کنایه‌آمیز | îronîk | گاڵتەئامێز | maad ah | иронический | іронічний | հեգնական
+😉 ironisch | ironic | ساخر | کنایه‌آمیز | îronîk | گاڵتەئامێز | maad ah | иронический | іронічний | հեգնական | ironik
 > Bedoel je dat serieus, of was dat ironisch? | Do you mean that seriously, or was that ironic?
-🕊️ diplomatiek | diplomatic | دبلوماسي | دیپلماتیک | dîplomatîk | دیپلۆماسی | xeeladaysan | дипломатичный | дипломатичний | դիվանագիտական
+🕊️ diplomatiek | diplomatic | دبلوماسي | دیپلماتیک | dîplomatîk | دیپلۆماسی | xeeladaysan | дипломатичный | дипломатичний | դիվանագիտական | diplomatik
 > Ze gaf een diplomatiek antwoord. | She gave a diplomatic answer.
-🫧 gevoelig | sensitive | حسّاس | حساس | hestiyar | هەستیار | dareen badan | чувствительный | чутливий | զգայուն
+🫧 gevoelig | sensitive | حسّاس | حساس | hestiyar | هەستیار | dareen badan | чувствительный | чутливий | զգայուն | hassas, duyarlı
 > Geloof is voor veel mensen een gevoelig onderwerp. | Religion is a sensitive topic for many people.
 # 🔁 Werkwoorden
-🎈 overdrijven | to exaggerate | يبالغ | اغراق کردن | zêde kirin | زیادەڕۆیی کردن | buunbuunin | преувеличивать | перебільшувати | չափազանցնել
+🎈 overdrijven | to exaggerate | يبالغ | اغراق کردن | zêde kirin | زیادەڕۆیی کردن | buunbuunin | преувеличивать | перебільшувати | չափազանցնել | abartmak
 > Je overdrijft! Zo erg is het niet. | You're exaggerating! It's not that bad.
-🎚️ nuanceren | to nuance, to qualify | يدقّق، يخفّف | تعدیل کردن | nuans kirin | وردکردنەوە | faahfaahin | уточнять, смягчать | уточнювати | նրբացնել
+🎚️ nuanceren | to nuance, to qualify | يدقّق، يخفّف | تعدیل کردن | nuans kirin | وردکردنەوە | faahfaahin | уточнять, смягчать | уточнювати | նրբացնել | nüanslı ifade etmek, yumuşatmak
 > Ik wil mijn uitspraak graag nuanceren. | I would like to qualify my statement.
-👉 suggereren | to suggest, to imply | يلمّح | القا کردن، اشاره کردن | îma kirin | ئاماژەپێدان | tilmaamid | намекать | натякати | ակնարկել
+👉 suggereren | to suggest, to imply | يلمّح | القا کردن، اشاره کردن | îma kirin | ئاماژەپێدان | tilmaamid | намекать | натякати | ակնարկել | ima etmek, önermek
 > Wil je suggereren dat ik lieg? | Are you suggesting that I am lying?
-↪️ vermijden | to avoid | يتجنّب | اجتناب کردن | jê dûr ketin | خۆلادان | ka fogaansho | избегать | уникати | խուսափել
+↪️ vermijden | to avoid | يتجنّب | اجتناب کردن | jê dûr ketin | خۆلادان | ka fogaansho | избегать | уникати | խուսափել | kaçınmak
 > Probeer moeilijke woorden te vermijden. | Try to avoid difficult words.
-💔 kwetsen | to hurt (feelings) | يجرح (المشاعر) | رنجاندن | dil şikandin | دڵشکاندن | dhaawicid (dareen) | обижать, ранить | ображати, ранити | վիրավորել
+💔 kwetsen | to hurt (feelings) | يجرح (المشاعر) | رنجاندن | dil şikandin | دڵشکاندن | dhaawicid (dareen) | обижать, ранить | ображати, ранити | վիրավորել | (birinin) kalbini kırmak
 > Zijn opmerking heeft haar gekwetst. | His remark hurt her.
 `,
   grammar: [

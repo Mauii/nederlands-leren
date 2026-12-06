@@ -1,5 +1,5 @@
 /* Nederlands leren – service worker. Made by tools/build_sw.py: do not edit by hand. */
-const VERSION = "nl-0fc933289daa";
+const VERSION = "nl-11de32864e20";
 const AUDIO = "nl-audio-397e6a3e";   // recordings: kept once heard, also without internet
 const FILES = [
   "index.html",

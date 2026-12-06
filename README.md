@@ -1,8 +1,8 @@
 # Nederlands leren – A1 tot C2
 
-Een eenvoudige app om Nederlands te leren, van beginner (A1) tot universitair niveau (C2), volgens het Europees Referentiekader (ERK / CEFR). De uitleg is te lezen in 10 talen.
+Een eenvoudige app om Nederlands te leren, van beginner (A1) tot universitair niveau (C2), volgens het Europees Referentiekader (ERK / CEFR). De uitleg is te lezen in 11 talen.
 
-**Interfacetalen:** Nederlands, Engels, Arabisch, Perzisch (Farsi/Dari), Koerdisch (Kurmancî en Soranî), Somalisch, Russisch, Oekraïens en Armeens.
+**Interfacetalen:** Nederlands, Engels, Arabisch, Perzisch (Farsi/Dari), Koerdisch (Kurmancî en Soranî), Somalisch, Russisch, Oekraïens, Armeens en Turks.
 
 **Wat zit erin**
 - 29 lessen (0–28), ongeveer 790 woorden met een voorbeeldzin, 84 grammaticaonderwerpen en bijna 200 werkwoorden met vervoegingstabellen.
@@ -90,7 +90,7 @@ De opnames zijn gemaakt met [Piper](https://github.com/OHF-Voice/piper1-gpl), ee
 | C2 | 28 | Stijl en literatuur |
 
 **Wat wordt in welke taal vertaald**
-- **A1:** alles, in alle 10 talen.
+- **A1:** alles, in alle 11 talen.
 - **A2:** woorden en grammatica-uitleg in alle talen. De voorbeeldzinnen en teksten zijn in het Engels vertaald.
 - **B1–C2:** woorden in alle talen. De grammatica-uitleg is in het Nederlands en Engels, de voorbeeldzinnen en teksten in het Engels. Op dit niveau leest de leerder de uitleg steeds vaker in het Nederlands.
 
@@ -117,10 +117,10 @@ Open een lesbestand in een teksteditor (bijvoorbeeld Kladblok of VS Code). Bewaa
 
 **Woorden**: één regel per woord, met daaronder de voorbeeldzin:
 ```
-🏠 het huis ~ huizen | house | بيت | خانه | xanî | ماڵ | guri | дом | дім | տուն
+🏠 het huis ~ huizen | house | بيت | خانه | xanî | ماڵ | guri | дом | дім | տուն | ev
 > Ons huis is klein. | Our house is small.
 ```
-De volgorde is: emoji, Nederlands (`~` meervoud), dan `en | ar | fa | kmr | ckb | so | ru | uk | hy`.
+De volgorde is: emoji, Nederlands (`~` meervoud), dan `en | ar | fa | kmr | ckb | so | ru | uk | hy | tr`.
 Bij een werkwoord begint het Engels met **"to "** (`to work`). Zet het werkwoord dan ook onderaan in `NL.addVerbs(...)`.
 
 **Werkwoorden** (onderaan elk lesbestand):
@@ -139,7 +139,7 @@ Ik ___ elke dag naar school. [gaan] > ga {ga|gaat|gaan}
 
 ## 5. Een taal toevoegen
 
-Bijvoorbeeld Turks, Pools of Frans:
+Bijvoorbeeld Pools, Spaans of Frans:
 1. `js/core.js`: voeg de taalcode toe aan de lijst `TR` (bijvoorbeeld `"fr"`). De volgorde van deze lijst is de volgorde van de kolommen in de lesbestanden.
 2. `js/i18n.js`: voeg de taal toe aan `langs` (naam, Nederlandse naam, `dir: "rtl"` voor talen die van rechts naar links gaan). Voeg ook een blok `add("fr", \` … \`)` toe met de vertaalde knoppen en menu's. Je kunt het Engelse blok als voorbeeld kopiëren.
 3. Voeg in de lesbestanden en in `data/glossary.js` een kolom **achteraan** toe. Dat kan geleidelijk: zolang een vertaling ontbreekt, toont de app het Engels.
@@ -179,4 +179,4 @@ Wat je in de uitvoer ziet:
 - `UNKNOWN`: woorden in voorbeeldzinnen of teksten die niet vertaald kunnen worden. Voeg ze toe aan `data/glossary.js`. Een eigennaam zet je in de lijst `NAMES` in `tools/checks.js`.
 - `ERRORS`: JavaScript-fouten. Dit moet leeg zijn.
 
-Op dit moment geven alle 29 lessen in alle 10 interfacetalen `UNKNOWN (0)` en geen fouten.
+Op dit moment geven alle 29 lessen in alle 11 interfacetalen `UNKNOWN (0)` en geen fouten.

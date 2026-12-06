@@ -1,62 +1,62 @@
 /* Les 22 — Discussiëren en argumenteren (B2). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 22, level: "B2", title: "Discussiëren en argumenteren",
-  tt: "Discussing and arguing | النقاش والحِجاج | بحث و استدلال | Nîqaş û argumankirin | گفتوگۆ و بەڵگەهێنانەوە | Doodaha iyo doodid | Дискуссия и аргументация | Дискусія та аргументація | Քննարկում և փաստարկում",
+  tt: "Discussing and arguing | النقاش والحِجاج | بحث و استدلال | Nîqaş û argumankirin | گفتوگۆ و بەڵگەهێنانەوە | Doodaha iyo doodid | Дискуссия и аргументация | Дискусія та аргументація | Քննարկում և փաստարկում | Tartışmak ve görüş savunmak",
   words: `
 # 🗣️ De discussie
-💬 de discussie ~ discussies | discussion | النقاش | بحث | nîqaş | گفتوگۆ | dood | дискуссия | дискусія | քննարկում
+💬 de discussie ~ discussies | discussion | النقاش | بحث | nîqaş | گفتوگۆ | dood | дискуссия | дискусія | քննարկում | tartışma
 > Na de film hadden we een lange discussie. | After the film we had a long discussion.
-🎤 het debat ~ debatten | debate | المناظرة | مناظره | debat | دیبەیت | dood-wadaag | дебаты | дебати | բանավեճ
+🎤 het debat ~ debatten | debate | المناظرة | مناظره | debat | دیبەیت | dood-wadaag | дебаты | дебати | բանավեճ | münazara
 > Vanavond is er op televisie een debat over de verkiezingen. | Tonight there is a debate on television about the elections.
-🧭 het standpunt ~ standpunten | point of view, position | الموقف | دیدگاه | helwest | هەڵوێست | aragti | точка зрения, позиция | позиція, точка зору | տեսակետ
+🧭 het standpunt ~ standpunten | point of view, position | الموقف | دیدگاه | helwest | هەڵوێست | aragti | точка зрения, позиция | позиція, точка зору | տեսակետ | görüş, tutum
 > Wat is jouw standpunt over thuiswerken? | What is your position on working from home?
-📢 de stelling ~ stellingen | statement, proposition (for debate) | الأطروحة | گزاره، ادعا | têz | تێز | qodob dood | тезис | теза | թեզ
+📢 de stelling ~ stellingen | statement, proposition (for debate) | الأطروحة | گزاره، ادعا | têz | تێز | qodob dood | тезис | теза | թեզ | önerme, tez (tartışma için)
 > De stelling is: iedereen moet twee talen spreken. | The statement is: everyone should speak two languages.
-🧱 het argument ~ argumenten | argument (reason) | الحجّة | استدلال، دلیل | arguman | بەڵگە | doodnaan | аргумент | аргумент | փաստարկ
+🧱 het argument ~ argumenten | argument (reason) | الحجّة | استدلال، دلیل | arguman | بەڵگە | doodnaan | аргумент | аргумент | փաստարկ | argüman, gerekçe
 > Dat is een goed argument, maar ik ben het er niet mee eens. | That is a good argument, but I don't agree with it.
-📌 het feit ~ feiten | fact | الحقيقة، الواقعة | واقعیت | rastî | ڕاستی | xaqiiqo | факт | факт | փաստ
+📌 het feit ~ feiten | fact | الحقيقة، الواقعة | واقعیت | rastî | ڕاستی | xaqiiqo | факт | факт | փաստ | olgu, gerçek
 > Dat is geen mening, dat is een feit. | That is not an opinion, that is a fact.
-🔍 het bewijs ~ bewijzen | proof, evidence | الدليل | مدرک، دلیل | delîl | بەڵگە | caddayn | доказательство | доказ | ապացույց
+🔍 het bewijs ~ bewijzen | proof, evidence | الدليل | مدرک، دلیل | delîl | بەڵگە | caddayn | доказательство | доказ | ապացույց | kanıt
 > Heb je bewijs voor wat je zegt? | Do you have evidence for what you are saying?
-👍 de voorstander ~ voorstanders | supporter, proponent | المؤيّد | موافق، طرفدار | alîgir | لایەنگر | taageere | сторонник | прихильник | կողմնակից
+👍 de voorstander ~ voorstanders | supporter, proponent | المؤيّد | موافق، طرفدار | alîgir | لایەنگر | taageere | сторонник | прихильник | կողմնակից | taraftar, destekçi
 > Ik ben voorstander van gratis openbaar vervoer. | I am in favour of free public transport.
-👎 de tegenstander ~ tegenstanders | opponent | المعارض | مخالف | dijber | دژبەر | ka soo horjeede | противник | противник | հակառակորդ
+👎 de tegenstander ~ tegenstanders | opponent | المعارض | مخالف | dijber | دژبەر | ka soo horjeede | противник | противник | հակառակորդ | karşıt, rakip
 > De tegenstanders zeggen dat het te duur is. | The opponents say that it is too expensive.
 # ⚖️ Oorzaak en gevolg
-🌱 de oorzaak ~ oorzaken | cause | السبب | علت | sedem | هۆکار | sabab | причина | причина | պատճառ
+🌱 de oorzaak ~ oorzaken | cause | السبب | علت | sedem | هۆکار | sabab | причина | причина | պատճառ | neden
 > Wat is de oorzaak van het probleem? | What is the cause of the problem?
-🌊 het gevolg ~ gevolgen | consequence, result | العاقبة، النتيجة | پیامد | encam | دەرەنجام | cawaaqib | последствие | наслідок | հետևանք
+🌊 het gevolg ~ gevolgen | consequence, result | العاقبة، النتيجة | پیامد | encam | دەرەنجام | cawaaqib | последствие | наслідок | հետևանք | sonuç
 > Wat zijn de gevolgen van deze beslissing? | What are the consequences of this decision?
-🗯️ de kritiek | criticism | النقد | انتقاد | rexne | ڕەخنە | dhaleeceyn | критика | критика | քննադատություն
+🗯️ de kritiek | criticism | النقد | انتقاد | rexne | ڕەخنە | dhaleeceyn | критика | критика | քննադատություն | eleştiri
 > Hij kan slecht tegen kritiek. | He doesn't take criticism well.
-🙈 het vooroordeel ~ vooroordelen | prejudice | الحكم المسبق | پیش‌داوری | pêşdarazî | پێشداوەری | eex | предрассудок | упередження | նախապաշարմունք
+🙈 het vooroordeel ~ vooroordelen | prejudice | الحكم المسبق | پیش‌داوری | pêşdarazî | پێشداوەری | eex | предрассудок | упередження | նախապաշարմունք | önyargı
 > Iedereen heeft vooroordelen, maar je kunt erover praten. | Everyone has prejudices, but you can talk about them.
 # 📏 Eigenschappen
-🎯 overtuigend | convincing | مقنع | قانع‌کننده | qanihker | قایلکەر | lagu qanco | убедительный | переконливий | համոզիչ
+🎯 overtuigend | convincing | مقنع | قانع‌کننده | qanihker | قایلکەر | lagu qanco | убедительный | переконливий | համոզիչ | ikna edici
 > Zijn argumenten waren niet erg overtuigend. | His arguments were not very convincing.
-🔬 objectief | objective | موضوعي | عینی، بی‌طرف | objektîf | بابەتی | dhexdhexaad | объективный | об'єктивний | օբյեկտիվ
+🔬 objectief | objective | موضوعي | عینی، بی‌طرف | objektîf | بابەتی | dhexdhexaad | объективный | об'єктивний | օբյեկտիվ | nesnel
 > Een journalist moet zo objectief mogelijk zijn. | A journalist should be as objective as possible.
-💭 subjectief | subjective | ذاتي | ذهنی | subjektîf | خودی | shakhsi | субъективный | суб'єктивний | սուբյեկտիվ
+💭 subjectief | subjective | ذاتي | ذهنی | subjektîf | خودی | shakhsi | субъективный | суб'єктивний | սուբյեկտիվ | öznel
 > Wat mooi is, is subjectief. | What is beautiful is subjective.
-✔️ terecht | rightly, justified | محقّ، مبرَّر | به‌حق | bi heq | بەحەق | xaq ku leh | справедливо, обоснованно | слушно, обґрунтовано | իրավացիորեն
+✔️ terecht | rightly, justified | محقّ، مبرَّر | به‌حق | bi heq | بەحەق | xaq ku leh | справедливо, обоснованно | слушно, обґрунтовано | իրավացիորեն | haklı olarak, yerinde
 > Je zegt terecht dat het te duur is. | You rightly say that it is too expensive.
 # 🔁 Werkwoorden
-📣 beweren | to claim, to assert | يدّعي | ادعا کردن | îdîa kirin | بانگەشەکردن | sheegasho | утверждать | стверджувати | պնդել
+📣 beweren | to claim, to assert | يدّعي | ادعا کردن | îdîa kirin | بانگەشەکردن | sheegasho | утверждать | стверджувати | պնդել | iddia etmek
 > Hij beweert dat hij niets wist. | He claims that he knew nothing.
-🛡️ weerleggen | to refute | يدحض | رد کردن (استدلال) | betal kirin (arguman) | ڕەتکردنەوە | beenin | опровергать | спростовувати | հերքել
+🛡️ weerleggen | to refute | يدحض | رد کردن (استدلال) | betal kirin (arguman) | ڕەتکردنەوە | beenin | опровергать | спростовувати | հերքել | çürütmek
 > Zij weerlegde zijn argument met cijfers. | She refuted his argument with figures.
-❗ benadrukken | to emphasise | يؤكّد على | تأکید کردن | tekez kirin | جەختکردنەوە | xoojin | подчёркивать | наголошувати | շեշտել
+❗ benadrukken | to emphasise | يؤكّد على | تأکید کردن | tekez kirin | جەختکردنەوە | xoojin | подчёркивать | наголошувати | շեշտել | vurgulamak
 > Ik wil benadrukken dat dit mijn eigen mening is. | I want to emphasise that this is my own opinion.
-🙇 toegeven | to admit; to give in | يعترف؛ يتنازل | اعتراف کردن؛ کوتاه آمدن | qebûl kirin; teslîm bûn | دانپێدانان؛ ملدان | qirasho; u hoggaansamid | признавать; уступать | визнавати; поступатися | ընդունել; զիջել
+🙇 toegeven | to admit; to give in | يعترف؛ يتنازل | اعتراف کردن؛ کوتاه آمدن | qebûl kirin; teslîm bûn | دانپێدانان؛ ملدان | qirasho; u hoggaansamid | признавать; уступать | визнавати; поступатися | ընդունել; զիջել | kabul etmek; boyun eğmek
 > Ik moet toegeven dat je gelijk hebt. | I have to admit that you are right.
-🏗️ onderbouwen | to substantiate, to support (with arguments) | يدعم بالحجج | مستدل کردن | bi delîlan piştgirî kirin | بە بەڵگە پشتگیریکردن | ku taageerid caddayn | обосновывать | обґрунтовувати | հիմնավորել
+🏗️ onderbouwen | to substantiate, to support (with arguments) | يدعم بالحجج | مستدل کردن | bi delîlan piştgirî kirin | بە بەڵگە پشتگیریکردن | ku taageerid caddayn | обосновывать | обґрунтовувати | հիմնավորել | temellendirmek, (gerekçelerle) desteklemek
 > Onderbouw je mening met argumenten. | Support your opinion with arguments.
-🛡️ verdedigen | to defend | يدافع عن | دفاع کردن | parastin | بەرگریکردن | difaacid | защищать | захищати | պաշտպանել
+🛡️ verdedigen | to defend | يدافع عن | دفاع کردن | parastin | بەرگریکردن | difaacid | защищать | захищати | պաշտպանել | savunmak
 > Hij verdedigde zijn standpunt goed. | He defended his position well.
-🙅 tegenspreken | to contradict | يناقض | مخالفت کردن، نقض کردن | dijberî kirin | دژایەتیکردن | ka horyimaad | возражать, противоречить | заперечувати, суперечити | հակաճառել
+🙅 tegenspreken | to contradict | يناقض | مخالفت کردن، نقض کردن | dijberî kirin | دژایەتیکردن | ka horyimaad | возражать, противоречить | заперечувати, суперечити | հակաճառել | itiraz etmek, karşı çıkmak
 > Mijn kinderen spreken me altijd tegen! | My children always contradict me!
-🧲 beïnvloeden | to influence | يؤثّر على | تأثیر گذاشتن | bandor kirin | کاریگەری کردن | saameyn | влиять | впливати | ազդել
+🧲 beïnvloeden | to influence | يؤثّر على | تأثیر گذاشتن | bandor kirin | کاریگەری کردن | saameyn | влиять | впливати | ազդել | etkilemek
 > Sociale media beïnvloeden onze mening. | Social media influence our opinion.
 `,
   grammar: [

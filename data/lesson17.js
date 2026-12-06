@@ -1,61 +1,61 @@
 /* Les 17 — Nieuws en media (B1). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 17, level: "B1", title: "Nieuws en media",
-  tt: "News and media | الأخبار والإعلام | اخبار و رسانه‌ها | Nûçe û medya | هەواڵ و میدیا | Wararka iyo warbaahinta | Новости и СМИ | Новини та медіа | Լուրեր և լրատվամիջոցներ",
+  tt: "News and media | الأخبار والإعلام | اخبار و رسانه‌ها | Nûçe û medya | هەواڵ و میدیا | Wararka iyo warbaahinta | Новости и СМИ | Новини та медіа | Լուրեր և լրատվամիջոցներ | Haberler ve medya",
   words: `
 # 📰 Media
-📰 het nieuws | news | الأخبار | اخبار | nûçe | هەواڵ | warar | новости | новини | լուրեր
+📰 het nieuws | news | الأخبار | اخبار | nûçe | هەواڵ | warar | новости | новини | լուրեր | haberler
 > Ik kijk elke avond naar het nieuws. | I watch the news every evening.
-🗞️ de krant ~ kranten | newspaper | الجريدة | روزنامه | rojname | ڕۆژنامە | wargeys | газета | газета | թերթ
+🗞️ de krant ~ kranten | newspaper | الجريدة | روزنامه | rojname | ڕۆژنامە | wargeys | газета | газета | թերթ | gazete
 > Op de website van de krant staat een interessant artikel. | There is an interesting article on the newspaper's website.
-📄 het artikel ~ artikelen | article | المقال | مقاله | gotar | وتار | maqaal | статья | стаття | հոդված
+📄 het artikel ~ artikelen | article | المقال | مقاله | gotar | وتار | maqaal | статья | стаття | հոդված | makale
 > Het artikel gaat over de woningnood. | The article is about the housing shortage.
-🎙️ de journalist ~ journalisten | journalist | الصحفي | روزنامه‌نگار | rojnamevan | ڕۆژنامەنووس | wariye | журналист | журналіст | լրագրող
+🎙️ de journalist ~ journalisten | journalist | الصحفي | روزنامه‌نگار | rojnamevan | ڕۆژنامەنووس | wariye | журналист | журналіст | լրագրող | gazeteci
 > De journalist stelt kritische vragen. | The journalist asks critical questions.
-🌐 het internet | internet | الإنترنت | اینترنت | înternet | ئینتەرنێت | internet | интернет | інтернет | ինտերնետ
+🌐 het internet | internet | الإنترنت | اینترنت | înternet | ئینتەرنێت | internet | интернет | інтернет | ինտերնետ | internet
 > Op internet vind je veel informatie. | You find a lot of information on the internet.
-📱 de sociale media | social media | وسائل التواصل الاجتماعي | شبکه‌های اجتماعی | medyaya civakî | سۆشیاڵ میدیا | baraha bulshada | соцсети | соцмережі | սոցիալական ցանցեր
+📱 de sociale media | social media | وسائل التواصل الاجتماعي | شبکه‌های اجتماعی | medyaya civakî | سۆشیاڵ میدیا | baraha bulshada | соцсети | соцмережі | սոցիալական ցանցեր | sosyal medya
 > Jongeren lezen het nieuws vooral op sociale media. | Young people mainly read the news on social media.
-🌍 de wereld | world | العالم | جهان | cîhan | جیهان | adduun | мир | світ | աշխարհ
+🌍 de wereld | world | العالم | جهان | cîhan | جیهان | adduun | мир | світ | աշխարհ | dünya
 > Er gebeurt veel in de wereld. | A lot is happening in the world.
-🏷️ het onderwerp ~ onderwerpen | subject, topic | الموضوع | موضوع | mijar | بابەت | mawduuc | тема | тема | թեմա
+🏷️ het onderwerp ~ onderwerpen | subject, topic | الموضوع | موضوع | mijar | بابەت | mawduuc | тема | тема | թեմա | konu
 > Klimaat is een belangrijk onderwerp. | Climate is an important topic.
-🌦️ het weerbericht ~ weerberichten | weather forecast | النشرة الجوية | پیش‌بینی هوا | pêşbîniya hewayê | پێشبینی کەشوهەوا | saadaasha hawada | прогноз погоды | прогноз погоди | եղանակի տեսություն
+🌦️ het weerbericht ~ weerberichten | weather forecast | النشرة الجوية | پیش‌بینی هوا | pêşbîniya hewayê | پێشبینی کەشوهەوا | saadaasha hawada | прогноз погоды | прогноз погоди | եղանակի տեսություն | hava durumu
 > Volgens het weerbericht gaat het morgen regenen. | According to the weather forecast it is going to rain tomorrow.
-🔎 de bron ~ bronnen | source | المصدر | منبع | çavkanî | سەرچاوە | il, xigasho | источник | джерело | աղբյուր
+🔎 de bron ~ bronnen | source | المصدر | منبع | çavkanî | سەرچاوە | il, xigasho | источник | джерело | աղբյուր | kaynak
 > Controleer altijd de bron van een bericht. | Always check the source of a message.
-🤥 het nepnieuws | fake news | الأخبار الكاذبة | اخبار جعلی | nûçeyên derew | هەواڵی ساختە | warar been ah | фейковые новости | фейкові новини | կեղծ լուրեր
+🤥 het nepnieuws | fake news | الأخبار الكاذبة | اخبار جعلی | nûçeyên derew | هەواڵی ساختە | warar been ah | фейковые новости | фейкові новини | կեղծ լուրեր | sahte haber
 > Nepnieuws wordt snel verspreid. | Fake news is spread quickly.
 # 🏛️ Politiek
-🏛️ de regering ~ regeringen | government | الحكومة | دولت | hikûmet | حکومەت | dowlad | правительство | уряд | կառավարություն
+🏛️ de regering ~ regeringen | government | الحكومة | دولت | hikûmet | حکومەت | dowlad | правительство | уряд | կառավարություն | hükümet
 > De regering heeft nieuwe regels gemaakt. | The government has made new rules.
-🗳️ de politiek | politics | السياسة | سیاست | siyaset | سیاسەت | siyaasad | политика | політика | քաղաքականություն
+🗳️ de politiek | politics | السياسة | سیاست | siyaset | سیاسەت | siyaasad | политика | політика | քաղաքականություն | siyaset
 > Ik ben niet zo geïnteresseerd in politiek. | I'm not very interested in politics.
-✅ de verkiezing ~ verkiezingen | election | الانتخابات | انتخابات | hilbijartin | هەڵبژاردن | doorasho | выборы | вибори | ընտրություններ
+✅ de verkiezing ~ verkiezingen | election | الانتخابات | انتخابات | hilbijartin | هەڵبژاردن | doorasho | выборы | вибори | ընտրություններ | seçim
 > In maart zijn er verkiezingen voor de gemeenteraad. | In March there are elections for the municipal council.
-👔 de minister ~ ministers | minister | الوزير | وزیر | wezîr | وەزیر | wasiir | министр | міністр | նախարար
+👔 de minister ~ ministers | minister | الوزير | وزیر | wezîr | وەزیر | wasiir | министр | міністр | նախարար | bakan
 > De minister wordt door journalisten geïnterviewd. | The minister is interviewed by journalists.
-💥 de oorlog ~ oorlogen | war | الحرب | جنگ | şer | جەنگ | dagaal | война | війна | պատերազմ
+💥 de oorlog ~ oorlogen | war | الحرب | جنگ | şer | جەنگ | dagaal | война | війна | պատերազմ | savaş
 > Door de oorlog moesten miljoenen mensen vluchten. | Because of the war millions of people had to flee.
-🕊️ de vrede | peace | السلام | صلح | aştî | ئاشتی | nabad | мир (не война) | мир (не війна) | խաղաղություն
+🕊️ de vrede | peace | السلام | صلح | aştî | ئاشتی | nabad | мир (не война) | мир (не війна) | խաղաղություն | barış
 > Iedereen hoopt op vrede. | Everyone hopes for peace.
-⏱️ actueel | current, topical | راهن | روز، جاری | rojane | ڕۆژانە | hadda socda | актуальный | актуальний | արդիական
+⏱️ actueel | current, topical | راهن | روز، جاری | rojane | ڕۆژانە | hadda socda | актуальный | актуальний | արդիական | güncel
 > Dit is een actueel onderwerp. | This is a topical subject.
-🌐 openbaar | public | عامّ، علني | عمومی | giştî | گشتی | dadweyne | общественный, публичный | громадський, публічний | հանրային
+🌐 openbaar | public | عامّ، علني | عمومی | giştî | گشتی | dadweyne | общественный, публичный | громадський, публічний | հանրային | kamusal, herkese açık
 > Het openbaar vervoer is duur in Nederland. | Public transport is expensive in the Netherlands.
 # 🔁 Werkwoorden
-❗ gebeuren | to happen | يحدث | اتفاق افتادن | qewimîn | ڕوودان | dhicid | происходить | відбуватися | պատահել
+❗ gebeuren | to happen | يحدث | اتفاق افتادن | qewimîn | ڕوودان | dhicid | происходить | відбуватися | պատահել | olmak, meydana gelmek
 > Wat is er gebeurd? | What happened?
-📍 plaatsvinden | to take place | يُقام، يحدث | برگزار شدن | pêk hatin | بەڕێوەچوون | dhici, qabsoomid | состояться | відбуватися | տեղի ունենալ
+📍 plaatsvinden | to take place | يُقام، يحدث | برگزار شدن | pêk hatin | بەڕێوەچوون | dhici, qabsoomid | состояться | відбуватися | տեղի ունենալ | gerçekleşmek, yapılmak
 > Het festival vindt in augustus plaats. | The festival takes place in August.
-🖨️ publiceren | to publish | ينشر | منتشر کردن | weşandin | بڵاوکردنەوە | daabicid | публиковать | публікувати | հրապարակել
+🖨️ publiceren | to publish | ينشر | منتشر کردن | weşandin | بڵاوکردنەوە | daabicid | публиковать | публікувати | հրապարակել | yayımlamak
 > Het onderzoek wordt volgende week gepubliceerd. | The research will be published next week.
-🗳️ stemmen | to vote | يصوّت | رأی دادن | deng dan | دەنگدان | codeyn | голосовать | голосувати | քվեարկել
+🗳️ stemmen | to vote | يصوّت | رأی دادن | deng dan | دەنگدان | codeyn | голосовать | голосувати | քվեարկել | oy vermek
 > Mag ik stemmen bij de gemeenteraadsverkiezingen? | Am I allowed to vote in the municipal elections?
-📣 melden | to report, to announce | يبلّغ، يعلن | گزارش دادن | ragihandin | ڕاگەیاندن | soo sheegid | сообщать | повідомляти | հաղորդել
+📣 melden | to report, to announce | يبلّغ، يعلن | گزارش دادن | ragihandin | ڕاگەیاندن | soo sheegid | сообщать | повідомляти | հաղորդել | bildirmek, duyurmak
 > De politie meldt dat er niemand gewond is. | The police report that no one is injured.
-📤 verspreiden | to spread | ينشر، يوزّع | پخش کردن | belav kirin | بڵاوکردنەوە | faafin | распространять | поширювати | տարածել
+📤 verspreiden | to spread | ينشر، يوزّع | پخش کردن | belav kirin | بڵاوکردنەوە | faafin | распространять | поширювати | տարածել | yaymak
 > Verspreid geen berichten als je de bron niet kent. | Don't spread messages if you don't know the source.
 `,
   grammar: [

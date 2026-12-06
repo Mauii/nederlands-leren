@@ -1,60 +1,60 @@
 /* Les 15 — Bij de huisarts en in het ziekenhuis (B1). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 15, level: "B1", title: "Bij de huisarts en in het ziekenhuis",
-  tt: "At the GP and in hospital | عند طبيب العائلة وفي المستشفى | پیش پزشک خانواده و در بیمارستان | Li cem bijîşkê malbatê û li nexweşxaneyê | لای دکتۆری خێزان و لە نەخۆشخانە | Dhakhtarka qoyska iyo isbitaalka | У семейного врача и в больнице | У сімейного лікаря та в лікарні | Ընտանեկան բժշկի մոտ և հիվանդանոցում",
+  tt: "At the GP and in hospital | عند طبيب العائلة وفي المستشفى | پیش پزشک خانواده و در بیمارستان | Li cem bijîşkê malbatê û li nexweşxaneyê | لای دکتۆری خێزان و لە نەخۆشخانە | Dhakhtarka qoyska iyo isbitaalka | У семейного врача и в больнице | У сімейного лікаря та в лікарні | Ընտանեկան բժշկի մոտ և հիվանդանոցում | Aile hekiminde ve hastanede",
   words: `
 # 🩺 De zorg
-🩺 de huisarts ~ huisartsen | GP, family doctor | طبيب العائلة | پزشک خانواده | bijîşkê malbatê | دکتۆری خێزان | dhakhtarka qoyska | семейный врач | сімейний лікар | ընտանեկան բժիշկ
+🩺 de huisarts ~ huisartsen | GP, family doctor | طبيب العائلة | پزشک خانواده | bijîşkê malbatê | دکتۆری خێزان | dhakhtarka qoyska | семейный врач | сімейний лікар | ընտանեկան բժիշկ | aile hekimi
 > Met de meeste klachten ga je eerst naar de huisarts. | With most complaints you go to the GP first.
-👨‍⚕️ de specialist ~ specialisten | (medical) specialist | الطبيب الأخصائي | متخصص | pispor | پسپۆڕ | takhasusle | врач-специалист | лікар-спеціаліст | մասնագետ բժիշկ
+👨‍⚕️ de specialist ~ specialisten | (medical) specialist | الطبيب الأخصائي | متخصص | pispor | پسپۆڕ | takhasusle | врач-специалист | лікар-спеціаліст | մասնագետ բժիշկ | uzman doktor
 > De huisarts stuurt me naar een specialist. | The GP is sending me to a specialist.
-🦷 de tandarts ~ tandartsen | dentist | طبيب الأسنان | دندانپزشک | diransaz | ددانساز | dhakhtarka ilkaha | стоматолог | стоматолог | ատամնաբույժ
+🦷 de tandarts ~ tandartsen | dentist | طبيب الأسنان | دندانپزشک | diransaz | ددانساز | dhakhtarka ilkaha | стоматолог | стоматолог | ատամնաբույժ | diş hekimi
 > Kinderen gaan twee keer per jaar naar de tandarts. | Children go to the dentist twice a year.
-📨 de verwijzing ~ verwijzingen | referral | التحويل (الطبي) | معرفی‌نامه | şandin (bo pispor) | ڕەوانەکردن | u gudbin | направление | направлення | ուղեգիր
+📨 de verwijzing ~ verwijzingen | referral | التحويل (الطبي) | معرفی‌نامه | şandin (bo pispor) | ڕەوانەکردن | u gudbin | направление | направлення | ուղեգիր | sevk
 > Zonder verwijzing betaalt de verzekering niet. | Without a referral the insurance doesn't pay.
-💊 het recept ~ recepten | prescription; recipe | الوصفة الطبية؛ وصفة الطبخ | نسخه؛ دستور پخت | reçete | ڕەچەتە | warqadda daawada; habka karinta | рецепт | рецепт | դեղատոմս; բաղադրատոմս
+💊 het recept ~ recepten | prescription; recipe | الوصفة الطبية؛ وصفة الطبخ | نسخه؛ دستور پخت | reçete | ڕەچەتە | warqadda daawada; habka karinta | рецепт | рецепт | դեղատոմս; բաղադրատոմս | reçete; yemek tarifi
 > Met dit recept haalt u het medicijn bij de apotheek. | With this prescription you collect the medicine at the pharmacy.
-🪑 de wachtkamer ~ wachtkamers | waiting room | غرفة الانتظار | اتاق انتظار | odeya bendemayînê | ژووری چاوەڕوانی | qolka sugitaanka | приёмная, зал ожидания | приймальня, зала очікування | սպասասրահ
+🪑 de wachtkamer ~ wachtkamers | waiting room | غرفة الانتظار | اتاق انتظار | odeya bendemayînê | ژووری چاوەڕوانی | qolka sugitaanka | приёмная, зал ожидания | приймальня, зала очікування | սպասասրահ | bekleme odası
 > U kunt even in de wachtkamer gaan zitten. | You can sit in the waiting room for a moment.
-🚑 de spoedeisende hulp | A&E, emergency department | قسم الطوارئ | اورژانس | beşa acîl | فریاکەوتن | qaybta gurmadka degdegga ah | приёмное отделение (скорая) | невідкладна допомога | շտապ օգնության բաժանմունք
+🚑 de spoedeisende hulp | A&E, emergency department | قسم الطوارئ | اورژانس | beşa acîl | فریاکەوتن | qaybta gurmadka degdegga ah | приёмное отделение (скорая) | невідкладна допомога | շտապ օգնության բաժանմունք | acil servis
 > Na het ongeluk ging hij naar de spoedeisende hulp. | After the accident he went to A&E.
-🌙 de huisartsenpost ~ huisartsenposten | out-of-hours GP service | عيادة الطوارئ خارج الدوام | پزشک کشیک شبانه | nobedarê bijîşkan | نۆرینگەی شەوانە | xarunta dhakhtarka habeenkii | дежурный врач | черговий лікар | հերթապահ բժշկական կետ
+🌙 de huisartsenpost ~ huisartsenposten | out-of-hours GP service | عيادة الطوارئ خارج الدوام | پزشک کشیک شبانه | nobedarê bijîşkan | نۆرینگەی شەوانە | xarunta dhakhtarka habeenkii | дежурный врач | черговий лікар | հերթապահ բժշկական կետ | nöbetçi aile hekimi (mesai dışı)
 > 's Nachts en in het weekend bel je de huisartsenpost. | At night and at the weekend you call the out-of-hours GP.
-🔬 het onderzoek ~ onderzoeken | examination; research | الفحص؛ البحث | معاینه؛ پژوهش | muayene; lêkolîn | پشکنین؛ توێژینەوە | baaritaan | обследование; исследование | обстеження; дослідження | հետազոտություն
+🔬 het onderzoek ~ onderzoeken | examination; research | الفحص؛ البحث | معاینه؛ پژوهش | muayene; lêkolîn | پشکنین؛ توێژینەوە | baaritaan | обследование; исследование | обстеження; дослідження | հետազոտություն | muayene; araştırma
 > Het onderzoek duurt ongeveer een uur. | The examination takes about an hour.
-🏥 de operatie ~ operaties | operation, surgery | العملية الجراحية | عمل جراحی | emeliyat | نەشتەرگەری | qalliin | операция | операція | վիրահատություն
+🏥 de operatie ~ operaties | operation, surgery | العملية الجراحية | عمل جراحی | emeliyat | نەشتەرگەری | qalliin | операция | операція | վիրահատություն | ameliyat
 > Na de operatie moet ze een week in het ziekenhuis blijven. | After the operation she has to stay in hospital for a week.
-🦠 de ziekte ~ ziekten | illness, disease | المرض | بیماری | nexweşî | نەخۆشی | cudur | болезнь | хвороба | հիվանդություն
+🦠 de ziekte ~ ziekten | illness, disease | المرض | بیماری | nexweşî | نەخۆشی | cudur | болезнь | хвороба | հիվանդություն | hastalık
 > Diabetes is een ziekte die veel voorkomt. | Diabetes is a common disease.
-😣 de klacht ~ klachten | complaint; symptom | الشكوى؛ العَرَض | شکایت؛ علامت | gilî; nîşan | سکاڵا؛ نیشانە | cabasho; calaamad | жалоба; симптом | скарга; симптом | գանգատ; ախտանիշ
+😣 de klacht ~ klachten | complaint; symptom | الشكوى؛ العَرَض | شکایت؛ علامت | gilî; nîşan | سکاڵا؛ نیشانە | cabasho; calaamad | жалоба; симптом | скарга; симптом | գանգատ; ախտանիշ | şikâyet; belirti
 > Wat voor klachten heeft u? | What symptoms do you have?
-⚠️ de bijwerking ~ bijwerkingen | side effect | الأثر الجانبي | عارضهٔ جانبی | bandora alî | کاریگەری لاوەکی | saameyn dhinac ah | побочное действие | побічна дія | կողմնակի ազդեցություն
+⚠️ de bijwerking ~ bijwerkingen | side effect | الأثر الجانبي | عارضهٔ جانبی | bandora alî | کاریگەری لاوەکی | saameyn dhinac ah | побочное действие | побічна дія | կողմնակի ազդեցություն | yan etki
 > Dit medicijn kan bijwerkingen hebben, zoals hoofdpijn. | This medicine can have side effects, such as headaches.
-🤧 de allergie ~ allergieën | allergy | الحساسية | آلرژی | alerjî | هەستیاری | xasaasiyad | аллергия | алергія | ալերգիա
+🤧 de allergie ~ allergieën | allergy | الحساسية | آلرژی | alerjî | هەستیاری | xasaasiyad | аллергия | алергія | ալերգիա | alerji
 > Heeft u een allergie voor medicijnen? | Are you allergic to any medicines?
-🤰 zwanger | pregnant | حامل | باردار | ducanî | دووگیان | uur | беременная | вагітна | հղի
+🤰 zwanger | pregnant | حامل | باردار | ducanî | دووگیان | uur | беременная | вагітна | հղի | hamile
 > Mijn vrouw is zwanger van ons tweede kind. | My wife is pregnant with our second child.
-❗ ernstig | serious | خطير | جدی، وخیم | giran | مەترسیدار | culus | серьёзный | серйозний | լուրջ
+❗ ernstig | serious | خطير | جدی، وخیم | giran | مەترسیدار | culus | серьёзный | серйозний | լուրջ | ciddi, ağır
 > Het is niet ernstig, maar u moet wel rust nemen. | It is not serious, but you do need to rest.
-💶 het eigen risico | (insurance) excess | التحمّل الذاتي (التأمين) | فرانشیز بیمه | beşdariya xwe | بەشی تایبەتی بیمە | qaybta aad bixiso | франшиза (страховки) | франшиза (страхування) | ինքնաֆինանսավորման մաս
+💶 het eigen risico | (insurance) excess | التحمّل الذاتي (التأمين) | فرانشیز بیمه | beşdariya xwe | بەشی تایبەتی بیمە | qaybta aad bixiso | франшиза (страховки) | франшиза (страхування) | ինքնաֆինանսավորման մաս | katılım payı (sigorta)
 > Het eigen risico is ongeveer 385 euro per jaar. | The excess is about 385 euros a year.
-🤲 de zorg ~ zorgen | care; worry | الرعاية؛ القلق | مراقبت؛ نگرانی | lênêrîn; xem | چاودێری؛ نیگەرانی | daryeel; walwal | забота, уход; беспокойство | догляд; турбота | խնամք; անհանգստություն
+🤲 de zorg ~ zorgen | care; worry | الرعاية؛ القلق | مراقبت؛ نگرانی | lênêrîn; xem | چاودێری؛ نیگەرانی | daryeel; walwal | забота, уход; беспокойство | догляд; турбота | խնամք; անհանգստություն | bakım; endişe
 > Maak je geen zorgen, het komt goed. | Don't worry, it will be fine.
 # 🔁 Werkwoorden
-🔍 onderzoeken | to examine; to research | يفحص؛ يبحث | معاینه کردن؛ پژوهیدن | muayene kirin; lêkolîn | پشکنین؛ توێژینەوە | baarid | обследовать; исследовать | обстежувати; досліджувати | հետազոտել
+🔍 onderzoeken | to examine; to research | يفحص؛ يبحث | معاینه کردن؛ پژوهیدن | muayene kirin; lêkolîn | پشکنین؛ توێژینەوە | baarid | обследовать; исследовать | обстежувати; досліджувати | հետազոտել | muayene etmek; araştırmak
 > De dokter onderzoekt mijn longen. | The doctor is examining my lungs.
-✍️ voorschrijven | to prescribe | يصف (دواءً) | تجویز کردن | reçete kirin | نووسینی دەرمان | qorid (daawo) | выписывать (лекарство) | виписувати (ліки) | դուրս գրել (դեղ)
+✍️ voorschrijven | to prescribe | يصف (دواءً) | تجویز کردن | reçete kirin | نووسینی دەرمان | qorid (daawo) | выписывать (лекарство) | виписувати (ліки) | դուրս գրել (դեղ) | reçete yazmak
 > De huisarts heeft antibiotica voorgeschreven. | The GP has prescribed antibiotics.
-🌿 genezen | to heal, to recover; to cure | يشفى؛ يعالج | بهبود یافتن؛ درمان کردن | sax bûn; derman kirin | چاکبوونەوە؛ چارەسەرکردن | bogsasho; daaweyn | выздоравливать; лечить | одужувати; виліковувати | ապաքինվել; բուժել
+🌿 genezen | to heal, to recover; to cure | يشفى؛ يعالج | بهبود یافتن؛ درمان کردن | sax bûn; derman kirin | چاکبوونەوە؛ چارەسەرکردن | bogsasho; daaweyn | выздоравливать; лечить | одужувати; виліковувати | ապաքինվել; բուժել | iyileşmek; iyileştirmek
 > De wond is goed genezen. | The wound has healed well.
-🔪 opereren | to operate | يجري عملية | جراحی کردن | emeliyat kirin | نەشتەرگەری کردن | qalid | оперировать | оперувати | վիրահատել
+🔪 opereren | to operate | يجري عملية | جراحی کردن | emeliyat kirin | نەشتەرگەری کردن | qalid | оперировать | оперувати | վիրահատել | ameliyat etmek
 > Ze moeten zijn knie opereren. | They have to operate on his knee.
-💊 slikken | to swallow | يبلع | قورت دادن | daqurtandin | قووتدان | liqid | глотать | ковтати | կուլ տալ
+💊 slikken | to swallow | يبلع | قورت دادن | daqurtandin | قووتدان | liqid | глотать | ковтати | կուլ տալ | yutmak
 > Slik de tablet met een glas water. | Swallow the tablet with a glass of water.
-🩸 bloeden | to bleed | ينزف | خونریزی کردن | xwîn jê hatin | خوێن لێهاتن | dhiigbixid | кровоточить | кровоточити | արյունահոսել
+🩸 bloeden | to bleed | ينزف | خونریزی کردن | xwîn jê hatin | خوێن لێهاتن | dhiigbixid | кровоточить | кровоточити | արյունահոսել | kanamak
 > Mijn neus bloedt. | My nose is bleeding.
-🌬️ ademen | to breathe | يتنفّس | نفس کشیدن | bêhn kişandin | هەناسەدان | neefsasho | дышать | дихати | շնչել
+🌬️ ademen | to breathe | يتنفّس | نفس کشیدن | bêhn kişandin | هەناسەدان | neefsasho | дышать | дихати | շնչել | nefes almak
 > Adem diep in en uit. | Breathe in and out deeply.
 `,
   grammar: [

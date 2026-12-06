@@ -1,59 +1,59 @@
 /* Les 18 — Mijn mening (B1). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 18, level: "B1", title: "Mijn mening",
-  tt: "My opinion | رأيي | نظر من | Ramana min | بۆچوونی من | Fikradayda | Моё мнение | Моя думка | Իմ կարծիքը",
+  tt: "My opinion | رأيي | نظر من | Ramana min | بۆچوونی من | Fikradayda | Моё мнение | Моя думка | Իմ կարծիքը | Benim fikrim",
   words: `
 # 💬 Mening
-💬 de mening ~ meningen | opinion | الرأي | نظر، عقیده | ramyan, nêrîn | بۆچوون، ڕا | fikrad, aragti | мнение | думка | կարծիք
+💬 de mening ~ meningen | opinion | الرأي | نظر، عقیده | ramyan, nêrîn | بۆچوون، ڕا | fikrad, aragti | мнение | думка | կարծիք | fikir, görüş
 > Wat is jouw mening over dit plan? | What is your opinion of this plan?
-💡 het idee ~ ideeën | idea | الفكرة | ایده | raman, fikr | بیرۆکە | fikrad | идея | ідея | գաղափար
+💡 het idee ~ ideeën | idea | الفكرة | ایده | raman, fikr | بیرۆکە | fikrad | идея | ідея | գաղափար | fikir
 > Dat is een goed idee! | That is a good idea!
-👍 het voordeel ~ voordelen | advantage | الميزة | مزیت | avantaj | سوود، باشی | faa'iido | преимущество | перевага | առավելություն
+👍 het voordeel ~ voordelen | advantage | الميزة | مزیت | avantaj | سوود، باشی | faa'iido | преимущество | перевага | առավելություն | avantaj
 > Een voordeel van thuiswerken is dat je niet hoeft te reizen. | An advantage of working from home is that you don't have to travel.
-👎 het nadeel ~ nadelen | disadvantage | العيب، السلبية | عیب | dezavantaj | زیان، خراپی | khasaaro | недостаток | недолік | թերություն
+👎 het nadeel ~ nadelen | disadvantage | العيب، السلبية | عیب | dezavantaj | زیان، خراپی | khasaaro | недостаток | недолік | թերություն | dezavantaj
 > Het nadeel is dat je je collega's minder ziet. | The disadvantage is that you see your colleagues less.
-🧩 de oplossing ~ oplossingen | solution | الحلّ | راه‌حل | çareserî | چارەسەر | xal | решение | рішення | լուծում
+🧩 de oplossing ~ oplossingen | solution | الحلّ | راه‌حل | çareserî | چارەسەر | xal | решение | рішення | լուծում | çözüm
 > We moeten samen een oplossing vinden. | We must find a solution together.
-❔ de reden ~ redenen | reason | السبب | دلیل | sedem | هۆکار | sabab | причина | причина | պատճառ
+❔ de reden ~ redenen | reason | السبب | دلیل | sedem | هۆکار | sabab | причина | причина | պատճառ | neden, sebep
 > Wat is de reden dat je wilt verhuizen? | What is the reason you want to move?
-❤️ het gevoel ~ gevoelens | feeling | الشعور | احساس | hest | هەست | dareen | чувство | почуття | զգացում
+❤️ het gevoel ~ gevoelens | feeling | الشعور | احساس | hest | هەست | dareen | чувство | почуття | զգացում | duygu, his
 > Ik heb een goed gevoel over dit gesprek. | I have a good feeling about this conversation.
-🔀 de keuze ~ keuzes | choice | الاختيار | انتخاب | hilbijartin | هەڵبژاردن | doorasho | выбор | вибір | ընտրություն
+🔀 de keuze ~ keuzes | choice | الاختيار | انتخاب | hilbijartin | هەڵبژاردن | doorasho | выбор | вибір | ընտրություն | seçim, tercih
 > Het is jouw keuze. | It's your choice.
 # ⚖️ Hoe zeker?
-⚖️ eerlijk | honest; fair | صادق؛ عادل | صادق؛ منصفانه | rastgo; dadperwer | ڕاستگۆ؛ دادپەروەر | daacad; caddaalad | честный; справедливый | чесний; справедливий | ազնիվ; արդար
+⚖️ eerlijk | honest; fair | صادق؛ عادل | صادق؛ منصفانه | rastgo; dadperwer | ڕاستگۆ؛ دادپەروەر | daacad; caddaalad | честный; справедливый | чесний; справедливий | ազնիվ; արդար | dürüst; adil
 > Eerlijk gezegd vind ik het geen goed plan. | To be honest, I don't think it's a good plan.
-🔆 duidelijk | clear | واضح | روشن، واضح | zelal, eşkere | ڕوون | cad | ясный, понятный | зрозумілий, ясний | պարզ
+🔆 duidelijk | clear | واضح | روشن، واضح | zelal, eşkere | ڕوون | cad | ясный, понятный | зрозумілий, ясний | պարզ | açık, net
 > Is het duidelijk wat je moet doen? | Is it clear what you have to do?
-🔓 mogelijk | possible | ممكن | ممکن | mimkun | گونجاو، مومکین | suurtagal | возможный | можливий | հնարավոր
+🔓 mogelijk | possible | ممكن | ممکن | mimkun | گونجاو، مومکین | suurtagal | возможный | можливий | հնարավոր | mümkün
 > Is het mogelijk om morgen te komen? | Is it possible to come tomorrow?
-✔️ zeker | sure, certain; certainly | متأكّد؛ بالتأكيد | مطمئن؛ حتماً | bê guman | دڵنیا؛ بێگومان | hubaal | уверенный; конечно | впевнений; звісно | վստահ; անշուշտ
+✔️ zeker | sure, certain; certainly | متأكّد؛ بالتأكيد | مطمئن؛ حتماً | bê guman | دڵنیا؛ بێگومان | hubaal | уверенный; конечно | впевнений; звісно | վստահ; անշուշտ | emin; kesinlikle
 > Weet je het zeker? | Are you sure?
-🤷 misschien | maybe, perhaps | ربّما | شاید | belkî | لەوانەیە | laga yaabee | может быть | можливо | գուցե
+🤷 misschien | maybe, perhaps | ربّما | شاید | belkî | لەوانەیە | laga yaabee | может быть | можливо | գուցե | belki
 > Misschien kom ik morgen. | Maybe I'll come tomorrow.
-🤔 eigenlijk | actually | في الواقع | در واقع | bi rastî | لە ڕاستیدا | dhab ahaan | вообще-то, собственно | взагалі-то, власне | իրականում
+🤔 eigenlijk | actually | في الواقع | در واقع | bi rastî | لە ڕاستیدا | dhab ahaan | вообще-то, собственно | взагалі-то, власне | իրականում | aslında
 > Eigenlijk heb ik geen zin. | Actually, I don't feel like it.
-🗣️ volgens | according to | حسب، وفقاً لـ | به گفتهٔ | li gorî | بەپێی | sida uu qabo | по мнению, согласно | на думку, згідно з | ըստ
+🗣️ volgens | according to | حسب، وفقاً لـ | به گفتهٔ | li gorî | بەپێی | sida uu qabo | по мнению, согласно | на думку, згідно з | ըստ | -e göre
 > Volgens mij is dat niet waar. | In my opinion that is not true.
-🤝 eens | agreed (het eens zijn = to agree); once | متّفق؛ مرّة | موافق؛ یک بار | li hev; carekê | هاوڕا؛ جارێک | isku raacsan; mar | согласен; однажды | згоден; колись | համաձայն; մի անգամ
+🤝 eens | agreed (het eens zijn = to agree); once | متّفق؛ مرّة | موافق؛ یک بار | li hev; carekê | هاوڕا؛ جارێک | isku raacsan; mar | согласен; однажды | згоден; колись | համաձայն; մի անգամ | hemfikir (het eens zijn = aynı fikirde olmak); bir kez
 > Ik ben het met je eens. | I agree with you.
 # 🔁 Werkwoorden
-🙏 geloven | to believe | يصدّق، يؤمن | باور کردن | bawer kirin | باوەڕکردن | rumaysan | верить | вірити | հավատալ
+🙏 geloven | to believe | يصدّق، يؤمن | باور کردن | bawer kirin | باوەڕکردن | rumaysan | верить | вірити | հավատալ | inanmak
 > Ik geloof niet dat hij de waarheid vertelt. | I don't believe he is telling the truth.
-⚖️ vergelijken | to compare | يقارن | مقایسه کردن | berhev kirin | بەراوردکردن | isbarbardhig | сравнивать | порівнювати | համեմատել
+⚖️ vergelijken | to compare | يقارن | مقایسه کردن | berhev kirin | بەراوردکردن | isbarbardhig | сравнивать | порівнювати | համեմատել | karşılaştırmak
 > Je kunt Nederland niet met Syrië vergelijken. | You can't compare the Netherlands with Syria.
-🌈 hopen | to hope | يأمل | امیدوار بودن | hêvî kirin | هیوادار بوون | rajayn | надеяться | сподіватися | հուսալ
+🌈 hopen | to hope | يأمل | امیدوار بودن | hêvî kirin | هیوادار بوون | rajayn | надеяться | сподіватися | հուսալ | ummak
 > Ik hoop dat het morgen mooi weer is. | I hope the weather will be nice tomorrow.
-😕 twijfelen | to doubt, to hesitate | يشكّ، يتردّد | شک کردن، مردد بودن | dudilî bûn | دوودڵبوون | shakiyid | сомневаться | сумніватися | կասկածել
+😕 twijfelen | to doubt, to hesitate | يشكّ، يتردّد | شک کردن، مردد بودن | dudilî bûn | دوودڵبوون | shakiyid | сомневаться | сумніватися | կասկածել | şüphe etmek, tereddüt etmek
 > Ik twijfel nog tussen twee opleidingen. | I'm still hesitating between two courses.
-🗯️ overtuigen | to convince | يقنع | قانع کردن | razî kirin | قایلکردن | qancin | убеждать | переконувати | համոզել
+🗯️ overtuigen | to convince | يقنع | قانع کردن | razî kirin | قایلکردن | qancin | убеждать | переконувати | համոզել | ikna etmek
 > Hij heeft me overtuigd. | He has convinced me.
-🗨️ bespreken | to discuss | يناقش | بحث کردن دربارهٔ | gotûbêj kirin | گفتوگۆکردن | ka wada-hadlid | обсуждать | обговорювати | քննարկել
+🗨️ bespreken | to discuss | يناقش | بحث کردن دربارهٔ | gotûbêj kirin | گفتوگۆکردن | ka wada-hadlid | обсуждать | обговорювати | քննարկել | tartışmak, görüşmek
 > Dat bespreken we in de volgende vergadering. | We will discuss that in the next meeting.
-🧭 beslissen | to decide | يقرّر | تصمیم گرفتن | biryar dan | بڕیاردان | go'aamin | решать | вирішувати | որոշել
+🧭 beslissen | to decide | يقرّر | تصمیم گرفتن | biryar dan | بڕیاردان | go'aamin | решать | вирішувати | որոշել | karar vermek
 > Je hoeft niet nu te beslissen. | You don't have to decide now.
-🫶 steunen | to support | يدعم | حمایت کردن | piştgirî kirin | پاڵپشتیکردن | taageerid | поддерживать | підтримувати | աջակցել
+🫶 steunen | to support | يدعم | حمایت کردن | piştgirî kirin | پاڵپشتیکردن | taageerid | поддерживать | підтримувати | աջակցել | desteklemek
 > Mijn familie steunt mij altijd. | My family always supports me.
 `,
   grammar: [

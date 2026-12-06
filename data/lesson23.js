@@ -1,62 +1,62 @@
 /* Les 23 — Academisch schrijven (C1). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 23, level: "C1", title: "Academisch schrijven",
-  tt: "Academic writing | الكتابة الأكاديمية | نگارش دانشگاهی | Nivîsandina akademîk | نووسینی ئەکادیمی | Qoraalka tacliineed | Академическое письмо | Академічне письмо | Ակադեմիական գրություն",
+  tt: "Academic writing | الكتابة الأكاديمية | نگارش دانشگاهی | Nivîsandina akademîk | نووسینی ئەکادیمی | Qoraalka tacliineed | Академическое письмо | Академічне письмо | Ակադեմիական գրություն | Akademik yazım",
   words: `
 # 🔬 Onderzoek
-🧑‍🔬 de onderzoeker ~ onderzoekers | researcher | الباحث | پژوهشگر | lêkolîner | توێژەر | cilmi-baare | исследователь | дослідник | հետազոտող
+🧑‍🔬 de onderzoeker ~ onderzoekers | researcher | الباحث | پژوهشگر | lêkolîner | توێژەر | cilmi-baare | исследователь | дослідник | հետազոտող | araştırmacı
 > De onderzoekers spraken met duizend nieuwkomers. | The researchers spoke with a thousand newcomers.
-❓ de onderzoeksvraag ~ onderzoeksvragen | research question | سؤال البحث | پرسش پژوهش | pirsa lêkolînê | پرسیاری توێژینەوە | su'aasha cilmi-baarista | исследовательский вопрос | дослідницьке питання | հետազոտական հարց
+❓ de onderzoeksvraag ~ onderzoeksvragen | research question | سؤال البحث | پرسش پژوهش | pirsa lêkolînê | پرسیاری توێژینەوە | su'aasha cilmi-baarista | исследовательский вопрос | дослідницьке питання | հետազոտական հարց | araştırma sorusu
 > Een goede onderzoeksvraag is kort en precies. | A good research question is short and precise.
-💡 de hypothese ~ hypothesen | hypothesis | الفرضية | فرضیه | hîpotez | گریمانە | mala-awaal | гипотеза | гіпотеза | վարկած
+💡 de hypothese ~ hypothesen | hypothesis | الفرضية | فرضیه | hîpotez | گریمانە | mala-awaal | гипотеза | гіпотеза | վարկած | hipotez
 > Onze hypothese is dat jonge kinderen een taal sneller leren. | Our hypothesis is that young children learn a language faster.
-🧪 de methode ~ methoden | method | المنهج، الطريقة | روش | rêbaz | ڕێباز | hab | метод | метод | մեթոդ
+🧪 de methode ~ methoden | method | المنهج، الطريقة | روش | rêbaz | ڕێباز | hab | метод | метод | մեթոդ | yöntem
 > Welke methode heb je gebruikt voor je onderzoek? | What method did you use for your research?
-📊 de gegevens | data, details | البيانات | داده‌ها | dane | داتا | xogta | данные | дані | տվյալներ
+📊 de gegevens | data, details | البيانات | داده‌ها | dane | داتا | xogta | данные | дані | տվյալներ | veriler, bilgiler
 > De gegevens zijn verzameld via een enquête. | The data were collected through a survey.
-📈 de analyse ~ analyses | analysis | التحليل | تحلیل | analîz | شیکاری | falanqayn | анализ | аналіз | վերլուծություն
+📈 de analyse ~ analyses | analysis | التحليل | تحلیل | analîz | شیکاری | falanqayn | анализ | аналіз | վերլուծություն | analiz
 > Uit de analyse blijkt dat de verschillen klein zijn. | The analysis shows that the differences are small.
-🏁 de uitkomst ~ uitkomsten | outcome, result | النتيجة | نتیجه، پیامد | encam | ئەنجام | natiijo | итог | підсумок | արդյունք
+🏁 de uitkomst ~ uitkomsten | outcome, result | النتيجة | نتیجه، پیامد | encam | ئەنجام | natiijo | итог | підсумок | արդյունք | sonuç, bulgu
 > De uitkomst van het onderzoek was verrassend. | The outcome of the research was surprising.
-🧠 de theorie ~ theorieën | theory | النظرية | نظریه | teorî | تیۆری | aragti | теория | теорія | տեսություն
+🧠 de theorie ~ theorieën | theory | النظرية | نظریه | teorî | تیۆری | aragti | теория | теорія | տեսություն | kuram, teori
 > In theorie klinkt het goed, maar werkt het ook in de praktijk? | In theory it sounds good, but does it also work in practice?
-🔑 het begrip ~ begrippen | concept; understanding | المفهوم؛ الفهم | مفهوم؛ درک | têgeh; têgihîştin | چەمک؛ تێگەیشتن | fikrad; faham | понятие; понимание | поняття; розуміння | հասկացություն; ըմբռնում
+🔑 het begrip ~ begrippen | concept; understanding | المفهوم؛ الفهم | مفهوم؛ درک | têgeh; têgihîştin | چەمک؛ تێگەیشتن | fikrad; faham | понятие; понимание | поняття; розуміння | հասկացություն; ըմբռնում | kavram; anlayış
 > Leg de belangrijkste begrippen uit in je inleiding. | Explain the most important concepts in your introduction.
-📖 de definitie ~ definities | definition | التعريف | تعریف | pênase | پێناسە | qeexid | определение | визначення | սահմանում
+📖 de definitie ~ definities | definition | التعريف | تعریف | pênase | پێناسە | qeexid | определение | визначення | սահմանում | tanım
 > Geef eerst een definitie van het begrip integratie. | First give a definition of the concept of integration.
 # 📝 De tekst
-🚪 de inleiding ~ inleidingen | introduction | المقدّمة | مقدمه | pêşgotin | پێشەکی | hordhac | введение | вступ | ներածություն
+🚪 de inleiding ~ inleidingen | introduction | المقدّمة | مقدمه | pêşgotin | پێشەکی | hordhac | введение | вступ | ներածություն | giriş
 > In de inleiding staat de onderzoeksvraag. | The introduction contains the research question.
-📃 de alinea ~ alinea's | paragraph | الفقرة | پاراگراف | paragraf | بڕگە | baaragaraaf | абзац | абзац | պարբերություն
+📃 de alinea ~ alinea's | paragraph | الفقرة | پاراگراف | paragraf | بڕگە | baaragaraaf | абзац | абзац | պարբերություն | paragraf
 > Begin elke alinea met een duidelijke kernzin. | Start each paragraph with a clear topic sentence.
-📑 de paragraaf ~ paragrafen | section (of a text) | القسم | بخش (متن) | beş | بەش | qayb | раздел, параграф | розділ, параграф | բաժին, պարագրաֆ
+📑 de paragraaf ~ paragrafen | section (of a text) | القسم | بخش (متن) | beş | بەش | qayb | раздел, параграф | розділ, параграф | բաժին, պարագրաֆ | bölüm (metinde)
 > In paragraaf 3 bespreek ik de resultaten. | In section 3 I discuss the results.
-🗨️ het citaat ~ citaten | quotation | الاقتباس | نقل قول | jêgirtin | وتەی وەرگیراو | xigasho | цитата | цитата | մեջբերում
+🗨️ het citaat ~ citaten | quotation | الاقتباس | نقل قول | jêgirtin | وتەی وەرگیراو | xigasho | цитата | цитата | մեջբերում | alıntı
 > Zet een citaat altijd tussen aanhalingstekens. | Always put a quotation between quotation marks.
 # 📏 Eigenschappen
-🎓 wetenschappelijk | scientific; academic | علمي | علمی | zanistî | زانستی | cilmiyeed | научный | науковий | գիտական
+🎓 wetenschappelijk | scientific; academic | علمي | علمی | zanistî | زانستی | cilmiyeed | научный | науковий | գիտական | bilimsel; akademik
 > Gebruik alleen wetenschappelijke bronnen. | Only use scientific sources.
-🎯 nauwkeurig | accurate, precise; carefully | دقيق | دقیق | rast û dirust | ورد | sax ah | точный | точний | ճշգրիտ
+🎯 nauwkeurig | accurate, precise; carefully | دقيق | دقیق | rast û dirust | ورد | sax ah | точный | точний | ճշգրիտ | titiz, kesin; dikkatle
 > Lees de opdracht nauwkeurig. | Read the assignment carefully.
-🔗 relevant | relevant | ذو صلة | مرتبط | têkildar | پەیوەندیدار | khuseeya | значимый, релевантный | доречний | առնչվող
+🔗 relevant | relevant | ذو صلة | مرتبط | têkildar | پەیوەندیدار | khuseeya | значимый, релевантный | доречний | առնչվող | ilgili, konuyla bağlantılı
 > Is deze informatie relevant voor je onderzoeksvraag? | Is this information relevant to your research question?
-📐 aanzienlijk | considerable; considerably | كبير، ملحوظ | قابل توجه | berçav | بەرچاو | la taaban karo | значительный | значний | զգալի
+📐 aanzienlijk | considerable; considerably | كبير، ملحوظ | قابل توجه | berçav | بەرچاو | la taaban karo | значительный | значний | զգալի | önemli ölçüde, kayda değer
 > Het aantal studenten is aanzienlijk gestegen. | The number of students has risen considerably.
 # 🔁 Werkwoorden
-🔎 analyseren | to analyse | يحلّل | تحلیل کردن | analîz kirin | شیکردنەوە | falanqeyn | анализировать | аналізувати | վերլուծել
+🔎 analyseren | to analyse | يحلّل | تحلیل کردن | analîz kirin | شیکردنەوە | falanqeyn | анализировать | аналізувати | վերլուծել | analiz etmek
 > We analyseren de gegevens met een computerprogramma. | We analyse the data with a computer program.
-🔖 citeren | to quote, to cite | يقتبس | نقل قول کردن | jêgirtin | وەرگرتن (وتە) | xigasho | цитировать | цитувати | մեջբերել
+🔖 citeren | to quote, to cite | يقتبس | نقل قول کردن | jêgirtin | وەرگرتن (وتە) | xigasho | цитировать | цитувати | մեջբերել | alıntı yapmak
 > Als je iemand citeert, moet je de bron vermelden. | If you quote someone, you must state the source.
-✅ aantonen | to demonstrate, to prove | يُثبت | نشان دادن، اثبات کردن | nîşan dan, îspat kirin | سەلماندن | muujin | доказывать, показывать | доводити, показувати | ցույց տալ, ապացուցել
+✅ aantonen | to demonstrate, to prove | يُثبت | نشان دادن، اثبات کردن | nîşan dan, îspat kirin | سەلماندن | muujin | доказывать, показывать | доводити, показувати | ցույց տալ, ապացուցել | göstermek, kanıtlamak
 > Het onderzoek toont aan dat taalles helpt bij het vinden van werk. | The research demonstrates that language lessons help in finding work.
-🧩 concluderen | to conclude | يستنتج | نتیجه گرفتن | encam girtin | دەرئەنجام وەرگرتن | ka gunaanadid | делать вывод | робити висновок | եզրակացնել
+🧩 concluderen | to conclude | يستنتج | نتیجه گرفتن | encam girtin | دەرئەنجام وەرگرتن | ka gunaanadid | делать вывод | робити висновок | եզրակացնել | sonuç çıkarmak
 > Wat kun je uit deze cijfers concluderen? | What can you conclude from these figures?
-🖋️ formuleren | to formulate, to phrase | يصوغ | بیان کردن، صورت‌بندی کردن | formule kirin | داڕشتن | qeexid | формулировать | формулювати | ձևակերպել
+🖋️ formuleren | to formulate, to phrase | يصوغ | بیان کردن، صورت‌بندی کردن | formule kirin | داڕشتن | qeexid | формулировать | формулювати | ձևակերպել | ifade etmek, formüle etmek
 > Probeer je vraag zo duidelijk mogelijk te formuleren. | Try to formulate your question as clearly as possible.
-🛠️ toepassen | to apply (use) | يطبّق | به کار بردن | bi kar anîn | جێبەجێکردن | dabaqid | применять | застосовувати | կիրառել
+🛠️ toepassen | to apply (use) | يطبّق | به کار بردن | bi kar anîn | جێبەجێکردن | dabaqid | применять | застосовувати | կիրառել | uygulamak
 > Kun je deze theorie toepassen op jouw situatie? | Can you apply this theory to your situation?
-🌱 ontwikkelen | to develop | يطوّر | توسعه دادن | pêş xistin | پەرەپێدان | horumarin | развивать | розвивати | զարգացնել
+🌱 ontwikkelen | to develop | يطوّر | توسعه دادن | pêş xistin | پەرەپێدان | horumarin | развивать | розвивати | զարգացնել | geliştirmek
 > De universiteit heeft een nieuwe cursus ontwikkeld. | The university has developed a new course.
 `,
   grammar: [

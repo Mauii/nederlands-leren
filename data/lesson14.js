@@ -1,61 +1,61 @@
 /* Les 14 — Wonen en huren (B1). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 14, level: "B1", title: "Wonen en huren",
-  tt: "Housing and renting | السكن والإيجار | مسکن و اجاره | Xanî û kirê | نیشتەجێبوون و بەکرێگرتن | Guri iyo kiro | Жильё и аренда | Житло й оренда | Բնակարան և վարձակալություն",
+  tt: "Housing and renting | السكن والإيجار | مسکن و اجاره | Xanî û kirê | نیشتەجێبوون و بەکرێگرتن | Guri iyo kiro | Жильё и аренда | Житло й оренда | Բնակարան և վարձակալություն | Konut ve kiralama",
   words: `
 # 🏘️ De woning
-🏘️ de woning ~ woningen | dwelling, home, house | المسكن | مسکن، خانه | xanî, war | خانوو، نیشتەنگە | guri, hoy | жильё, квартира | житло, помешкання | բնակարան, կացարան
+🏘️ de woning ~ woningen | dwelling, home, house | المسكن | مسکن، خانه | xanî, war | خانوو، نیشتەنگە | guri, hoy | жильё, квартира | житло, помешкання | բնակարան, կացարան | konut, ev
 > Er zijn te weinig betaalbare woningen. | There are too few affordable homes.
-💶 de huur ~ huren | rent | الإيجار | اجاره | kirê | کرێ | kiro | арендная плата | орендна плата | վարձ
+💶 de huur ~ huren | rent | الإيجار | اجاره | kirê | کرێ | kiro | арендная плата | орендна плата | վարձ | kira
 > De huur gaat elk jaar omhoog. | The rent goes up every year.
-🧑 de huurder ~ huurders | tenant | المستأجر | مستأجر | kirêdar | کرێچی | kireyste | арендатор, жилец | орендар | վարձակալ
+🧑 de huurder ~ huurders | tenant | المستأجر | مستأجر | kirêdar | کرێچی | kireyste | арендатор, жилец | орендар | վարձակալ | kiracı
 > Als huurder heb je rechten en plichten. | As a tenant you have rights and obligations.
-🧔 de verhuurder ~ verhuurders | landlord | المؤجّر | موجر | xwediyê xanî | خاوەن خانوو | mulkiile kireeya | арендодатель | орендодавець | վարձատու
+🧔 de verhuurder ~ verhuurders | landlord | المؤجّر | موجر | xwediyê xanî | خاوەن خانوو | mulkiile kireeya | арендодатель | орендодавець | վարձատու | ev sahibi
 > De verhuurder moet grote reparaties betalen. | The landlord has to pay for major repairs.
-🔑 de huisbaas ~ huisbazen | landlord (informal) | صاحب البيت | صاحبخانه | xwediyê malê | خاوەنماڵ | milkiilaha guriga | хозяин квартиры | господар квартири | տանտեր
+🔑 de huisbaas ~ huisbazen | landlord (informal) | صاحب البيت | صاحبخانه | xwediyê malê | خاوەنماڵ | milkiilaha guriga | хозяин квартиры | господар квартири | տանտեր | ev sahibi (günlük dil)
 > Ik heb de huisbaas gebeld over de lekkage. | I called the landlord about the leak.
-💰 de borg | deposit | التأمين، العربون | ودیعه | pereyê garantiyê | بارمتە | dammaanad | залог | застава | գրավ, երաշխավորության գումար
+💰 de borg | deposit | التأمين، العربون | ودیعه | pereyê garantiyê | بارمتە | dammaanad | залог | застава | գրավ, երաշխավորության գումար | depozito
 > De borg is twee maanden huur. | The deposit is two months' rent.
-🧾 de huurtoeslag | housing benefit | بدل الإيجار | کمک‌هزینهٔ اجاره | alîkariya kirê | یارمەتی کرێ | kaalmada kirada | субсидия на аренду | субсидія на оренду | վարձի նպաստ
+🧾 de huurtoeslag | housing benefit | بدل الإيجار | کمک‌هزینهٔ اجاره | alîkariya kirê | یارمەتی کرێ | kaalmada kirada | субсидия на аренду | субсидія на оренду | վարձի նպաստ | kira yardımı
 > Met een laag inkomen kun je huurtoeslag krijgen. | With a low income you can get housing benefit.
-📄 de rekening ~ rekeningen | bill; (bank) account | الفاتورة؛ الحساب | قبض، صورت‌حساب؛ حساب | fatûre; hesab | پسوولە؛ هەژمار | biil; xisaab | счёт | рахунок | հաշիվ
+📄 de rekening ~ rekeningen | bill; (bank) account | الفاتورة؛ الحساب | قبض، صورت‌حساب؛ حساب | fatûre; hesab | پسوولە؛ هەژمار | biil; xisaab | счёт | рахунок | հաշիվ | fatura; (banka) hesabı
 > De rekening van de energie is hoog. | The energy bill is high.
-📊 de kosten | costs | التكاليف | هزینه‌ها | lêçûn | تێچوون | kharash | расходы | витрати | ծախսեր
+📊 de kosten | costs | التكاليف | هزینه‌ها | lêçûn | تێچوون | kharash | расходы | витрати | ծախսեր | masraflar
 > De vaste kosten zijn hoger dan vorig jaar. | The fixed costs are higher than last year.
 # 🏡 In de buurt
-🗺️ de buurt ~ buurten | neighbourhood | الحيّ | محله | tax | گەڕەک | xaafad | район, округа | район, околиця | թաղամաս
+🗺️ de buurt ~ buurten | neighbourhood | الحيّ | محله | tax | گەڕەک | xaafad | район, округа | район, околиця | թաղամաս | mahalle
 > Het is een rustige buurt met veel groen. | It is a quiet neighbourhood with lots of greenery.
-👨‍👩‍👧 de buren | neighbours | الجيران | همسایه‌ها | cîran | دراوسێکان | deriska | соседи | сусіди | հարևաններ
+👨‍👩‍👧 de buren | neighbours | الجيران | همسایه‌ها | cîran | دراوسێکان | deriska | соседи | сусіди | հարևաններ | komşular
 > Onze buren zijn heel vriendelijk. | Our neighbours are very friendly.
-🔊 de overlast | nuisance, disturbance | الإزعاج | مزاحمت | aciziya | ئازاردان، بێزارکردن | dhibaato, buuq | неудобство, шум | незручність, шум | անհանգստություն
+🔊 de overlast | nuisance, disturbance | الإزعاج | مزاحمت | aciziya | ئازاردان، بێزارکردن | dhibaato, buuq | неудобство, шум | незручність, шум | անհանգստություն | rahatsızlık (gürültü vb.)
 > De bovenburen geven veel overlast. | The upstairs neighbours cause a lot of nuisance.
-🌡️ de verwarming | heating | التدفئة | سیستم گرمایش | germker | گەرمکەرەوە | kululeeye | отопление | опалення | ջեռուցում
+🌡️ de verwarming | heating | التدفئة | سیستم گرمایش | germker | گەرمکەرەوە | kululeeye | отопление | опалення | ջեռուցում | ısıtma, kalorifer
 > De verwarming doet het niet. | The heating doesn't work.
-⚡ de stroom | electricity; current | الكهرباء؛ التيار | برق؛ جریان | elektrîk; herik | کارەبا؛ ڕەوت | koronto; qulqul | электричество; течение | електрика; течія | էլեկտրականություն; հոսանք
+⚡ de stroom | electricity; current | الكهرباء؛ التيار | برق؛ جریان | elektrîk; herik | کارەبا؛ ڕەوت | koronto; qulqul | электричество; течение | електрика; течія | էլեկտրականություն; հոսանք | elektrik; akım
 > Gisteren hadden we geen stroom. | Yesterday we had no electricity.
-🪜 de trap ~ trappen | stairs | الدرج | پله‌ها | pêpelûk | پەیژە | jaranjaro | лестница | сходи | աստիճաններ
+🪜 de trap ~ trappen | stairs | الدرج | پله‌ها | pêpelûk | پەیژە | jaranjaro | лестница | сходи | աստիճաններ | merdiven
 > Neem de trap, de lift is kapot. | Take the stairs, the lift is broken.
-🛗 de lift ~ liften | lift, elevator | المصعد | آسانسور | asansor | ئاسانسۆر | wiish | лифт | ліфт | վերելակ
+🛗 de lift ~ liften | lift, elevator | المصعد | آسانسور | asansor | ئاسانسۆر | wiish | лифт | ліфт | վերելակ | asansör
 > Het gebouw heeft geen lift. | The building has no lift.
-😌 rustig | quiet, calm | هادئ | آرام | aram | ئارام | deggan | спокойный, тихий | спокійний, тихий | հանգիստ
+😌 rustig | quiet, calm | هادئ | آرام | aram | ئارام | deggan | спокойный, тихий | спокійний, тихий | հանգիստ | sakin, sessiz
 > 's Nachts is het hier heel rustig. | At night it is very quiet here.
-🕯️ gezellig | cosy, pleasant, sociable | لطيف، دافئ (جوّ) | دنج، باصفا | xweş, germ | خۆش، دڵگیر | raaxo leh | уютный, приятный | затишний, приємний | հարմարավետ, ջերմ
+🕯️ gezellig | cosy, pleasant, sociable | لطيف، دافئ (جوّ) | دنج، باصفا | xweş, germ | خۆش، دڵگیر | raaxo leh | уютный, приятный | затишний, приємний | հարմարավետ, ջերմ | sıcak, samimi, keyifli
 > Jullie huis is heel gezellig. | Your house is very cosy.
-💥 kapot | broken | معطّل، مكسور | خراب، شکسته | xerabûyî | تێکچوو | jaban | сломанный | зламаний | փչացած
+💥 kapot | broken | معطّل، مكسور | خراب، شکسته | xerabûyî | تێکچوو | jaban | сломанный | зламаний | փչացած | bozuk, kırık
 > De wasmachine is kapot. | The washing machine is broken.
 # 🔁 Werkwoorden
-📦 verhuizen | to move (house) | ينتقل (للسكن) | اسباب‌کشی کردن | bar kirin | گواستنەوە | guuro | переезжать | переїжджати | տեղափոխվել
+📦 verhuizen | to move (house) | ينتقل (للسكن) | اسباب‌کشی کردن | bar kirin | گواستنەوە | guuro | переезжать | переїжджати | տեղափոխվել | taşınmak (ev)
 > Volgende maand verhuizen we naar Eindhoven. | Next month we are moving to Eindhoven.
-✂️ opzeggen | to cancel, to give notice | يُنهي (عقداً) | فسخ کردن | betal kirin | هەڵوەشاندنەوە | joojin (heshiis) | расторгать | розривати (договір) | չեղարկել
+✂️ opzeggen | to cancel, to give notice | يُنهي (عقداً) | فسخ کردن | betal kirin | هەڵوەشاندنەوە | joojin (heshiis) | расторгать | розривати (договір) | չեղարկել | iptal etmek, fesih bildirmek
 > Je moet de huur een maand van tevoren opzeggen. | You must give a month's notice for the rent.
-😤 klagen | to complain | يشتكي | شکایت کردن | gilî kirin | سکاڵاکردن | cabasho | жаловаться | скаржитися | բողոքել
+😤 klagen | to complain | يشتكي | شکایت کردن | gilî kirin | سکاڵاکردن | cabasho | жаловаться | скаржитися | բողոքել | şikâyet etmek
 > De buren klagen over de muziek. | The neighbours complain about the music.
-🗂️ regelen | to arrange, to sort out | يرتّب، يدبّر | ترتیب دادن | rêk xistin | ڕێکخستن | habayn | улаживать, организовывать | влаштовувати, залагоджувати | կարգավորել
+🗂️ regelen | to arrange, to sort out | يرتّب، يدبّر | ترتیب دادن | rêk xistin | ڕێکخستن | habayn | улаживать, организовывать | влаштовувати, залагоджувати | կարգավորել | ayarlamak, halletmek
 > Ik regel het met de verhuurder. | I will sort it out with the landlord.
-🤲 delen | to share; to divide | يشارك؛ يقسم | تقسیم کردن، به اشتراک گذاشتن | parve kirin | بەشکردن | qaybsasho | делить(ся) | ділити(ся) | կիսել
+🤲 delen | to share; to divide | يشارك؛ يقسم | تقسیم کردن، به اشتراک گذاشتن | parve kirin | بەشکردن | qaybsasho | делить(ся) | ділити(ся) | կիսել | paylaşmak; bölmek
 > Ik deel een keuken met twee studenten. | I share a kitchen with two students.
-💧 lekken | to leak | يسرّب | چکه کردن | dilop kirin | دڵۆپەکردن | dhibcin | протекать | протікати | կաթել, արտահոսել
+💧 lekken | to leak | يسرّب | چکه کردن | dilop kirin | دڵۆپەکردن | dhibcin | протекать | протікати | կաթել, արտահոսել | akıtmak, sızdırmak
 > Het dak lekt. | The roof is leaking.
 `,
   grammar: [

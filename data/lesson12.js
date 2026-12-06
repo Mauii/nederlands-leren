@@ -1,69 +1,69 @@
 /* Les 12 — Afspraken en de gemeente (A2). Woorden en uitleg in alle talen; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy */
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr */
 NL.lesson({
   id: 12, level: "A2", title: "Afspraken en de gemeente",
-  tt: "Appointments and the municipality | المواعيد والبلدية | قرار ملاقات و شهرداری | Randevû û şaredarî | ژوان و شارەوانی | Ballamo iyo dawladda hoose | Встречи и муниципалитет | Зустрічі й муніципалітет | Հանդիպումներ և համայնքապետարան",
+  tt: "Appointments and the municipality | المواعيد والبلدية | قرار ملاقات و شهرداری | Randevû û şaredarî | ژوان و شارەوانی | Ballamo iyo dawladda hoose | Встречи и муниципалитет | Зустрічі й муніципалітет | Հանդիպումներ և համայնքապետարան | Randevular ve belediye",
   words: `
 # 🏛️ De gemeente
-🏛️ de gemeente ~ gemeenten | municipality, local council | البلدية | شهرداری | şaredarî | شارەوانی | dawladda hoose | муниципалитет | громада, муніципалітет | համայնք
+🏛️ de gemeente ~ gemeenten | municipality, local council | البلدية | شهرداری | şaredarî | شارەوانی | dawladda hoose | муниципалитет | громада, муніципалітет | համայնք | belediye
 > Je moet je inschrijven bij de gemeente. | You have to register with the municipality.
-🏢 het gemeentehuis ~ gemeentehuizen | town hall | مبنى البلدية | ساختمان شهرداری | avahiya şaredariyê | بینای شارەوانی | xafiiska dawladda hoose | здание муниципалитета | будівля муніципалітету | քաղաքապետարան
+🏢 het gemeentehuis ~ gemeentehuizen | town hall | مبنى البلدية | ساختمان شهرداری | avahiya şaredariyê | بینای شارەوانی | xafiiska dawladda hoose | здание муниципалитета | будівля муніципалітету | քաղաքապետարան | belediye binası
 > Het gemeentehuis is open van negen tot vijf. | The town hall is open from nine to five.
-🪟 het loket ~ loketten | counter, desk | الشبّاك | باجه | gîşe | پەنجەرەی خزمەتگوزاری | miiska adeegga | окошко, стойка | віконце, стійка | պատուհան, գրասեղան
+🪟 het loket ~ loketten | counter, desk | الشبّاك | باجه | gîşe | پەنجەرەی خزمەتگوزاری | miiska adeegga | окошко, стойка | віконце, стійка | պատուհան, գրասեղան | gişe, banko
 > U kunt naar loket drie gaan. | You can go to counter three.
-📝 het formulier ~ formulieren | form | الاستمارة | فرم | form | فۆرم | foom | анкета, бланк | бланк, анкета | ձևաթուղթ
+📝 het formulier ~ formulieren | form | الاستمارة | فرم | form | فۆرم | foom | анкета, бланк | бланк, анкета | ձևաթուղթ | form
 > Wilt u dit formulier invullen? | Would you fill in this form?
-✍️ de handtekening ~ handtekeningen | signature | التوقيع | امضا | îmze | واژۆ | saxiix | подпись | підпис | ստորագրություն
+✍️ de handtekening ~ handtekeningen | signature | التوقيع | امضا | îmze | واژۆ | saxiix | подпись | підпис | ստորագրություն | imza
 > Zet hier uw handtekening, alstublieft. | Sign here, please.
-🪪 de verblijfsvergunning ~ verblijfsvergunningen | residence permit | تصريح الإقامة | اجازهٔ اقامت | destûra niştecihbûnê | مۆڵەتی نیشتەجێبوون | sharciga deganaanshaha | вид на жительство | посвідка на проживання | կացության թույլտվություն
+🪪 de verblijfsvergunning ~ verblijfsvergunningen | residence permit | تصريح الإقامة | اجازهٔ اقامت | destûra niştecihbûnê | مۆڵەتی نیشتەجێبوون | sharciga deganaanshaha | вид на жительство | посвідка на проживання | կացության թույլտվություն | oturma izni
 > Mijn verblijfsvergunning is vijf jaar geldig. | My residence permit is valid for five years.
-🛡️ de verzekering ~ verzekeringen | insurance | التأمين | بیمه | sîgorte | بیمە | caymis | страховка | страховка | ապահովագրություն
+🛡️ de verzekering ~ verzekeringen | insurance | التأمين | بیمه | sîgorte | بیمە | caymis | страховка | страховка | ապահովագրություն | sigorta
 > In Nederland moet iedereen een zorgverzekering hebben. | In the Netherlands everyone must have health insurance.
-🔤 de achternaam ~ achternamen | surname | اسم العائلة | نام خانوادگی | paşnav | پاشناو | magaca qoyska | фамилия | прізвище | ազգանուն
+🔤 de achternaam ~ achternamen | surname | اسم العائلة | نام خانوادگی | paşnav | پاشناو | magaca qoyska | фамилия | прізвище | ազգանուն | soyadı
 > Wat is uw achternaam? | What is your surname?
-🎂 de geboortedatum | date of birth | تاريخ الميلاد | تاریخ تولد | dîroka jidayikbûnê | ڕێکەوتی لەدایکبوون | taariikhda dhalashada | дата рождения | дата народження | ծննդյան ամսաթիվ
+🎂 de geboortedatum | date of birth | تاريخ الميلاد | تاریخ تولد | dîroka jidayikbûnê | ڕێکەوتی لەدایکبوون | taariikhda dhalashada | дата рождения | дата народження | ծննդյան ամսաթիվ | doğum tarihi
 > Wat is uw geboortedatum? | What is your date of birth?
 # 📞 Contact
-🏠 het adres ~ adressen | address | العنوان | آدرس، نشانی | navnîşan | ناونیشان | cinwaan | адрес | адреса | հասցե
+🏠 het adres ~ adressen | address | العنوان | آدرس، نشانی | navnîşan | ناونیشان | cinwaan | адрес | адреса | հասցե | adres
 > Mijn nieuwe adres is Kerkstraat 12. | My new address is Kerkstraat 12.
-📱 de telefoon ~ telefoons | phone | الهاتف | تلفن | telefon | تەلەفۆن | telefoon | телефон | телефон | հեռախոս
+📱 de telefoon ~ telefoons | phone | الهاتف | تلفن | telefon | تەلەفۆن | telefoon | телефон | телефон | հեռախոս | telefon
 > Mijn telefoon is leeg. | My phone battery is dead.
-☎️ het telefoonnummer ~ telefoonnummers | phone number | رقم الهاتف | شمارهٔ تلفن | hejmara telefonê | ژمارەی تەلەفۆن | lambarka telefoonka | номер телефона | номер телефону | հեռախոսահամար
+☎️ het telefoonnummer ~ telefoonnummers | phone number | رقم الهاتف | شمارهٔ تلفن | hejmara telefonê | ژمارەی تەلەفۆن | lambarka telefoonka | номер телефона | номер телефону | հեռախոսահամար | telefon numarası
 > Mag ik uw telefoonnummer? | May I have your phone number?
-📧 de e-mail ~ e-mails | e-mail | البريد الإلكتروني | ایمیل | e-name | ئیمەیڵ | iimayl | электронное письмо | електронний лист | էլ. նամակ
+📧 de e-mail ~ e-mails | e-mail | البريد الإلكتروني | ایمیل | e-name | ئیمەیڵ | iimayl | электронное письмо | електронний лист | էլ. նամակ | e-posta
 > Ik stuur u morgen een e-mail. | I will send you an e-mail tomorrow.
-✉️ de brief ~ brieven | letter | الرسالة | نامه | name | نامە | warqad | письмо | лист | նամակ
+✉️ de brief ~ brieven | letter | الرسالة | نامه | name | نامە | warqad | письмо | лист | նամակ | mektup
 > Ik heb een brief van de gemeente gekregen. | I have received a letter from the municipality.
-⏰ op tijd | on time | في الوقت المحدّد | سر وقت | di wextê xwe de | لە کاتی خۆیدا | waqtiga | вовремя | вчасно | ժամանակին
+⏰ op tijd | on time | في الوقت المحدّد | سر وقت | di wextê xwe de | لە کاتی خۆیدا | waqtiga | вовремя | вчасно | ժամանակին | zamanında
 > Kom op tijd, de afspraak begint om tien uur. | Be on time, the appointment starts at ten.
-⌛ te laat | (too) late | متأخّر | دیر | dereng | درەنگ | daahay | поздно, опоздал | запізно, запізнився | ուշ
+⌛ te laat | (too) late | متأخّر | دیر | dereng | درەنگ | daahay | поздно, опоздал | запізно, запізнився | ուշ | geç (çok geç)
 > Sorry dat ik te laat ben. | Sorry I'm late.
-💶 het geld | money | المال | پول | pere | پارە | lacag | деньги | гроші | փող
+💶 het geld | money | المال | پول | pere | پارە | lacag | деньги | гроші | փող | para
 > Ik heb niet genoeg geld bij me. | I don't have enough money on me.
 # 🔁 Werkwoorden
-🙋 vragen | to ask | يسأل، يطلب | پرسیدن، خواستن | pirsîn, xwestin | پرسین، داواکردن | weydiin | спрашивать, просить | питати, просити | հարցնել, խնդրել
+🙋 vragen | to ask | يسأل، يطلب | پرسیدن، خواستن | pirsîn, xwestin | پرسین، داواکردن | weydiin | спрашивать, просить | питати, просити | հարցնել, խնդրել | sormak; istemek
 > Mag ik u iets vragen? | May I ask you something?
-✏️ schrijven | to write | يكتب | نوشتن | nivîsîn | نووسین | qorid | писать | писати | գրել
+✏️ schrijven | to write | يكتب | نوشتن | nivîsîn | نووسین | qorid | писать | писати | գրել | yazmak
 > Schrijf uw naam in hoofdletters. | Write your name in capital letters.
-📬 krijgen | to get, to receive | يحصل على، يتلقّى | گرفتن، دریافت کردن | wergirtin | وەرگرتن | helid | получать | отримувати | ստանալ
+📬 krijgen | to get, to receive | يحصل على، يتلقّى | گرفتن، دریافت کردن | wergirtin | وەرگرتن | helid | получать | отримувати | ստանալ | almak (elde etmek)
 > Wanneer krijg ik antwoord? | When will I get an answer?
-🖊️ invullen | to fill in | يملأ (استمارة) | پر کردن | tije kirin | پڕکردنەوە | buuxin | заполнять | заповнювати | լրացնել
+🖊️ invullen | to fill in | يملأ (استمارة) | پر کردن | tije kirin | پڕکردنەوە | buuxin | заполнять | заповнювати | լրացնել | doldurmak (form)
 > Ik heb het formulier ingevuld. | I have filled in the form.
-✒️ ondertekenen | to sign | يوقّع | امضا کردن | îmze kirin | واژۆکردن | saxiixid | подписывать | підписувати | ստորագրել
+✒️ ondertekenen | to sign | يوقّع | امضا کردن | îmze kirin | واژۆکردن | saxiixid | подписывать | підписувати | ստորագրել | imzalamak
 > U moet het contract ondertekenen. | You must sign the contract.
-📨 aanvragen | to apply for, to request | يقدّم طلباً | درخواست دادن | serlêdan kirin | داواکاری پێشکەشکردن | codsasho | подавать заявление на | подавати заяву на | դիմել, հայցել
+📨 aanvragen | to apply for, to request | يقدّم طلباً | درخواست دادن | serlêdan kirin | داواکاری پێشکەشکردن | codsasho | подавать заявление на | подавати заяву на | դիմել, հայցել | başvurmak, talep etmek
 > Ik wil een paspoort aanvragen. | I want to apply for a passport.
-📤 sturen | to send | يرسل | فرستادن | şandin | ناردن | dirid | отправлять | надсилати | ուղարկել
+📤 sturen | to send | يرسل | فرستادن | şandin | ناردن | dirid | отправлять | надсилати | ուղարկել | göndermek
 > Kunt u mij de brief sturen? | Can you send me the letter?
-🤝 afspreken | to arrange, to agree | يتّفق، يحدّد موعداً | قرار گذاشتن | li hev kirin | ڕێککەوتن | ballamid | договариваться | домовлятися | պայմանավորվել
+🤝 afspreken | to arrange, to agree | يتّفق، يحدّد موعداً | قرار گذاشتن | li hev kirin | ڕێککەوتن | ballamid | договариваться | домовлятися | պայմանավորվել | sözleşmek, kararlaştırmak
 > Zullen we om drie uur afspreken? | Shall we meet at three o'clock?
-📋 zich inschrijven | to register, to enrol | يسجّل نفسه | ثبت‌نام کردن | xwe qeyd kirin | خۆ تۆمارکردن | iska diiwaangelin | регистрироваться, записываться | реєструватися, записуватися | գրանցվել
+📋 zich inschrijven | to register, to enrol | يسجّل نفسه | ثبت‌نام کردن | xwe qeyd kirin | خۆ تۆمارکردن | iska diiwaangelin | регистрироваться, записываться | реєструватися, записуватися | գրանցվել | kaydolmak, kayıt yaptırmak
 > Ik heb me ingeschreven voor een cursus. | I have signed up for a course.
-🏃 zich haasten | to hurry | يستعجل | عجله کردن | lez kirin | پەلەکردن | degdegid | торопиться | поспішати | շտապել
+🏃 zich haasten | to hurry | يستعجل | عجله کردن | lez kirin | پەلەکردن | degdegid | торопиться | поспішати | շտապել | acele etmek
 > Haast je, de bus komt! | Hurry up, the bus is coming!
-🧠 zich herinneren | to remember | يتذكّر | به یاد آوردن | bi bîr anîn | بیرکەوتنەوە | xusuusasho | помнить, вспоминать | пам'ятати, згадувати | հիշել
+🧠 zich herinneren | to remember | يتذكّر | به یاد آوردن | bi bîr anîn | بیرکەوتنەوە | xusuusasho | помнить, вспоминать | пам'ятати, згадувати | հիշել | hatırlamak
 > Ik herinner me zijn naam niet. | I don't remember his name.
-🙋‍♀️ zich voorstellen | to introduce oneself | يعرّف بنفسه | خود را معرفی کردن | xwe dan naskirin | خۆناساندن | is baridid | представляться | представлятися | ներկայանալ
+🙋‍♀️ zich voorstellen | to introduce oneself | يعرّف بنفسه | خود را معرفی کردن | xwe dan naskirin | خۆناساندن | is baridid | представляться | представлятися | ներկայանալ | kendini tanıtmak
 > Mag ik me even voorstellen? Ik ben Olena. | May I introduce myself? I am Olena.
 `,
   grammar: [
@@ -79,7 +79,8 @@ NL.lesson({
         so: "<b>u</b> waa edeb. Waxaad la isticmaashaa dadka aadan aqoon, dadka waaweyn iyo hay'adaha (dawladda hoose, dhakhtarka, shaqada, dugsiga). <b>jij/je</b> waxaad la isticmaashaa qoyska, saaxiibada, carruurta iyo asxaabta shaqada (marka ay yiraahdaan: <b>Zeg maar je.</b>). Falka <b>u</b> wuxuu la mid yahay <b>jij</b>: <b>u bent, u werkt, u kunt</b>. <b>hebben</b> waxaa sidoo kale la oran karaa <b>u heeft</b>. Lahaansho: <b>uw</b> (<b>uw naam</b>). Su'aasha: <b>Bent u …? Heeft u …? Wilt u …?</b> Beljamka waxaa sidoo kale la maqlaa <b>gij/ge</b>.",
         ru: "<b>u</b> — вежливое «вы». Его используют с незнакомыми, с пожилыми и в учреждениях (муниципалитет, врач, работа, школа). <b>jij/je</b> — с семьёй, друзьями, детьми и коллегами (когда они говорят: <b>Zeg maar je.</b> — давай на «ты»). Глагол с <b>u</b> — как с <b>jij</b>: <b>u bent, u werkt, u kunt</b>. С <b>hebben</b> можно и <b>u heeft</b>. Притяжательное: <b>uw</b> (<b>uw naam</b>). В вопросе: <b>Bent u …? Heeft u …? Wilt u …?</b> В Бельгии часто слышно и <b>gij/ge</b>.",
         uk: "<b>u</b> — ввічливе «ви». Його вживають із незнайомими, зі старшими та в установах (муніципалітет, лікар, робота, школа). <b>jij/je</b> — із сім'єю, друзями, дітьми й колегами (коли вони кажуть: <b>Zeg maar je.</b> — давай на «ти»). Дієслово з <b>u</b> — як із <b>jij</b>: <b>u bent, u werkt, u kunt</b>. З <b>hebben</b> можна й <b>u heeft</b>. Присвійне: <b>uw</b> (<b>uw naam</b>). У питанні: <b>Bent u …? Heeft u …? Wilt u …?</b> У Бельгії часто чути й <b>gij/ge</b>.",
-        hy: "<b>u</b>-ն քաղաքավարի «դուք»-ն է։ Օգտագործվում է անծանոթների, տարեցների և հաստատությունների հետ (համայնք, բժիշկ, աշխատանք, դպրոց)։ <b>jij/je</b>՝ ընտանիքի, ընկերների, երեխաների և գործընկերների հետ (երբ ասում են՝ <b>Zeg maar je.</b>)։ <b>u</b>-ի հետ բայը նույնն է, ինչ <b>jij</b>-ի՝ <b>u bent, u werkt, u kunt</b>։ <b>hebben</b>-ի հետ կարելի է նաև <b>u heeft</b>։ Ստացական՝ <b>uw</b> (<b>uw naam</b>)։ Հարցում՝ <b>Bent u …? Heeft u …? Wilt u …?</b> Բելգիայում հաճախ լսվում է նաև <b>gij/ge</b>։"
+        hy: "<b>u</b>-ն քաղաքավարի «դուք»-ն է։ Օգտագործվում է անծանոթների, տարեցների և հաստատությունների հետ (համայնք, բժիշկ, աշխատանք, դպրոց)։ <b>jij/je</b>՝ ընտանիքի, ընկերների, երեխաների և գործընկերների հետ (երբ ասում են՝ <b>Zeg maar je.</b>)։ <b>u</b>-ի հետ բայը նույնն է, ինչ <b>jij</b>-ի՝ <b>u bent, u werkt, u kunt</b>։ <b>hebben</b>-ի հետ կարելի է նաև <b>u heeft</b>։ Ստացական՝ <b>uw</b> (<b>uw naam</b>)։ Հարցում՝ <b>Bent u …? Heeft u …? Wilt u …?</b> Բելգիայում հաճախ լսվում է նաև <b>gij/ge</b>։",
+        tr: "<b>u</b> kibar hitaptır (Türkçedeki ‘siz’). Tanımadığın insanlarla, yaşlılarla ve kurumlarla (belediye, doktor, iş, okul) kullanılır. Aile, arkadaşlar, çocuklar ve iş arkadaşlarıyla <b>jij/je</b> (sen) kullanılır (onlar <b>Zeg maar je.</b> – ‘Bana sen diyebilirsin’ derse). Türkçeden farklı olarak <b>u</b> ile kullanılan fiil çoğul değildir, <b>jij</b> ile kullanılan gibidir: <b>u bent, u werkt, u kunt</b>. <b>hebben</b> ile <b>u heeft</b> de denebilir. İyelik: <b>uw</b> (<b>uw naam</b>, adınız). Sorularda: <b>Bent u …? Heeft u …? Wilt u …?</b> Belçika'da sık sık <b>gij/ge</b> de duyulur.",
       },
       t: ["u of jij?\n | informeel | beleefd\nonderwerp | jij / je | u\nzijn | jij bent | u bent\nhebben | jij hebt | u hebt / u heeft\nbezit | jouw / je naam | uw naam\nvraag | Heb je tijd? | Heeft u tijd?"],
       ex: `Goedemorgen meneer, kan ik u helpen? | Good morning, sir, can I help you?
@@ -98,7 +99,8 @@ Hoi Sara, heb je zin in koffie? | Hi Sara, do you fancy a coffee?`
         so: "Falal qaar waxay la yimaadaan <b>zich</b> (is): <b>zich inschrijven, zich haasten, zich herinneren, zich voelen, zich voorstellen, zich wassen</b>. <b>zich</b> wuxuu isbeddelaa qofka: <b>ik … me</b>, <b>jij … je</b>, <b>hij/zij/u … zich</b>, <b>wij … ons</b>, <b>jullie … je</b>, <b>zij … zich</b>. Wuxuu yimaadaa falka kadib isla markiiba (ama falaha kadib marka la rogo): <b>Ik haast me.</b> (Waan degdegayaa.) <b>Morgen schrijf ik me in.</b> <b>Hoe voel je je?</b> <b>u</b> la socota waxaa sidoo kale la dhihi karaa <b>u … u</b>: <b>Kunt u zich / u even voorstellen?</b>",
         ru: "Некоторые глаголы употребляются с <b>zich</b> (себя, -ся): <b>zich inschrijven, zich haasten, zich herinneren, zich voelen, zich voorstellen, zich wassen</b>. <b>zich</b> меняется по лицам: <b>ik … me</b>, <b>jij … je</b>, <b>hij/zij/u … zich</b>, <b>wij … ons</b>, <b>jullie … je</b>, <b>zij … zich</b>. Стоит сразу после глагола (или после подлежащего при инверсии): <b>Ik haast me.</b> (Я тороплюсь.) <b>Morgen schrijf ik me in.</b> <b>Hoe voel je je?</b> С <b>u</b> можно и <b>u … u</b>: <b>Kunt u zich / u even voorstellen?</b>",
         uk: "Деякі дієслова вживаються із <b>zich</b> (себе, -ся): <b>zich inschrijven, zich haasten, zich herinneren, zich voelen, zich voorstellen, zich wassen</b>. <b>zich</b> змінюється за особами: <b>ik … me</b>, <b>jij … je</b>, <b>hij/zij/u … zich</b>, <b>wij … ons</b>, <b>jullie … je</b>, <b>zij … zich</b>. Стоїть одразу після дієслова (або після підмета при інверсії): <b>Ik haast me.</b> (Я поспішаю.) <b>Morgen schrijf ik me in.</b> <b>Hoe voel je je?</b> З <b>u</b> можна й <b>u … u</b>: <b>Kunt u zich / u even voorstellen?</b>",
-        hy: "Որոշ բայեր գալիս են <b>zich</b>-ի (իրեն) հետ՝ <b>zich inschrijven, zich haasten, zich herinneren, zich voelen, zich voorstellen, zich wassen</b>։ <b>zich</b>-ը փոխվում է ըստ դեմքի՝ <b>ik … me</b>, <b>jij … je</b>, <b>hij/zij/u … zich</b>, <b>wij … ons</b>, <b>jullie … je</b>, <b>zij … zich</b>։ Դրվում է անմիջապես բայից հետո (կամ ենթակայից հետո շրջուն շարադասության դեպքում)՝ <b>Ik haast me.</b> (Շտապում եմ։) <b>Morgen schrijf ik me in.</b> <b>Hoe voel je je?</b> <b>u</b>-ի հետ կարելի է նաև <b>u … u</b>՝ <b>Kunt u zich / u even voorstellen?</b>"
+        hy: "Որոշ բայեր գալիս են <b>zich</b>-ի (իրեն) հետ՝ <b>zich inschrijven, zich haasten, zich herinneren, zich voelen, zich voorstellen, zich wassen</b>։ <b>zich</b>-ը փոխվում է ըստ դեմքի՝ <b>ik … me</b>, <b>jij … je</b>, <b>hij/zij/u … zich</b>, <b>wij … ons</b>, <b>jullie … je</b>, <b>zij … zich</b>։ Դրվում է անմիջապես բայից հետո (կամ ենթակայից հետո շրջուն շարադասության դեպքում)՝ <b>Ik haast me.</b> (Շտապում եմ։) <b>Morgen schrijf ik me in.</b> <b>Hoe voel je je?</b> <b>u</b>-ի հետ կարելի է նաև <b>u … u</b>՝ <b>Kunt u zich / u even voorstellen?</b>",
+        tr: "Bazı fiiller <b>zich</b> (kendini) ile kullanılır: <b>zich inschrijven, zich haasten, zich herinneren, zich voelen, zich voorstellen, zich wassen</b>. <b>zich</b> kişiye göre değişir: <b>ik … me</b>, <b>jij … je</b>, <b>hij/zij/u … zich</b>, <b>wij … ons</b>, <b>jullie … je</b>, <b>zij … zich</b>. Fiilden hemen sonra gelir (devrik cümlede özneden sonra): <b>Ik haast me.</b> (Acele ediyorum.) <b>Morgen schrijf ik me in.</b> (Yarın kaydoluyorum.) <b>Hoe voel je je?</b> (Kendini nasıl hissediyorsun?) <b>u</b> ile <b>u … u</b> da kullanılabilir: <b>Kunt u zich / u even voorstellen?</b>",
       },
       t: ["zich haasten\npersoon | vorm\nik | haast me\njij | haast je\nhij / zij / u | haast zich\nwij | haasten ons\njullie | haasten je\nzij | haasten zich"],
       ex: `Ik herinner me die dag nog goed. | I still remember that day well.
@@ -117,7 +119,8 @@ Heb je je al ingeschreven? | Have you registered yet?`
         so: "<b>om … te</b> + magac-fal waxaad ku sheegtaa <b>sababta</b> (ujeeddada) aad wax u samaynayso: <b>Ik ga naar de gemeente om een paspoort aan te vragen.</b> (Waxaan aadayaa dawladda hoose si aan baasaboor u codsado.) <b>Ik bel om een afspraak te maken.</b> Magac-falku wuxuu yaal dhammaadka, <b>te</b> ayaa ka horreysa. Falka kala go'a <b>te</b> waxay dhex gashaa: <b>aan te vragen</b>, <b>in te vullen</b>, <b>op te staan</b>. Su'aashu: <b>Waarom?</b> ama <b>Waarvoor?</b>",
         ru: "С помощью <b>om … te</b> + инфинитив говорят, <b>зачем</b> (с какой целью) что-то делают: <b>Ik ga naar de gemeente om een paspoort aan te vragen.</b> (Я иду в муниципалитет, чтобы подать заявление на паспорт.) <b>Ik bel om een afspraak te maken.</b> Инфинитив стоит в конце, перед ним — <b>te</b>. У отделяемого глагола <b>te</b> в середине: <b>aan te vragen</b>, <b>in te vullen</b>, <b>op te staan</b>. Вопрос: <b>Waarom?</b> или <b>Waarvoor?</b>",
         uk: "За допомогою <b>om … te</b> + інфінітив кажуть, <b>навіщо</b> (з якою метою) щось роблять: <b>Ik ga naar de gemeente om een paspoort aan te vragen.</b> (Я йду до муніципалітету, щоб подати заяву на паспорт.) <b>Ik bel om een afspraak te maken.</b> Інфінітив стоїть у кінці, перед ним — <b>te</b>. У відокремлюваного дієслова <b>te</b> посередині: <b>aan te vragen</b>, <b>in te vullen</b>, <b>op te staan</b>. Питання: <b>Waarom?</b> або <b>Waarvoor?</b>",
-        hy: "<b>om … te</b> + անորոշ դերբայով ասում ես, թե <b>ինչու</b> (ինչ նպատակով) ես ինչ-որ բան անում՝ <b>Ik ga naar de gemeente om een paspoort aan te vragen.</b> (Գնում եմ համայնքապետարան՝ անձնագիր դիմելու։) <b>Ik bel om een afspraak te maken.</b> Անորոշ դերբայը վերջում է, նրանից առաջ՝ <b>te</b>։ Անջատելի բայի դեպքում <b>te</b>-ն մեջտեղում է՝ <b>aan te vragen</b>, <b>in te vullen</b>, <b>op te staan</b>։ Հարցը՝ <b>Waarom?</b> կամ <b>Waarvoor?</b>"
+        hy: "<b>om … te</b> + անորոշ դերբայով ասում ես, թե <b>ինչու</b> (ինչ նպատակով) ես ինչ-որ բան անում՝ <b>Ik ga naar de gemeente om een paspoort aan te vragen.</b> (Գնում եմ համայնքապետարան՝ անձնագիր դիմելու։) <b>Ik bel om een afspraak te maken.</b> Անորոշ դերբայը վերջում է, նրանից առաջ՝ <b>te</b>։ Անջատելի բայի դեպքում <b>te</b>-ն մեջտեղում է՝ <b>aan te vragen</b>, <b>in te vullen</b>, <b>op te staan</b>։ Հարցը՝ <b>Waarom?</b> կամ <b>Waarvoor?</b>",
+        tr: "<b>om … te</b> + mastar ile bir şeyi <em>neden</em> (hangi amaçla) yaptığını söylersin (Türkçedeki ‘-mek için’): <b>Ik ga naar de gemeente om een paspoort aan te vragen.</b> (Pasaport başvurusu yapmak için belediyeye gidiyorum.) <b>Ik bel om een afspraak te maken.</b> (Randevu almak için arıyorum.) Mastar sona gider ve önüne <b>te</b> gelir. Ayrılabilen bir fiilde <b>te</b> ortaya gelir: <b>aan te vragen</b>, <b>in te vullen</b>, <b>op te staan</b>. Soru: <b>Waarom?</b> (Neden?) ya da <b>Waarvoor?</b> (Ne için?)",
       },
       t: ["om … te\nhoofdzin | om | … | te + infinitief\nIk bel | om | een afspraak | te maken.\nIk ga naar de gemeente | om | een paspoort | aan te vragen.\nIk leer Nederlands | om | werk | te vinden."],
       ex: `Ik spaar geld om een fiets te kopen. | I am saving money to buy a bike.

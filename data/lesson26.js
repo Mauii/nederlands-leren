@@ -1,64 +1,64 @@
 /* Les 26 — Uitdrukkingen en spreekwoorden (C2). Woorden in alle talen; uitleg Nederlands + Engels; voorbeelden en teksten: Engels.
- * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy
+ * Kolommen: nl | en | ar | fa | kmr | ckb | so | ru | uk | hy | tr
  * Let op: een uitdrukking mag niet met "de " of "het " beginnen (dan wordt het als zelfstandig naamwoord gezien). */
 NL.lesson({
   id: 26, level: "C2", title: "Uitdrukkingen en spreekwoorden",
-  tt: "Idioms and proverbs | التعابير والأمثال | اصطلاحات و ضرب‌المثل‌ها | Biwêj û gotinên pêşiyan | دەستەواژە و پەندەکان | Odhaahyo iyo maahmaahyo | Идиомы и пословицы | Ідіоми та прислів'я | Դարձվածքներ և ասացվածքներ",
+  tt: "Idioms and proverbs | التعابير والأمثال | اصطلاحات و ضرب‌المثل‌ها | Biwêj û gotinên pêşiyan | دەستەواژە و پەندەکان | Odhaahyo iyo maahmaahyo | Идиомы и пословицы | Ідіоми та прислів'я | Դարձվածքներ և ասացվածքներ | Deyimler ve atasözleri",
   words: `
 # 📚 Over taal
-🗣️ het spreekwoord ~ spreekwoorden | proverb | المثل | ضرب‌المثل | gotina pêşiyan | پەند | maahmaah | пословица | прислів'я | ասացվածք
+🗣️ het spreekwoord ~ spreekwoorden | proverb | المثل | ضرب‌المثل | gotina pêşiyan | پەند | maahmaah | пословица | прислів'я | ասացվածք | atasözü
 > Elke taal heeft zijn eigen spreekwoorden. | Every language has its own proverbs.
-💬 de uitdrukking ~ uitdrukkingen | expression, idiom | التعبير | اصطلاح | biwêj | دەستەواژە | odhaah | выражение | вираз | արտահայտություն
+💬 de uitdrukking ~ uitdrukkingen | expression, idiom | التعبير | اصطلاح | biwêj | دەستەواژە | odhaah | выражение | вираз | արտահայտություն | deyim, ifade
 > Ken je deze uitdrukking? | Do you know this expression?
-🔤 de betekenis ~ betekenissen | meaning | المعنى | معنی | wate | واتا | macne | значение | значення | իմաստ
+🔤 de betekenis ~ betekenissen | meaning | المعنى | معنی | wate | واتا | macne | значение | значення | իմաստ | anlam
 > Wat is de betekenis van dit woord? | What is the meaning of this word?
-📏 letterlijk | literal(ly) | حرفياً | تحت‌اللفظی | tîp bi tîp | وشە بە وشە | erey ahaan | буквально | буквально | բառացի
+📏 letterlijk | literal(ly) | حرفياً | تحت‌اللفظی | tîp bi tîp | وشە بە وشە | erey ahaan | буквально | буквально | բառացի | kelimesi kelimesine, gerçek anlamda
 > Je moet het niet letterlijk nemen. | You shouldn't take it literally.
-🎨 figuurlijk | figurative(ly) | مجازياً | مجازی | mecazî | خوازەیی | sarbeeb ahaan | в переносном смысле | у переносному значенні | փոխաբերական
+🎨 figuurlijk | figurative(ly) | مجازياً | مجازی | mecazî | خوازەیی | sarbeeb ahaan | в переносном смысле | у переносному значенні | փոխաբերական | mecazi
 > Dat bedoel ik figuurlijk, niet letterlijk. | I mean that figuratively, not literally.
 # 🐾 Dieren en eten
-🐱 een kat in de zak kopen | buy something bad without checking it (lit. buy a cat in a bag) | يشتري شيئاً رديئاً دون فحصه | چیزی را ندیده خریدن و ضرر کردن | tiştekî xirab bê kontrol kirîn | شتێکی خراپ بێ پشکنین کڕین | wax xun adoo aan hubin iibsasho | купить кота в мешке | купити кота в мішку | առանց ստուգելու վատ բան գնել
+🐱 een kat in de zak kopen | buy something bad without checking it (lit. buy a cat in a bag) | يشتري شيئاً رديئاً دون فحصه | چیزی را ندیده خریدن و ضرر کردن | tiştekî xirab bê kontrol kirîn | شتێکی خراپ بێ پشکنین کڕین | wax xun adoo aan hubin iibsasho | купить кота в мешке | купити кота в мішку | առանց ստուգելու վատ բան գնել | kontrol etmeden kötü bir şey satın almak (sözcük anlamı: çuvalda kedi almak)
 > Kijk de auto goed na, anders koop je een kat in de zak. | Check the car carefully, otherwise you'll buy a pig in a poke.
-🐴 een gegeven paard niet in de bek kijken | don't criticise a gift (don't look a gift horse in the mouth) | لا تنتقد الهدية | دندان اسب پیشکشی را نمی‌شمارند | diyariyê rexne neke | ڕەخنە لە دیاری مەگرە | hadiyad ha dhaleecayn | дарёному коню в зубы не смотрят | дарованому коневі в зуби не дивляться | նվեր ձիու ատամները չեն հաշվում
+🐴 een gegeven paard niet in de bek kijken | don't criticise a gift (don't look a gift horse in the mouth) | لا تنتقد الهدية | دندان اسب پیشکشی را نمی‌شمارند | diyariyê rexne neke | ڕەخنە لە دیاری مەگرە | hadiyad ha dhaleecayn | дарёному коню в зубы не смотрят | дарованому коневі в зуби не дивляться | նվեր ձիու ատամները չեն հաշվում | Bahşiş atın dişine bakılmaz.
 > De fiets is oud, maar een gegeven paard moet je niet in de bek kijken. | The bike is old, but you shouldn't look a gift horse in the mouth.
-🐟 als een vis in het water | completely at ease (like a fish in water) | كالسمكة في الماء | مثل ماهی در آب | wek masiyekî di avê de | وەک ماسی لە ئاودا | sida kalluun biyo ku jira | как рыба в воде | як риба у воді | ինչպես ձուկը ջրում
+🐟 als een vis in het water | completely at ease (like a fish in water) | كالسمكة في الماء | مثل ماهی در آب | wek masiyekî di avê de | وەک ماسی لە ئاودا | sida kalluun biyo ku jira | как рыба в воде | як риба у воді | ինչպես ձուկը ջրում | çok rahat, kendi ortamında (suda balık gibi)
 > Na een paar maanden voelde ze zich op haar werk als een vis in het water. | After a few months she felt completely at home at work.
-🧑‍🍳 veel koks bederven de brij | too many cooks spoil the broth | كثرة الطبّاخين تفسد الطبخة | آشپز که دو تا شد، آش یا شور می‌شود یا بی‌نمک | aşpêj zêde bin, xwarin xera dibe | چێشتلێنەر زۆر بێت، چێشت تێکدەچێت | kariyo badan ayaa cuntada kharribta | у семи нянек дитя без глазу | у семи няньок дитя без ока | շատ խոհարարները ճաշը փչացնում են
+🧑‍🍳 veel koks bederven de brij | too many cooks spoil the broth | كثرة الطبّاخين تفسد الطبخة | آشپز که دو تا شد، آش یا شور می‌شود یا بی‌نمک | aşpêj zêde bin, xwarin xera dibe | چێشتلێنەر زۆر بێت، چێشت تێکدەچێت | kariyo badan ayaa cuntada kharribta | у семи нянек дитя без глазу | у семи няньок дитя без ока | շատ խոհարարները ճաշը փչացնում են | Aşçı çok olunca çorba ya tuzlu olur ya yavan.
 > Laten we de groep klein houden: veel koks bederven de brij. | Let's keep the group small: too many cooks spoil the broth.
-🍰 een fluitje van een cent | very easy, a piece of cake | سهل جداً | مثل آب خوردن | pir hêsan | زۆر ئاسان | aad u fudud | проще простого | простіше простого | շատ հեշտ
+🍰 een fluitje van een cent | very easy, a piece of cake | سهل جداً | مثل آب خوردن | pir hêsan | زۆر ئاسان | aad u fudud | проще простого | простіше простого | շատ հեշտ | çocuk oyuncağı, çok kolay
 > Dat examen? Dat was een fluitje van een cent! | That exam? It was a piece of cake!
-🍎 appels met peren vergelijken | compare things that can't be compared (apples and oranges) | مقارنة أشياء لا تُقارَن | مقایسهٔ دو چیز غیرقابل مقایسه | tiştên ku nayên berawirdkirin berawird kirin | بەراوردکردنی شتی بەراوردنەکراو | isbarbardhigga waxyaabo aan la isbarbardhigi karin | сравнивать несравнимое | порівнювати непорівнянне | անհամեմատելին համեմատել
+🍎 appels met peren vergelijken | compare things that can't be compared (apples and oranges) | مقارنة أشياء لا تُقارَن | مقایسهٔ دو چیز غیرقابل مقایسه | tiştên ku nayên berawirdkirin berawird kirin | بەراوردکردنی شتی بەراوردنەکراو | isbarbardhigga waxyaabo aan la isbarbardhigi karin | сравнивать несравнимое | порівнювати непорівнянне | անհամեմատելին համեմատել | elmayla armudu karıştırmak
 > Een grote stad en een klein dorp? Dat is appels met peren vergelijken. | A big city and a small village? That's comparing apples and oranges.
-🥚 voor een appel en een ei | for next to nothing, very cheap | بثمن زهيد جداً | به قیمت مفت | bi bihayekî pir erzan | بە نرخێکی زۆر هەرزان | qiimo aad u jaban | за бесценок | за безцінь | չնչին գնով
+🥚 voor een appel en een ei | for next to nothing, very cheap | بثمن زهيد جداً | به قیمت مفت | bi bihayekî pir erzan | بە نرخێکی زۆر هەرزان | qiimo aad u jaban | за бесценок | за безцінь | չնչին գնով | yok pahasına, üç kuruşa
 > Ik heb deze jas op de markt gekocht voor een appel en een ei. | I bought this coat at the market for next to nothing.
-🧀 zich de kaas niet van het brood laten eten | stand up for yourself, not let yourself be taken advantage of | لا يسمح لأحد باستغلاله | زیر بار زور نرفتن | nehiştin ku kes mafê te bixwe | ڕێگە نەدان کەس مافت بخوات | isdifaacid, aan la kaa faa'iidaysan | не дать себя в обиду | не дати себе скривдити | իրեն վիրավորել չթողնել
+🧀 zich de kaas niet van het brood laten eten | stand up for yourself, not let yourself be taken advantage of | لا يسمح لأحد باستغلاله | زیر بار زور نرفتن | nehiştin ku kes mafê te bixwe | ڕێگە نەدان کەس مافت بخوات | isdifaacid, aan la kaa faa'iidaysan | не дать себя в обиду | не дати себе скривдити | իրեն վիրավորել չթողնել | hakkını yedirmemek
 > Laat je de kaas niet van het brood eten: vraag om een eerlijk salaris. | Stand up for yourself: ask for a fair salary.
 # 🧍 Lichaam en karakter
-🧠 iets in je oren knopen | remember something well | يتذكّر الشيء جيداً | چیزی را آویزهٔ گوش کردن | tiştekî baş bi bîr anîn | شتێک بە باشی لەبیر هێشتنەوە | si fiican u xusuuso | зарубить себе на носу | зарубати собі на носі | լավ հիշել, ականջին օղ անել
+🧠 iets in je oren knopen | remember something well | يتذكّر الشيء جيداً | چیزی را آویزهٔ گوش کردن | tiştekî baş bi bîr anîn | شتێک بە باشی لەبیر هێشتنەوە | si fiican u xusuuso | зарубить себе на носу | зарубати собі на носі | լավ հիշել, ականջին օղ անել | kulağına küpe etmek
 > Knoop dit goed in je oren: zonder paspoort kun je niet reizen. | Remember this well: without a passport you can't travel.
-😶 met je mond vol tanden staan | be lost for words | يعجز عن الكلام | زبانش بند آمدن | bêdeng mayîn | بێدەنگ مانەوە، قسە نەدۆزینەوە | hadal la waayid | потерять дар речи | втратити дар мови | լեզուն կապ ընկնել
+😶 met je mond vol tanden staan | be lost for words | يعجز عن الكلام | زبانش بند آمدن | bêdeng mayîn | بێدەنگ مانەوە، قسە نەدۆزینەوە | hadal la waayid | потерять дар речи | втратити дар мови | լեզուն կապ ընկնել | dili tutulmak, söyleyecek söz bulamamak
 > Toen hij die vraag stelde, stond ik met mijn mond vol tanden. | When he asked that question, I was lost for words.
-🙈 iets door de vingers zien | turn a blind eye to something | يتغاضى عن شيء | چشم‌پوشی کردن | çavên xwe ji tiştekî re girtin | چاوپۆشی لە شتێک کردن | wax iska indha tirid | смотреть сквозь пальцы | дивитися крізь пальці | աչք փակել ինչ-որ բանի վրա
+🙈 iets door de vingers zien | turn a blind eye to something | يتغاضى عن شيء | چشم‌پوشی کردن | çavên xwe ji tiştekî re girtin | چاوپۆشی لە شتێک کردن | wax iska indha tirid | смотреть сквозь пальцы | дивитися крізь пальці | աչք փակել ինչ-որ բանի վրա | göz yummak
 > De docent zag het door de vingers dat ik te laat was. | The teacher turned a blind eye to my being late.
-❤️ iemand een hart onder de riem steken | encourage someone, cheer someone up | يشجّع شخصاً | به کسی دلگرمی دادن | dil dan yekî | دڵنەوایی کەسێک کردن | qof dhiirrigelin | подбодрить кого-то | підбадьорити когось | մեկին քաջալերել
+❤️ iemand een hart onder de riem steken | encourage someone, cheer someone up | يشجّع شخصاً | به کسی دلگرمی دادن | dil dan yekî | دڵنەوایی کەسێک کردن | qof dhiirrigelin | подбодрить кого-то | підбадьорити когось | մեկին քաջալերել | birine moral vermek, yüreklendirmek
 > Met een kaartje wilde ik haar een hart onder de riem steken. | I wanted to cheer her up with a card.
-👁️ uit het oog, uit het hart | out of sight, out of mind | البعيد عن العين بعيد عن القلب | از دل برود هر آنکه از دیده برفت | ji çavan dûr, ji dil dûr | لە چاو دوور، لە دڵ دوور | indhaha ka fog, qalbiga ka fog | с глаз долой — из сердца вон | з очей геть — з серця вон | աչքից հեռու՝ սրտից հեռու
+👁️ uit het oog, uit het hart | out of sight, out of mind | البعيد عن العين بعيد عن القلب | از دل برود هر آنکه از دیده برفت | ji çavan dûr, ji dil dûr | لە چاو دوور، لە دڵ دوور | indhaha ka fog, qalbiga ka fog | с глаз долой — из сердца вон | з очей геть — з серця вон | աչքից հեռու՝ սրտից հեռու | Gözden ırak olan gönülden de ırak olur.
 > Sinds hij verhuisd is, belt hij nooit meer. Uit het oog, uit het hart. | Since he moved, he never calls anymore. Out of sight, out of mind.
 # 🎲 Situaties
-🚪 met de deur in huis vallen | come straight to the point | يدخل في الموضوع مباشرة | بی‌مقدمه سر اصل مطلب رفتن | rasterast ketin mijarê | ڕاستەوخۆ چوونە سەر بابەت | si toos ah ugu dhacid arrinta | сразу перейти к делу | одразу перейти до справи | անմիջապես անցնել գործին
+🚪 met de deur in huis vallen | come straight to the point | يدخل في الموضوع مباشرة | بی‌مقدمه سر اصل مطلب رفتن | rasterast ketin mijarê | ڕاستەوخۆ چوونە سەر بابەت | si toos ah ugu dhacid arrinta | сразу перейти к делу | одразу перейти до справи | անմիջապես անցնել գործին | lafı dolandırmadan sadede gelmek
 > Sorry dat ik met de deur in huis val, maar ik zoek een nieuwe baan. | Sorry to come straight to the point, but I'm looking for a new job.
-💡 tegen de lamp lopen | get caught | يُكشَف أمره | گیر افتادن | hatin girtin | گیران، ئاشکرابوون | la qabto | попасться | попастися | բռնվել
+💡 tegen de lamp lopen | get caught | يُكشَف أمره | گیر افتادن | hatin girtin | گیران، ئاشکرابوون | la qabto | попасться | попастися | բռնվել | yakalanmak, enselenmek
 > Hij reed te hard en liep tegen de lamp. | He was speeding and got caught.
-🛼 op rolletjes lopen | go smoothly | يسير بسلاسة | به خوبی پیش رفتن | bi hêsanî bi rê ve çûn | بە ئاسانی بەڕێوەچوون | si habsami ah u socod | идти как по маслу | йти як по маслу | յուղի պես գնալ
+🛼 op rolletjes lopen | go smoothly | يسير بسلاسة | به خوبی پیش رفتن | bi hêsanî bi rê ve çûn | بە ئاسانی بەڕێوەچوون | si habsami ah u socod | идти как по маслу | йти як по маслу | յուղի պես գնալ | tıkırında gitmek
 > Na een moeilijke start loopt alles nu op rolletjes. | After a difficult start, everything is now running smoothly.
-📍 als puntje bij paaltje komt | when it really matters, when push comes to shove | عند الجدّ | وقتی کار به جاهای باریک بکشد | dema ku kar giran dibe | کاتێک کار گەیشتە ئەوپەڕ | marka ay xaaladdu adkaato | когда дойдёт до дела | коли дійде до справи | երբ գործը գլխին հասնի
+📍 als puntje bij paaltje komt | when it really matters, when push comes to shove | عند الجدّ | وقتی کار به جاهای باریک بکشد | dema ku kar giran dibe | کاتێک کار گەیشتە ئەوپەڕ | marka ay xaaladdu adkaato | когда дойдёт до дела | коли дійде до справи | երբ գործը գլխին հասնի | iş başa düşünce, sıkıya gelince
 > Als puntje bij paaltje komt, kun je altijd op je familie rekenen. | When push comes to shove, you can always count on your family.
 # 💬 Spreekwoorden
-🔥 waar rook is, is vuur | there's no smoke without fire | لا دخان بلا نار | تا نباشد چیزکی، مردم نگویند چیزها | dû bê agir nabe | دووکەڵ بێ ئاگر نابێت | qiiq dab la'aan ma jiro | нет дыма без огня | диму без вогню не буває | առանց կրակի ծուխ չի լինում
+🔥 waar rook is, is vuur | there's no smoke without fire | لا دخان بلا نار | تا نباشد چیزکی، مردم نگویند چیزها | dû bê agir nabe | دووکەڵ بێ ئاگر نابێت | qiiq dab la'aan ma jiro | нет дыма без огня | диму без вогню не буває | առանց կրակի ծուխ չի լինում | Ateş olmayan yerden duman çıkmaz.
 > Iedereen praat over problemen bij dat bedrijf. Waar rook is, is vuur. | Everyone is talking about problems at that company. There's no smoke without fire.
-🐄 als het kalf verdronken is, dempt men de put | acting too late, after the damage is done | بعد فوات الأوان | نوشدارو پس از مرگ سهراب | piştî ku zirar çêbû, tedbîr girtin | دوای زیانەکە ڕێگری کردن | wax ka qabasho kadib markii dhibaatadu dhacday | после драки кулаками не машут | після бійки кулаками не махають | կովը կորցնելուց հետո գոմը փակել
+🐄 als het kalf verdronken is, dempt men de put | acting too late, after the damage is done | بعد فوات الأوان | نوشدارو پس از مرگ سهراب | piştî ku zirar çêbû, tedbîr girtin | دوای زیانەکە ڕێگری کردن | wax ka qabasho kadib markii dhibaatadu dhacday | после драки кулаками не машут | після бійки кулаками не махають | կովը կորցնելուց հետո գոմը փակել | iş işten geçtikten sonra önlem almak (Atı alan Üsküdar'ı geçti.)
 > Pas na het ongeluk kwam er een stoplicht: als het kalf verdronken is, dempt men de put. | Only after the accident was a traffic light put up: too little, too late.
-😄 wie het laatst lacht, lacht het best | he who laughs last laughs best | من يضحك أخيراً يضحك كثيراً | کسی که آخر می‌خندد، بهتر می‌خندد | yê ku herî dawî dikene, herî baş dikene | ئەوەی دوایین جار پێدەکەنێت، باشتر پێدەکەنێت | ka ugu dambeeya ee qosla ayaa si fiican u qosla | хорошо смеётся тот, кто смеётся последним | добре сміється той, хто сміється останнім | լավ է ծիծաղում նա, ով վերջինն է ծիծաղում
+😄 wie het laatst lacht, lacht het best | he who laughs last laughs best | من يضحك أخيراً يضحك كثيراً | کسی که آخر می‌خندد، بهتر می‌خندد | yê ku herî dawî dikene, herî baş dikene | ئەوەی دوایین جار پێدەکەنێت، باشتر پێدەکەنێت | ka ugu dambeeya ee qosla ayaa si fiican u qosla | хорошо смеётся тот, кто смеётся последним | добре сміється той, хто сміється останнім | լավ է ծիծաղում նա, ով վերջինն է ծիծաղում | Son gülen iyi güler.
 > Ze lachten om zijn plan, maar wie het laatst lacht, lacht het best. | They laughed at his plan, but he who laughs last laughs best.
 `,
   grammar: [
