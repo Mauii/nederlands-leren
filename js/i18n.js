@@ -15,7 +15,7 @@
       { code: "so", name: "Soomaali", nl: "Somalisch", mark: "SO", dir: "ltr" },
       { code: "ru", name: "Русский", nl: "Russisch", mark: "РУ", dir: "ltr" },
       { code: "uk", name: "Українська", nl: "Oekraïens", mark: "УК", dir: "ltr" },
-      { code: "hy", name: "Հայերեն", nl: "Armeens (ook Karabach)", mark: "ՀԱՅ", dir: "ltr" },
+      { code: "hy", name: "Հայերեն", nl: "Armeens", mark: "ՀԱՅ", dir: "ltr" },
       { code: "tr", name: "Türkçe", nl: "Turks", mark: "TR", dir: "ltr" }
     ],
     ui: {}
