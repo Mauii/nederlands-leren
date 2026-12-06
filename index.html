@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="nl" dir="ltr" class="first">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nederlands leren</title>
+  <meta name="description" content="Leer Nederlands van A1 tot C2, met uitleg in je eigen taal. Learn Dutch from A1 to C2.">
+  <meta name="theme-color" content="#21468b">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nederlands">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" data-ta="nav.home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#21468b"/><path d="M110 140h292a46 46 0 0 1 46 46v148a46 46 0 0 1-46 46H236l-86 64v-64h-40a46 46 0 0 1-46-46V186a46 46 0 0 1 46-46z" fill="#fff"/><text x="256" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="150" font-weight="800" text-anchor="middle" fill="#21468b">NL</text><circle cx="418" cy="118" r="46" fill="#f08a24"/></svg></span>
+      <span class="brand-text" lang="nl">Nederlands</span>
+    </a>
+    <button type="button" class="langbtn" id="langBtn" data-ta="nav.lang"><span aria-hidden="true">🌐</span> <span id="langName"></span></button>
+    <nav class="topnav" aria-label="Menu">
+      <a href="#/" data-nav="home" data-t="nav.home">Start</a>
+      <a href="#/lessen" data-nav="lessen" data-t="nav.lessons">Lessen</a>
+      <a href="#/kaarten" data-nav="kaarten" data-t="nav.cards">Kaarten</a>
+      <a href="#/oefenen" data-nav="oefenen" data-t="nav.practice">Oefenen</a>
+      <a href="#/woordenboek" data-nav="woordenboek" data-t="nav.dict">Woordenboek</a>
+    </nav>
+    <nav class="topicons" aria-label="Menu 2">
+      <a href="#/uitleg" data-nav="uitleg" data-ta="nav.help">❓</a>
+      <a href="#/instellingen" data-nav="instellingen" data-ta="nav.settings">⚙️</a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"><noscript><p style="padding:20px">Zet JavaScript aan om deze app te gebruiken. · Please turn on JavaScript.</p></noscript></main>
+
+  <nav class="bottomnav" aria-label="Menu">
+    <a href="#/" data-nav="home"><span class="ico" aria-hidden="true">🏠</span><span data-t="nav.home">Start</span></a>
+    <a href="#/lessen" data-nav="lessen"><span class="ico" aria-hidden="true">📚</span><span data-t="nav.lessons">Lessen</span></a>
+    <a href="#/kaarten" data-nav="kaarten"><span class="ico" aria-hidden="true">🃏</span><span data-t="nav.cards">Kaarten</span></a>
+    <a href="#/oefenen" data-nav="oefenen"><span class="ico" aria-hidden="true">✏️</span><span data-t="nav.practice">Oefenen</span></a>
+    <a href="#/woordenboek" data-nav="woordenboek"><span class="ico" aria-hidden="true">🔍</span><span data-t="nav.dict">Woordenboek</span></a>
+  </nav>
+
+  <div id="kbd" class="kbd" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/dutch.js"></script>
+  <script src="js/core.js"></script>
+  <script src="data/lesson00.js"></script>
+  <script src="data/lesson01.js"></script>
+  <script src="data/lesson02.js"></script>
+  <script src="data/lesson03.js"></script>
+  <script src="data/lesson04.js"></script>
+  <script src="data/lesson05.js"></script>
+  <script src="data/lesson06.js"></script>
+  <script src="data/lesson07.js"></script>
+  <script src="data/lesson08.js"></script>
+  <script src="data/lesson09.js"></script>
+  <script src="data/lesson10.js"></script>
+  <script src="data/lesson11.js"></script>
+  <script src="data/lesson12.js"></script>
+  <script src="data/lesson13.js"></script>
+  <script src="data/lesson14.js"></script>
+  <script src="data/lesson15.js"></script>
+  <script src="data/lesson16.js"></script>
+  <script src="data/lesson17.js"></script>
+  <script src="data/lesson18.js"></script>
+  <script src="data/lesson19.js"></script>
+  <script src="data/lesson20.js"></script>
+  <script src="data/lesson21.js"></script>
+  <script src="data/lesson22.js"></script>
+  <script src="data/lesson23.js"></script>
+  <script src="data/lesson24.js"></script>
+  <script src="data/lesson25.js"></script>
+  <script src="data/lesson26.js"></script>
+  <script src="data/lesson27.js"></script>
+  <script src="data/lesson28.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/verbs.js"></script>
+  <script src="audio/list.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

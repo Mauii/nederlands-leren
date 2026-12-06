@@ -1,0 +1,4 @@
+tools/test.html
+__pycache__/
+*.pyc
+tools/voices/
