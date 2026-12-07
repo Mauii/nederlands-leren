@@ -11,7 +11,7 @@ import glob, hashlib, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATTERNS = ["index.html", "manifest.webmanifest", "icon.svg", "icons/*.png",
-            "css/*.css", "js/*.js", "data/*.js", "audio/list.js"]
+            "css/*.css", "js/*.js", "data/*.js"]
 
 files = []
 for pat in PATTERNS:
@@ -25,16 +25,8 @@ for f in files:
         h.update(fh.read())
 version = "nl-" + h.hexdigest()[:12]
 
-# the recordings are kept in their own cache; it gets a new name when the voice or speed changes
-audio_tag = "none"
-lj = os.path.join(ROOT, "audio", "list.js")
-if os.path.exists(lj):
-    with open(lj, encoding="utf-8") as fh:
-        audio_tag = hashlib.sha256(fh.readline().encode()).hexdigest()[:8]
-
 SW = """/* Nederlands leren – service worker. Made by tools/build_sw.py: do not edit by hand. */
 const VERSION = %s;
-const AUDIO = %s;   // recordings: kept once heard, also without internet
 const FILES = %s;
 
 self.addEventListener("install", e => {
@@ -45,7 +37,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith("nl-") && k !== VERSION && k !== AUDIO).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith("nl-") && k !== VERSION).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -54,19 +46,11 @@ self.addEventListener("fetch", e => {
   if (r.method !== "GET") return;
   const url = new URL(r.url);
   if (url.origin !== self.location.origin) return;
-  /* a recording: from the phone if it is there, otherwise download and keep it */
-  if (/\\/audio\\/.+\\.mp3$/.test(url.pathname)) {
-    e.respondWith(caches.open(AUDIO).then(c => c.match(url.href).then(m => m || fetch(url.href).then(res => {
-      if (res.ok && res.status === 200) c.put(url.href, res.clone());
-      return res;
-    }))));
-    return;
-  }
   /* the app itself: always from the phone, so it opens fast and without internet */
   const req = r.mode === "navigate" ? new URL("index.html", self.registration.scope).href : r;
   e.respondWith(caches.open(VERSION).then(c => c.match(req, { ignoreSearch: true })).then(m => m || fetch(r)));
 });
-""" % (json.dumps(version), json.dumps("nl-audio-" + audio_tag), json.dumps(files, indent=2))
+""" % (json.dumps(version), json.dumps(files, indent=2))
 
 with open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write(SW)

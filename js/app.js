@@ -14,7 +14,7 @@
   const mem = {};
   const get = k => { try { const v = localStorage.getItem(k); return v != null ? v : (mem[k] || null); } catch (e) { return mem[k] || null; } };
   const put = (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) { } };
-  const DEFAULT_SETTINGS = { ui: null, tr: "auto", currentLesson: 0, direction: "both", newPerDay: 15, accentStrict: false, autoSpeak: true, theme: "auto", cardMode: "flip", rate: 0.9, voice: "" };
+  const DEFAULT_SETTINGS = { ui: null, tr: "auto", currentLesson: 0, direction: "both", newPerDay: 15, accentStrict: false, autoSpeak: true, theme: "auto", cardMode: "flip", rate: 0.9, voice: "", accent: "zuid", gender: "f" };
   function normalize(p) {
     p = p && typeof p === "object" && !Array.isArray(p) ? p : {};
     p.cards = p.cards && typeof p.cards === "object" ? p.cards : {};
@@ -24,6 +24,7 @@
     p.visits = p.visits || {};          // { lessonId: { w: 1, g: 1, t: 1, v: 1 } }
     p.act = p.act || { day: 0 };        // what was done today
     p.settings = Object.assign({}, DEFAULT_SETTINGS, p.settings || {});
+    if (p.settings.voice === "@device") p.settings.voice = "";
     return p;
   }
   let P = (() => { try { return normalize(JSON.parse(get(STORE_KEY) || "null")); } catch (e) { return normalize(null); } })();
@@ -92,85 +93,85 @@
   }
 
   /* =====================================================================
-   * Speech. First choice: the app's own recordings of a Dutch voice (audio/, made by tools/make_audio.py),
-   * so it also works on phones without a Dutch voice. A text without a recording: the Dutch voice of
-   * the device, and when there is none, the recordings of its single words.
-   * Setting "voice": "" = recordings (default), "@device" = the device's voice, or the name of a device voice.
+   * Speech: the Dutch voice of the phone or computer (text-to-speech). Nothing is recorded or sent anywhere.
+   * Settings: accent "zuid" (Flemish voices: soft g, closer to Limburg) or "noord" (Holland),
+   * gender "f" or "m", and optionally one particular voice ("voice").
    * ===================================================================== */
-  let voices = [], voiceWarned = false;
+  let voices = [], voiceWarned = false, speakTimer = null;
   const hasTTS = "speechSynthesis" in window;
   function loadVoices() { if (hasTTS) voices = speechSynthesis.getVoices().filter(v => /^nl([-_]|$)/i.test(v.lang)); }
   if (hasTTS) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-  const voiceRank = v => (/natural|online|neural|premium|enhanced/i.test(v.name) ? 0 : 2) + (/be/i.test(v.lang) ? 0 : 1);
+  /* a browser does not say whether a voice is a man or a woman: the known Dutch voices of iPhone, Mac, Windows, Chrome */
+  const FEMALE = /claire|ellen|colette|fenna|dena|hanna|lotte|google nederlands|female|vrouw|\+f\d/i;
+  const MALE = /xander|frank|maarten|arnaud|\bmale\b|\bman\b|\+m\d/i;
+  const genderOf = v => !v ? "" : FEMALE.test(v.name) ? "f" : MALE.test(v.name) ? "m" : "";
+  const wantGender = () => S().gender === "m" ? "m" : "f";
+  const southern = v => /be/i.test(v.lang);
+  const namedVoice = () => voices.find(v => v.name === S().voice) || null;
   function pickVoice() {
     if (!voices.length) loadVoices();
-    return voices.find(v => v.name === S().voice) || voices.slice().sort((a, b) => voiceRank(a) - voiceRank(b))[0] || null;
+    const s = S(), named = namedVoice(); if (named) return named;
+    const g = wantGender(), south = s.accent !== "noord";
+    const score = v => (genderOf(v) === g ? 0 : genderOf(v) ? 4 : 1.5) + (southern(v) === south ? 0 : 2) + (/natural|online|neural|premium|enhanced/i.test(v.name) ? 0 : 0.5);
+    return voices.slice().sort((a, b) => score(a) - score(b))[0] || null;
   }
-  function utter(text) {
-    const u = new SpeechSynthesisUtterance(text), v = pickVoice();
-    u.lang = v ? v.lang : "nl-NL"; u.rate = S().rate || 0.9; if (v) u.voice = v;
+  /* words that voices often say wrong, and things that should not be read aloud */
+  const LEX = [[/\bIND\b/g, "ie en dee"], [/\bIDW\b/g, "ie dee wee"], [/\bDUO\b/g, "Duo"], [/\bNARIC\b/g, "Naric"], [/\bNT2\b/gi, "en tee twee"], [/\bNT\b/g, "en tee"],
+    [/\btv('s)?\b/gi, "teevee$1"], [/\bcv('s)?\b/gi, "seevee$1"], [/\bazc\b/gi, "aa zet see"], [/\b112\b/g, "één één twee"]];
+  function ttsText(x) {
+    let t = D.speakable(String(x || "").replace(/\(\s*[\d:.,\s–-]+\)/g, " "));
+    LEX.forEach(([re, to]) => { t = t.replace(re, to); });
+    t = t.replace(/\s+/g, " ").trim();
+    /* a full stop at the end: the voice then says the whole word, with a normal tone */
+    return t && !/[.!?…:]$/.test(t) ? t + "." : t;
+  }
+  function utter(text, rate) {
+    const u = new SpeechSynthesisUtterance(text), v = pickVoice(), want = wantGender(), got = genderOf(v);
+    u.lang = v ? v.lang : (S().accent === "noord" ? "nl-NL" : "nl-BE"); if (v) u.voice = v;
+    u.rate = rate || S().rate || 0.9;
+    /* no voice of the chosen kind on this phone: a lower (man) or higher (woman) version of the voice there is */
+    u.pitch = namedVoice() || got === want ? 1 : want === "m" ? 0.75 : got === "m" ? 1.3 : 1;
     return u;
   }
-  function tts(list) {
+  /** what the settings page says about the voice: missing voice, no man/woman voice, no southern voice */
+  function voiceNotes() {
+    if (!hasTTS) return [T("toast.nospeech")];
+    const v = pickVoice(); if (!v) return [T("set.novoice")];
+    if (namedVoice()) return [];
+    const out = [], g = genderOf(v), want = wantGender();
+    if (want === "m" && g !== "m") out.push(T("voice.nomale"));
+    if (want === "f" && g === "m") out.push(T("voice.nofemale"));
+    if (S().accent !== "noord" && !southern(v)) out.push(T("voice.nosouth"));
+    return out;
+  }
+  function speakAll(list, rate) {
+    list = list.map(ttsText).filter(Boolean);
     if (!hasTTS) { if (!voiceWarned) { voiceWarned = true; toast(T("toast.nospeech")); } return; }
     if (!pickVoice() && !voiceWarned) { voiceWarned = true; toast(T("toast.novoice")); }
-    list.forEach(x => speechSynthesis.speak(utter(x)));
+    const busy = speechSynthesis.speaking || speechSynthesis.pending;
+    speechSynthesis.cancel(); clearTimeout(speakTimer);
+    if (!list.length) return;
+    /* some phones cut off the start of a word right after "cancel": wait a moment */
+    const go = () => list.forEach(x => speechSynthesis.speak(utter(x, rate)));
+    if (busy) speakTimer = setTimeout(go, 150); else go();
   }
-  /* recordings: audio/list.js names them by a short hash of the text */
-  const AUD = new Set(String(window.AUDIO_LIST || "").split(" ").filter(Boolean));
-  const akey = s => D.speakable(s).toLowerCase().replace(/[\s.]+$/, "").replace(/\s+/g, " ").trim();
-  const ahash = s => { let h = 0x811c9dc5; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0; return h.toString(36); };
-  const clipOf = s => { const h = ahash(akey(s)); return AUD.has(h) ? h : null; };
-  const wordClips = s => D.tokens(s).filter(t => t.w).map(t => clipOf(t.s)).filter(Boolean);
-  const player = new Audio(), clipCache = new Map();
-  let playTok = 0, unlocked = false;
-  /* iPhone and iPad: a sound may only start after a tap. The first tap anywhere unlocks the player. */
-  document.addEventListener("click", () => {
-    if (unlocked || !AUD.size) return; unlocked = true;
-    player.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAABErAAABAAgAZGF0YQAAAAA=";
-    const p = player.play(); if (p) p.catch(() => { });
-  }, true);
-  function clipUrl(h) {
-    const u = "audio/" + h.slice(-1) + "/" + h + ".mp3";
-    if (!/^https?:$/.test(location.protocol)) return Promise.resolve(u);
-    if (clipCache.has(h)) return Promise.resolve(clipCache.get(h));
-    return fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => {
-      const x = URL.createObjectURL(b); clipCache.set(h, x);
-      if (clipCache.size > 200) { const [k, v] = clipCache.entries().next().value; clipCache.delete(k); URL.revokeObjectURL(v); }
-      return x;
-    });
+  const speak = (text, rate) => speakAll([text], rate);
+  /* listening exercises: a little slower, with a button for very slow */
+  const LISTEN = () => Math.min(S().rate || 0.9, 0.85), SLOW = 0.6;
+  /** a word letter by letter, with the Dutch names of the letters (lesson 0) */
+  function spellText(w) {
+    const A = (lessonById(0) || {}).alphabet || [], name = {};
+    A.forEach(a => { name[a[0].toLowerCase()] = a[1].split("/")[0].trim(); });
+    const out = [], x = D.bare(w).toLowerCase();
+    for (let i = 0; i < x.length; i++) {
+      if (x.slice(i, i + 2) === "ij") { out.push("lange ij"); i++; continue; }
+      const c = x[i], base = c.normalize("NFD").replace(/[̀-ͯ]/g, "");
+      if (/\s/.test(c)) out.push("…"); else if (name[base]) out.push(name[base]); else if (/[\p{L}\d]/u.test(c)) out.push(c);
+    }
+    return out.join(", ");
   }
-  function stopSpeech() { playTok++; try { player.pause(); } catch (e) { } if (hasTTS) speechSynthesis.cancel(); }
-  /** plays recordings one after the other; onFail(i) when recording i cannot be loaded (no internet, not on the phone yet) */
-  function playClips(hs, onFail) {
-    const tok = ++playTok; let k = 0;
-    const fail = () => { if (tok !== playTok) return; playTok++; onFail(k - 1); };
-    const next = () => {
-      if (tok !== playTok || k >= hs.length) return;
-      clipUrl(hs[k++]).then(u => {
-        if (tok !== playTok) return;
-        const r = S().rate || 0.9;
-        player.onended = next; player.onerror = fail; player.src = u;
-        player.defaultPlaybackRate = r; player.playbackRate = r; player.preservesPitch = player.webkitPreservesPitch = true;
-        return player.play();
-      }).catch(fail);
-    };
-    next();
-  }
-  const deviceFirst = () => !!S().voice && hasTTS && !!pickVoice();
-  function speakAll(list) {
-    list = list.map(x => D.speakable(x || "")).filter(Boolean);
-    stopSpeech(); if (!list.length) return;
-    const canTTS = hasTTS && !!pickVoice();
-    if (deviceFirst() || !AUD.size) return tts(list);
-    const hs = list.map(clipOf);
-    if (hs.every(Boolean)) return playClips(hs, i => canTTS ? tts(list.slice(Math.max(0, i))) : toast(T("toast.noaudio")));
-    if (canTTS) return tts(list);
-    const ws = list.flatMap(x => clipOf(x) ? [clipOf(x)] : wordClips(x));
-    if (!ws.length) return tts(list);
-    playClips(ws, () => toast(T("toast.noaudio")));
-  }
-  const speak = text => speakAll([text]);
+  const slowBtn = g => `<button type="button" class="speak sm" data-say="${esc(g)}" data-rate="${SLOW}" aria-label="🐢 ${Th("btn.slow")}" title="${Th("btn.slow")}">🐢</button>`;
+  const spellBtn = g => `<button type="button" class="speak sm" data-spell="${esc(g)}" aria-label="🔤 ${Th("btn.spell")}" title="${Th("btn.spell")}">🔤</button>`;
   const sayBtn = (g, small) => `<button type="button" class="speak${small ? " sm" : ""}" data-say="${esc(g)}" aria-label="🔊 ${esc(g)}" title="🔊">🔊</button>`;
   document.addEventListener("mousedown", e => { if (e.target.closest("#flash [data-say], .kbd")) e.preventDefault(); });   // keep the cursor in the answer box
 
@@ -261,7 +262,9 @@
   document.addEventListener("click", e => {
     if (e.target.closest("[data-popx]")) { hidePop(); return; }
     const say = e.target.closest("[data-say]");
-    if (say) { e.preventDefault(); speak(say.getAttribute("data-say")); return; }
+    if (say) { e.preventDefault(); speak(say.getAttribute("data-say"), +say.dataset.rate || undefined); return; }
+    const sp = e.target.closest("[data-spell]");
+    if (sp) { e.preventDefault(); speak(spellText(sp.dataset.spell), SLOW); return; }
     if (e.target.closest(".pop")) return;
     const w = e.target.closest(".nl .w");
     if (w && !e.target.closest(".hide-nl .dline .nl:not(.shown)")) { e.preventDefault(); showPop(w); return; }
@@ -771,11 +774,11 @@
       const it = queue[i], choice = it.opts && it.opts.length;
       $app.innerHTML = `<div class="sessionbar"><a class="btn sm ghost" href="${opts.back || "#/oefenen"}" aria-label="${Th("btn.close")}">✕</a><div class="progress"><span style="width:${Math.round(i / queue.length * 100)}%"></span></div><span class="small muted">${i + 1}/${queue.length}</span></div>
         <div class="card">${opts.title ? `<div class="small muted" style="margin-bottom:6px">${esc(opts.title)}${it.tag ? " · " + esc(it.tag) : ""}</div>` : ""}
-          <div class="q">${qHtml(it)}${it.play ? " " + sayBtn(it.say) : ""}</div>${it.hint ? `<p class="muted small qhint">${it.hint}</p>` : ""}
+          <div class="q">${qHtml(it)}${it.play ? ` <button type="button" class="speak" data-say="${esc(it.say)}" data-rate="${LISTEN()}" aria-label="🔊" title="🔊">🔊</button>` + slowBtn(it.say) : ""}</div>${it.hint ? `<p class="muted small qhint">${it.hint}</p>` : ""}
           ${choice ? `<div class="opts" ${it.tropts ? "" : 'dir="ltr"'}>${shuffle(it.opts).map(o => `<button type="button" class="btn" data-o="${esc(o)}" ${it.tropts ? `lang="${trl()}" dir="${dirOf(trl())}"` : 'lang="nl"'}>${esc(o)}</button>`).join("")}</div>`
           : nlInput("ans", T("q.ph")) + `<div class="row" style="margin-top:8px">${it.latin ? "" : kbBtn()}<span class="spacer"></span><button type="button" class="btn" id="skip">${Th("btn.show")}</button><button type="button" class="btn primary" id="chk">${Th("btn.check")}</button></div>`}
           <div id="fb"></div></div>`;
-      if (it.play) speak(it.say);
+      if (it.play) speak(it.say, LISTEN());
       if (choice) document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => judge(b.dataset.o, b));
       else {
         const inp = document.getElementById("ans"); inp.focus();
@@ -800,7 +803,7 @@
       const solHtml = it.tropts ? `<span class="sol" lang="${trl()}" dir="${dirOf(trl())}">${esc(sol)}</span>` : `<span class="sol" lang="nl" dir="ltr">${esc(sol)}</span>`;
       document.getElementById("fb").innerHTML = `<div class="feedback ${r === "ok" ? "ok" : good ? "warn" : "bad"}">${r === "ok" ? Th("fb.right") : good ? Th("fb.accent") : r === "accent" ? Th("fb.accentbad") : val == null ? Th("fb.answer") : Th("fb.wronganswer")}
         ${r !== "ok" ? " " + solHtml : ""}${it.note ? `<div class="note">${it.note}</div>` : ""}</div>
-        ${full ? `<div class="fullsent">${sayBtn(full)} ${nlHtml(full)}</div>` : ""}
+        ${full ? `<div class="fullsent">${sayBtn(full)}${slowBtn(full)}${it.play && !/\s/.test(D.bare(full).trim()) ? spellBtn(full) : ""} ${nlHtml(full)}</div>` : ""}
         <div class="row" style="margin-top:10px"><span class="spacer"></span><button type="button" class="btn primary" id="nxt">${Th("btn.next")}</button></div>`;
       document.getElementById("nxt").onclick = next;
       if (btn || !inp) document.getElementById("nxt").focus();
@@ -1073,9 +1076,14 @@
       </div>
       <div class="card"><h2>🔊 ${Th("set.sound")}</h2>
         <label class="check"><input type="checkbox" id="spk"> ${Th("set.autospeak")}</label>
-        <label class="field"><span>${Th("set.voice")}</span><select id="voice"><option value="">🎙️ ${Th("set.voice.rec")}</option>${hasTTS && voices.length ? `<option value="@device">📱 ${Th("set.voice.dev")}</option>` : ""}${voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select></label>
+        <div class="grid two">
+          <label class="field"><span>${Th("set.accent")}</span><select id="accent"><option value="zuid">${Th("accent.south")}</option><option value="noord">${Th("accent.north")}</option></select></label>
+          <label class="field"><span>${Th("set.gender")}</span><select id="gender"><option value="f">${Th("gender.f")}</option><option value="m">${Th("gender.m")}</option></select></label>
+        </div>
+        ${voices.length > 1 ? `<details class="field"><summary class="small">${Th("set.voice.pick")}</summary><select id="voice" style="margin-top:6px"><option value="">${Th("set.voice.auto")}</option>${voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select></details>` : ""}
         <label class="field"><span>${Th("set.rate")}</span><select id="rate"><option value="0.7">${Th("rate.slow")}</option><option value="0.9">${Th("rate.mid")}</option><option value="1">${Th("rate.normal")}</option></select></label>
-        <div class="row"><button type="button" class="btn sm" data-say="Hallo! Welkom. Ik leer Nederlands.">🔊 ${Th("set.test")}</button><span class="small muted">${voices.length || !s.voice ? "" : Th("set.novoice")}</span></div>
+        <div class="row"><button type="button" class="btn sm" data-say="Hallo! Welkom. Ik leer Nederlands.">🔊 ${Th("set.test")}</button></div>
+        ${voiceNotes().map(n => `<p class="small muted" style="margin:8px 0 0">${esc(n)}</p>`).join("")}
       </div>
       <div class="card"><h2>🎨 ${Th("set.theme")}</h2>
         <select id="theme"><option value="auto">${Th("theme.auto")}</option><option value="light">${Th("theme.light")}</option><option value="dark">${Th("theme.dark")}</option></select>
@@ -1088,13 +1096,14 @@
       </div>`;
     const $ = id => document.getElementById(id);
     $("tr").value = LANG(s.tr) && s.tr !== "nl" ? s.tr : "auto"; $("dir").value = s.direction; $("mode").value = s.cardMode; $("acc").checked = s.accentStrict;
-    $("spk").checked = s.autoSpeak; $("rate").value = String(s.rate); $("theme").value = s.theme; $("voice").value = voices.some(v => v.name === s.voice) || (s.voice === "@device" && voices.length) ? s.voice : "";
+    $("spk").checked = s.autoSpeak; $("rate").value = String(s.rate); $("theme").value = s.theme; $("accent").value = s.accent === "noord" ? "noord" : "zuid"; $("gender").value = s.gender === "m" ? "m" : "f";
+    if ($("voice")) $("voice").value = voices.some(v => v.name === s.voice) ? s.voice : "";
     const upd = () => {
       s.tr = $("tr").value; s.newPerDay = Math.max(0, Math.min(200, +$("npd").value || 0)); s.direction = $("dir").value; s.cardMode = $("mode").value;
-      s.accentStrict = $("acc").checked; s.autoSpeak = $("spk").checked; s.rate = +$("rate").value; s.theme = $("theme").value; s.voice = $("voice").value;
+      s.accentStrict = $("acc").checked; s.autoSpeak = $("spk").checked; s.rate = +$("rate").value; s.theme = $("theme").value; s.accent = $("accent").value; s.gender = $("gender").value; s.voice = $("voice") ? $("voice").value : "";
       save(); applyTheme(); toast(T("toast.saved")); render();
     };
-    ["tr", "npd", "dir", "mode", "acc", "spk", "rate", "theme", "voice"].forEach(id => $(id).onchange = upd);
+    ["tr", "npd", "dir", "mode", "acc", "spk", "rate", "theme", "accent", "gender", "voice"].forEach(id => { if ($(id)) $(id).onchange = upd; });
     $("exp").onclick = () => {
       $("io").value = btoa(unescape(encodeURIComponent(JSON.stringify(P)))); $("io").select();
       try { navigator.clipboard.writeText($("io").value).then(() => toast(T("toast.copied")), () => toast(T("toast.copyself"))); } catch (e) { toast(T("toast.copyself")); }
@@ -1262,49 +1271,10 @@
   document.addEventListener("keydown", e => { if (tour && e.key === "Escape") endTour(); });
 
   /* =====================================================================
-   * Every Dutch text the app can say, for tools/make_audio.py: { items: [[hash, text], …], clash: […] }.
-   * Fixed texts whole; every single word too (for texts that are made on the spot).
-   * ===================================================================== */
-  function audioTexts() {
-    const out = new Map(), clash = [];
-    const add = x => {
-      const s = D.speakable(x || ""); if (!/\p{L}/u.test(s)) return;
-      const k = akey(s), h = ahash(k);
-      if (!out.has(h)) out.set(h, [k, s]); else if (out.get(h)[0] !== k) clash.push(k + " = " + out.get(h)[0]);
-    };
-    const latin = s => /^[\p{Script=Latin}\p{M}\d\s'’\-.,!?:;…/()]+$/u.test(s), box = document.createElement("div");
-    NL.lessons.forEach(L => {
-      add(L.title);
-      (L.alphabet || []).forEach(a => add(a[1])); (L.sounds || []).forEach(x => add(x[1]));
-      (L.vocab || []).forEach(c => c.items.forEach(it => { add(it.g); add(it.pl); if (it.ex) add(it.ex.nl); }));
-      (L.grammar || []).forEach(g => {
-        add(g.title);
-        (g.tables || []).forEach(t => t.rows.forEach(r => r.forEach(x => { if (x && x !== "–" && x !== "-") add(x); })));
-        (g.examples || []).forEach(e => add(e.nl));
-        Object.values(g.x || {}).forEach(h => { box.innerHTML = h; box.querySelectorAll("b").forEach(b => { if (latin(b.textContent)) add(b.textContent); }); });
-      });
-      (L.dialogues || []).forEach(d => d.lines.forEach(x => add(x.g)));
-      (L.drills || []).forEach(d => { if (d.say) add(d.say); else if (/_{3,}/.test(d.q || "") && !d.trq) add(d.q.replace(/_{3,}/, [].concat(d.a)[0])); });
-    });
-    NL.verbs.forEach(v => D.TENSES.forEach(t => {
-      const c = D.conjugate(v, t); if (!c) return;
-      if (t === "imp") add(c[0][0]); else D.PERSONS.forEach((p, i) => add(p.split("/")[0] + " " + c[i][0]));
-    }));
-    for (let n = 0; n <= 1000; n++) add(D.number(n));
-    for (let n = 2; n < 100; n++) add(D.number(n * 1000));
-    for (let h = 1; h <= 12; h++) for (let m = 0; m < 60; m += 5) add("Het is " + D.clock(h, m)[0]);
-    for (let d = 1; d <= 28; d++) D.MONTHS.forEach(mo => add(D.number(d) + " " + mo));
-    for (let e = 1; e <= 40; e++) [0, 10, 20, 25, 30, 50, 75, 80, 95, 99].forEach(c => { const w = e === 1 ? "een" : D.numberAnswers(e)[0]; add("Het kost " + w + " euro" + (c ? " " + D.number(c) : "")); });
-    add("Hallo! Welkom. Ik leer Nederlands.");
-    [...out.values()].forEach(([, s]) => D.tokens(s).forEach(t => { if (t.w) add(t.s); }));
-    return { items: [...out].map(([h, [, s]]) => [h, s]), clash };
-  }
-
-  /* =====================================================================
    * Start
    * ===================================================================== */
   document.getElementById("langBtn").onclick = () => go("#/taal");
   applyTheme(); applyLang(); render();
   if (S().ui && !S().tour) startTour();
-  window.APP = { render, go, lookup, T, P: () => P, audioTexts, speakAll, audio: () => ({ list: AUD.size, src: player.src, paused: player.paused, time: player.currentTime, rate: player.playbackRate }), startTour, endTour, tour: () => tour && { i: tour.i, n: TOUR.length, target: !!tourTarget(TOUR[tour.i]) } };
+  window.APP = { render, go, lookup, T, P: () => P, speakAll, ttsText, spellText, pickVoice: () => pickVoice() && pickVoice().name, startTour, endTour, tour: () => tour && { i: tour.i, n: TOUR.length, target: !!tourTarget(TOUR[tour.i]) } };
 })();

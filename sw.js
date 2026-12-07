@@ -1,6 +1,5 @@
 /* Nederlands leren – service worker. Made by tools/build_sw.py: do not edit by hand. */
-const VERSION = "nl-6fc21b67150c";
-const AUDIO = "nl-audio-397e6a3e";   // recordings: kept once heard, also without internet
+const VERSION = "nl-57b0a92f0728";
 const FILES = [
   "index.html",
   "manifest.webmanifest",
@@ -45,8 +44,7 @@ const FILES = [
   "data/lesson26.js",
   "data/lesson27.js",
   "data/lesson28.js",
-  "data/verbs.js",
-  "audio/list.js"
+  "data/verbs.js"
 ];
 
 self.addEventListener("install", e => {
@@ -57,7 +55,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith("nl-") && k !== VERSION && k !== AUDIO).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith("nl-") && k !== VERSION).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -66,14 +64,6 @@ self.addEventListener("fetch", e => {
   if (r.method !== "GET") return;
   const url = new URL(r.url);
   if (url.origin !== self.location.origin) return;
-  /* a recording: from the phone if it is there, otherwise download and keep it */
-  if (/\/audio\/.+\.mp3$/.test(url.pathname)) {
-    e.respondWith(caches.open(AUDIO).then(c => c.match(url.href).then(m => m || fetch(url.href).then(res => {
-      if (res.ok && res.status === 200) c.put(url.href, res.clone());
-      return res;
-    }))));
-    return;
-  }
   /* the app itself: always from the phone, so it opens fast and without internet */
   const req = r.mode === "navigate" ? new URL("index.html", self.registration.scope).href : r;
   e.respondWith(caches.open(VERSION).then(c => c.match(req, { ignoreSearch: true })).then(m => m || fetch(r)));

@@ -8,7 +8,7 @@ Een eenvoudige app om Nederlands te leren, van beginner (A1) tot universitair ni
 - 29 lessen (0–28), ongeveer 790 woorden met een voorbeeldzin, 84 grammaticaonderwerpen en bijna 200 werkwoorden met vervoegingstabellen.
 - Woordkaarten met herhaling op het juiste moment en een voorbeeldzin bij elk woord.
 - Oefeningen: grammatica, werkwoorden, de/het, meervoud, dictee, getallen, klok, alfabet, zinnen en een mix per les.
-- Uitspraak: elk Nederlands woord en elke zin kan worden beluisterd, ook in de tab Grammatica. De app heeft eigen opnames van een Nederlandse stem; een Nederlandse stem op het toestel is niet nodig.
+- Uitspraak: elk Nederlands woord en elke zin kan worden beluisterd, ook in de tab Grammatica. De app gebruikt de Nederlandse stem van het toestel: een vrouwen- of mannenstem, met zuidelijke (zachte g) of Hollandse uitspraak.
 - Tikken om te vertalen: tik op een Nederlands woord in een tekst en je ziet de vertaling in je eigen taal.
 - Rondleiding: na het kiezen van de taal laat de app in 11 korte stappen zien hoe alles werkt. De leerder probeert zelf te luisteren en een woord aan te tikken. De rondleiding is opnieuw te starten via **❓ Uitleg**.
 - Werkt als app op telefoon en computer (PWA), ook zonder internet.
@@ -43,15 +43,18 @@ De app kan ook op een andere plek staan (Netlify, Cloudflare Pages of de server 
 - Een nieuwe telefoon, of de browsergegevens gewist? Kies dan bij **Instellingen** de knop **Code kopiëren**. Bewaar die code, bijvoorbeeld in een bericht aan jezelf. Plak de code op het nieuwe toestel en kies **Code laden**.
 
 ### Uitspraak (luisteren)
-De app heeft **eigen opnames** van een Nederlandse stem (ruim 12.000: alle woorden, voorbeeldzinnen, teksten, werkwoordsvormen, getallen en tijden). Er hoeft dus geen Nederlandse stem op het toestel te staan.
-- Een opname wordt geladen zodra je hem voor het eerst afspeelt. Daarna staat hij op het toestel en werkt hij ook zonder internet.
-- Zinnen die de app zelf maakt (bijvoorbeeld een groot getal) worden woord voor woord afgespeeld. Heeft het toestel wel een Nederlandse stem, dan gebruikt de app voor die zinnen die stem.
-- Bij **Instellingen → Geluid** kan de gebruiker ook kiezen voor de stem van het toestel. Zo installeer je een Nederlandse stem op het toestel:
-  - **Android:** Instellingen → Systeem → Talen → Tekst-naar-spraak → Google spraakservices → stemgegevens installeren → Nederlands.
-  - **iPhone/iPad:** Instellingen → Toegankelijkheid → Gesproken materiaal → Stemmen → Nederlands.
-  - **Windows:** Instellingen → Tijd en taal → Spraak → Stemmen toevoegen → Nederlands.
+De app gebruikt de **Nederlandse stem van het toestel** (tekst-naar-spraak). Er wordt niets opgenomen of naar een server gestuurd.
+- Bij **Instellingen → Geluid** kies je **Vrouw** of **Man**, en de **uitspraak**:
+  - **Zuidelijk**: zachte g, zoals in Limburg en Vlaanderen. Dit is de standaard; de app gebruikt dan een Vlaamse stem.
+  - **Hollands**: harde g.
+- Een computerstem zegt niet of hij een man of een vrouw is. De app herkent de bekende Nederlandse stemmen van iPhone, Mac, Windows en Chrome. Ontbreekt de gekozen soort stem, dan maakt de app de stem lager of hoger en legt uit hoe je een echte stem toevoegt.
+- Bij luisteroefeningen spreekt de stem iets langzamer. Met **🐢** hoor je het extra langzaam. Na het antwoord kun je een woord met **🔤** laten spellen.
+- Afkortingen die stemmen vaak verkeerd zeggen (IND, DUO, cv, tv, azc, 112 …) staan in een lijstje in `js/app.js` (`LEX`). Klinkt een woord vreemd, dan kun je het daar toevoegen.
 
-De opnames zijn gemaakt met [Piper](https://github.com/OHF-Voice/piper1-gpl), een spraakprogramma dat op je eigen computer werkt, met de Nederlandse stem *pim* (`nl_NL-pim-medium`) van de Open Home Foundation. De opnames waarmee die stem gemaakt is, zijn vrijgegeven als CC0 (vrij te gebruiken).
+Geen geluid, of een andere stem nodig? Installeer een Nederlandse stem (voor de zuidelijke uitspraak: **Nederlands (België)**):
+- **Android:** Instellingen → Systeem → Talen → Tekst-naar-spraak → Google spraakservices → stemgegevens installeren → Nederlands.
+- **iPhone/iPad:** Instellingen → Toegankelijkheid → Gesproken materiaal → Stemmen → Nederlands.
+- **Windows:** Instellingen → Tijd en taal → Spraak → Stemmen toevoegen → Nederlands.
 
 ---
 
@@ -146,23 +149,7 @@ Bijvoorbeeld Pools, Spaans of Frans:
 
 ---
 
-## 6. Opnames maken (voor wie teksten toevoegt of verandert)
-
-Nieuwe of veranderde teksten hebben een nieuwe opname nodig. Daarvoor is **Python 3.10 – 3.13** nodig, met Piper:
-```
-pip install piper-tts lameenc
-python tools/make_audio.py
-python tools/build_sw.py
-```
-`make_audio.py` vraagt de app welke teksten er zijn (`APP.audioTexts()` in `js/app.js`) en neemt alleen de nieuwe op. Opnames die niet meer nodig zijn, worden verwijderd. Daarna staat de lijst in `audio/list.js`. De eerste keer wordt de stem gedownload (63 MB, in `tools/voices/`; die map gaat niet mee naar GitHub).
-- Andere stem: `python tools/make_audio.py --voice ronnie --all` (ook mogelijk: `alex`). `--all` maakt alle opnames opnieuw.
-- Langzamer of sneller: `--speed 1.15` (hoger is langzamer; standaard 1.05).
-
-Ontbreekt een opname, dan werkt de app gewoon: ze gebruikt dan de stem van het toestel of speelt de woorden één voor één af.
-
----
-
-## 7. Testen (voor wie de app aanpast)
+## 6. Testen (voor wie de app aanpast)
 
 Er is een automatische test die de app opent in een onzichtbare Microsoft Edge (of Chrome). Daarvoor is **Python 3** nodig.
 
