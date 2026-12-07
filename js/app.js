@@ -28,6 +28,11 @@
     p.sounds = p.sounds || {};          // sound trainer: { ui: { ear, say } }
     p.settings = Object.assign({}, DEFAULT_SETTINGS, p.settings || {});
     if (p.settings.voice === "@device") p.settings.voice = "";
+    if (!p.exams) {   // { A1: { best, last, passed, t, parts } } — before the tests existed, the level reached stays open
+      p.exams = {};
+      const c = (NL.lessons || []).find(l => l.id === +(p.settings.currentLesson || 0));
+      p.levelOpen = c ? c.level : "A1";
+    }
     return p;
   }
   let P = (() => { try { return normalize(JSON.parse(get(STORE_KEY) || "null")); } catch (e) { return normalize(null); } })();
@@ -85,7 +90,14 @@
   const lessons = () => NL.lessons;
   const lessonById = id => NL.lessons.find(l => l.id === +id);
   const maxLesson = () => Math.max(...NL.lessons.map(l => l.id));
-  const curLesson = () => { const c = S().currentLesson; return c == null || !lessonById(c) ? NL.lessons[0].id : Math.min(c, maxLesson()); };
+  /* levels: A1 is open; the next level opens when the test of the level before is passed */
+  const lvIdx = lv => LEVELS.indexOf(lv);
+  const openIdx = () => Math.max(lvIdx(P.levelOpen || "A1"), 0, ...LEVELS.filter(lv => (P.exams[lv] || {}).passed).map(lv => lvIdx(lv) + 1));
+  const levelOpen = lv => lvIdx(lv) <= openIdx();
+  const lessonOpen = id => { const l = lessonById(id); return !!l && levelOpen(l.level); };
+  const maxOpenLesson = () => Math.max(...NL.lessons.filter(l => levelOpen(l.level)).map(l => l.id));
+  const lastOfLevel = L => !NL.lessons.some(l => l.level === L.level && l.id > L.id);
+  const curLesson = () => { const c = S().currentLesson; return c == null || !lessonById(c) ? NL.lessons[0].id : Math.min(c, maxOpenLesson()); };
   const upTo = n => NL.lessons.filter(l => l.id <= n).map(l => l.id);
   const lname = L => L.id === 0 ? T("lesson.abc") : T("lesson") + " " + L.id;
   const lnum = L => L.id === 0 ? "abc" : L.id;
@@ -469,19 +481,21 @@
     const out = [
       { t: T("today.review"), d: due ? T("today.review.d", { n: due }) : T("today.review.none"), ok: due === 0, href: due ? "#/kaarten/sessie?nonew=1" : null },
       { t: T("today.new"), d: nw ? T("today.new.d", { n: nw }) : fresh ? T("today.new.enough") : T("today.new.all"), ok: nw === 0, href: nw ? "#/kaarten/sessie" : null },
-      next ? { t: T("today.step") + ": " + next.t, d: lname(L) + " · " + next.d, ok: false, href: next.href } : { t: T("today.done"), d: T("today.done.d"), ok: true }
+      next ? { t: T("today.step") + ": " + next.t, d: lname(L) + " · " + next.d, ok: false, href: next.href }
+        : lastOfLevel(L) && !(P.exams[L.level] || {}).passed ? { t: "📝 " + T("exam.title", { lv: L.level }), d: T("exam.nextstep", { lv: L.level, next: LEVELS[lvIdx(L.level) + 1] || L.level }), ok: false, href: "#/toets/" + L.level }
+        : { t: T("today.done"), d: T("today.done.d"), ok: true }
     ];
     if (hasVerbs) out.push({ t: T("today.verbs"), d: T("today.verbs.d"), ok: !!act.verbs, href: "#/oefenen/werkwoorden/sessie" });
     out.push({ t: T("today.mix"), d: T("today.mix.d"), ok: !!act.mix, href: "#/oefen/mix" });
     return out;
   }
-  const lessonOpt = l => `<option value="${l.id}">${l.level} · ${esc(lname(l))} – ${esc(l.title)}</option>`;
+  const lessonOpt = l => `<option value="${l.id}" ${lessonOpen(l.id) ? "" : "disabled"}>${lessonOpen(l.id) ? "" : "🔒 "}${l.level} · ${esc(lname(l))} – ${esc(l.title)}</option>`;
   route(/^\/$/, () => {
     const cl = curLesson(), ids = upTo(cl), L = lessonById(cl), due = dueCount(ids), nw = newCount(ids), tot = totals(), sk = streak();
     $app.innerHTML = `
       <div class="card hero">
         <div class="row"><h1 style="margin:0">${Th("home.hello")}</h1><span class="spacer"></span><span class="badge ok" title="${Th("home.streak")}">🔥 ${sk}</span></div>
-        <div class="levels" aria-label="${Th("home.level")}">${LEVELS.map(lv => `<a href="#/lessen" class="lv ${lv === L.level ? "on" : ""}">${lv}</a>`).join("")}</div>
+        <div class="levels" aria-label="${Th("home.level")}">${LEVELS.map(lv => { const ok = (P.exams[lv] || {}).passed, open = levelOpen(lv); return `<span class="lv ${lv === L.level ? "on" : ""} ${ok ? "done" : ""} ${open ? "" : "locked"}">${ok ? "✓ " : open ? "" : "🔒 "}${lv}</span>`; }).join("")}</div>
         <label class="field"><span>${Th("home.lesson")}</span><select id="curL" dir="ltr">${lessons().map(lessonOpt).join("")}</select></label>
       </div>
       <div class="grid three kpis">
@@ -491,6 +505,7 @@
       </div>
       <a class="btn primary block big" href="#/kaarten/sessie" data-tour="study">🃏 ${Th("home.study")} (${due + nw})</a>
       <div class="card" data-tour="today"><h2>${Th("home.today")}</h2>${stepList(todaySteps(), true)}</div>
+      ${EXT.examCard ? EXT.examCard(L) : ""}
       ${EXT.skillsCard ? EXT.skillsCard(true) : ""}
       <a class="tile" href="#/les/${cl}"><div class="card"><div class="lesson-head"><div class="lesson-num">${lnum(L)}</div><div><span class="badge brand">${L.level} · ${esc(lname(L))}</span><h3 style="margin:6px 0 2px">${nlw(L.title)}</h3><div class="muted small">${trHtml(L.tt)}</div></div></div></div></a>
       <div id="pwaSlot"></div>`;
@@ -502,6 +517,7 @@
    * Lessons
    * ===================================================================== */
   function lessonTile(l) {
+    if (!lessonOpen(l.id)) return `<div class="card flat locked" style="margin-bottom:10px"><div class="lesson-head"><div class="lesson-num">🔒</div><div style="flex:1;min-width:0"><h3 style="margin-bottom:2px">${nlw(l.title)}</h3><div class="muted small">${lnum(l)} · ${trHtml(l.tt)}</div></div></div></div>`;
     const st = lessonStats(l.id), cl = curLesson();
     const pl = st.total ? Math.round(st.learned / st.total * 100) : 0, pk = st.total ? Math.round(st.known / st.total * 100) : 0;
     return `<a class="tile" href="#/les/${l.id}"><div class="card flat" style="margin-bottom:10px">
@@ -512,13 +528,14 @@
   route(/^\/lessen$/, () => {
     $app.innerHTML = `<h1>${Th("lessons.title")}</h1><p class="muted">${Th("lessons.cefr")}</p>` + LEVELS.map(lv => {
       const ls = lessons().filter(l => l.level === lv); if (!ls.length) return "";
-      return `<section class="lvsec" id="lv-${lv}"><div class="lvhead"><span class="lv on">${lv}</span><div><b>${Th("lvl." + lv)}</b><div class="small muted">${Th("lvl." + lv + ".d")}</div></div></div>${ls.map(lessonTile).join("")}</section>`;
+      return `<section class="lvsec" id="lv-${lv}"><div class="lvhead"><span class="lv ${levelOpen(lv) ? "on" : "locked"}">${levelOpen(lv) ? "" : "🔒 "}${lv}</span><div><b>${Th("lvl." + lv)}</b><div class="small muted">${Th("lvl." + lv + ".d")}</div></div></div>${levelOpen(lv) ? "" : `<p class="small locknote">🔒 ${Th("exam.locked", { lv: LEVELS[lvIdx(lv) - 1] })}</p>`}${ls.map(lessonTile).join("")}${EXT.examTile ? EXT.examTile(lv) : ""}</section>`;
     }).join("");
   });
 
   const TABS = [["", "tab.overview"], ["woorden", "tab.words"], ["grammatica", "tab.grammar"], ["teksten", "tab.texts"], ["oefeningen", "tab.exercises"]];
   route(/^\/les\/(\d+)(?:\/(\w+))?$/, (m, q) => {
     const L = lessonById(m[1]); if (!L) return go("#/lessen");
+    if (!lessonOpen(L.id)) return lockedPage(L);
     const tab = m[2] || "", vk = { woorden: "w", grammatica: "g", teksten: "t" }[tab];
     if (vk) { P.visits[L.id] = Object.assign({}, P.visits[L.id], { [vk]: 1 }); if (vk !== "w") logAct(vk === "g" ? "gram" : "text"); save(); }
     const has = { woorden: (L.vocab || []).length || L.alphabet, grammatica: (L.grammar || []).length, teksten: (L.dialogues || []).length, oefeningen: (L.drills || []).length };
@@ -530,12 +547,17 @@
     else if (tab === "grammatica") body = lessonGrammar(L);
     else if (tab === "teksten") body = lessonTexts(L);
     else if (tab === "oefeningen") body = lessonDrillsIntro(L);
-    const prev = lessonById(L.id - 1), next = lessonById(L.id + 1);
-    $app.innerHTML = head + tabs + body + `<div class="row" style="margin-top:8px">${prev ? `<a class="btn sm" href="#/les/${prev.id}${tab ? "/" + tab : ""}">${Th("lesson.prev")}</a>` : ""}<span class="spacer"></span>${next ? `<a class="btn sm" href="#/les/${next.id}${tab ? "/" + tab : ""}">${Th("lesson.next")}</a>` : ""}</div>`;
+    const prev = lessonById(L.id - 1), next = lessonById(L.id + 1), test = lastOfLevel(L) ? `<a class="btn sm primary" href="#/toets/${L.level}">📝 ${Th("exam.title", { lv: L.level })}</a>` : "";
+    $app.innerHTML = head + tabs + body + `<div class="row" style="margin-top:8px">${prev ? `<a class="btn sm" href="#/les/${prev.id}${tab ? "/" + tab : ""}">${Th("lesson.prev")}</a>` : ""}<span class="spacer"></span>${test}${next && lessonOpen(next.id) ? `<a class="btn sm" href="#/les/${next.id}${tab ? "/" + tab : ""}">${Th("lesson.next")}</a>` : ""}</div>`;
     wireLesson(L, tab);
     if (q.g) setTimeout(() => { const el = document.getElementById(q.g); if (el) el.scrollIntoView(); }, 30);
   });
 
+  function lockedPage(L) {
+    const before = LEVELS[lvIdx(L.level) - 1];
+    $app.innerHTML = `<div class="card center"><div style="font-size:3rem" aria-hidden="true">🔒</div><h1>${L.level} · ${esc(lname(L))}</h1><p>${Th("exam.locked", { lv: before })}</p>
+      <a class="btn primary" href="#/toets/${before}">📝 ${Th("exam.go", { lv: before })}</a> <a class="btn" href="#/lessen">${Th("nav.lessons")}</a></div>`;
+  }
   function lessonOverview(L) {
     const st = lessonStats(L.id);
     return `<div class="grid two">
@@ -631,7 +653,7 @@
     $app.innerHTML = `<h1>🃏 ${Th("cards.title")}</h1>
       <div class="card"><p>${Th("cards.intro")}</p>
       <a class="btn primary block" href="#/kaarten/sessie">${Th("cards.studyall", { n: lname(lessonById(cl)), m: dueCount(upTo(cl)) })}</a></div>
-      <div class="card"><h2>${Th("cards.choose")}</h2><div class="chips" id="lsel" dir="ltr">${lessons().map(l => `<button type="button" class="chip ${l.id <= cl ? "on" : ""}" data-l="${l.id}" title="${esc(l.title)}">${lnum(l)}</button>`).join("")}</div>
+      <div class="card"><h2>${Th("cards.choose")}</h2><div class="chips" id="lsel" dir="ltr">${lessons().map(l => lessonOpen(l.id) ? `<button type="button" class="chip ${l.id <= cl ? "on" : ""}" data-l="${l.id}" title="${esc(l.title)}">${lnum(l)}</button>` : `<button type="button" class="chip" disabled title="🔒">🔒 ${lnum(l)}</button>`).join("")}</div>
       <hr class="sep"><div class="grid two">
         <label class="field"><span>${Th("set.dir")}</span><select id="dir"><option value="both">${Th("dir.both")}</option><option value="nt">${esc(dirName("nt"))}</option><option value="tn">${esc(dirName("tn"))}</option></select></label>
         <label class="field"><span>${Th("set.mode")}</span><select id="mode"><option value="flip">${Th("mode.flip")}</option><option value="type">${Th("mode.type")}</option></select></label>
@@ -648,7 +670,7 @@
     };
   });
   route(/^\/kaarten\/sessie$/, (m, q) => {
-    const ids = q.l ? q.l.split(",").map(Number) : upTo(curLesson());
+    const ids = q.l ? q.l.split(",").map(Number).filter(lessonOpen) : upTo(curLesson());
     runCards(buildDeck(ids, { all: !!q.all, unlimitedNew: ids.length === 1, noNew: !!q.nonew }), ids);
   });
 
@@ -753,7 +775,7 @@
       ${EXT.skillsCard ? EXT.skillsCard() : ""}
       <div class="grid two">${tiles.map(([h, i, t, d]) => `<a class="tile" href="${h}"><div class="card"><h3><span aria-hidden="true">${i}</span> ${Th(t)}</h3><p class="muted small" style="margin:0">${Th(d)}</p></div></a>`).join("")}</div>
       <h2 style="margin-top:10px">${Th("prac.perlesson")}</h2>
-      <div class="chips" dir="ltr">${lessons().filter(l => (l.drills || []).length).map(l => `<a class="chip" href="#/oefen/les/${l.id}" title="${esc(l.title)}">${l.level} · ${lnum(l)}${P.drills[l.id] ? " · " + P.drills[l.id].best + "%" : ""}</a>`).join("")}</div>`;
+      <div class="chips" dir="ltr">${lessons().filter(l => (l.drills || []).length && lessonOpen(l.id)).map(l => `<a class="chip" href="#/oefen/les/${l.id}" title="${esc(l.title)}">${l.level} · ${lnum(l)}${P.drills[l.id] ? " · " + P.drills[l.id].best + "%" : ""}</a>`).join("")}</div>`;
   });
   route(/^\/oefenen\/grammatica$/, () => {
     $app.innerHTML = `<h1>📘 ${Th("prac.gram")}</h1>` + LEVELS.map(lv => {
@@ -767,7 +789,7 @@
    *         trq?: the question is a translation (not Dutch), tropts?: the choices are translations, latin?: no keyboard button } */
   function runQuestions(items, opts) {
     opts = opts || {};
-    const queue = items.slice(), total = items.length, attempted = new Set();
+    const queue = items.slice(), total = items.length, attempted = new Set(), log = [];
     let i = 0, ok = 0, answered = false;
     if (!queue.length) { $app.innerHTML = `<div class="empty">${Th("q.none")}<br><br><a class="btn" href="${opts.back || "#/oefenen"}">${Th("btn.back")}</a></div>`; return; }
     const qHtml = it => it.trq ? `<div class="trq">${it.trq}</div>` : `<span lang="nl" dir="ltr" class="nlq">${esc(it.q).replace(/_{3,}/g, '<span class="blank">&nbsp;</span>')}</span>`;
@@ -797,6 +819,8 @@
       if (r === "accent" && !S().accentStrict) r = "accentok";
       const good = r === "ok" || r === "accentok", first = !attempted.has(it);
       attempted.add(it);
+      /* a test: no feedback and no second chance; everything is shown at the end */
+      if (opts.exam) { log.push({ it, good, val, sol: acc[0] }); if (good) ok++; i++; return show(); }
       if (good && first) ok++;
       if (!good && first) queue.push(it);
       const sol = acc[0];
@@ -817,6 +841,7 @@
     function next() { i++; show(); }
     function finish() {
       const pct = Math.round(ok / total * 100);
+      if (opts.exam) { save(); return opts.onFinish(pct, log); }
       logAct("q", total); if (opts.verbs) logAct("verbs");
       if (opts.onFinish) opts.onFinish(pct);
       save();
@@ -834,6 +859,7 @@
   const drillItem = (d, tag) => Object.assign({ tag }, d, { hint: d.hint ? `<span lang="nl" dir="ltr">${esc(d.hint)}</span>` : "" });
   route(/^\/oefen\/les\/(\d+)$/, (m, q) => {
     const L = lessonById(m[1]); if (!L) return go("#/oefenen");
+    if (!lessonOpen(L.id)) return lockedPage(L);
     let items = (L.drills || []).map(d => drillItem(d));
     if (q.mix) items = shuffle(items);
     runQuestions(items, { title: lname(L) + " – " + L.title, back: "#/les/" + L.id + "/oefeningen", onFinish: pct => { const d = P.drills[L.id] || { best: 0 }; d.last = pct; d.best = Math.max(d.best, pct); P.drills[L.id] = d; logAct("drill"); } });
@@ -845,7 +871,7 @@
 
   /* word quiz (multiple choice) */
   route(/^\/oefenen\/quiz$/, (m, q) => {
-    const ids = q.l ? q.l.split(",").map(Number) : upTo(curLesson());
+    const ids = q.l ? q.l.split(",").map(Number).filter(lessonOpen) : upTo(curLesson());
     const pool = vocabFor(ids).filter(it => trText(it.t).length < 60);
     if (pool.length < 4) { $app.innerHTML = `<div class="empty">${Th("q.toofew")}</div>`; return; }
     const items = shuffle(pool).slice(0, 20).map(it => {
@@ -946,7 +972,7 @@
     return out.filter(x => { const n = x.nl.split(/\s+/).length; return n >= 3 && n <= 9 && !/[–—:;"]/.test(x.nl); });
   }
   route(/^\/oefenen\/zinnen$/, (m, q) => {
-    const ids = q.l ? q.l.split(",").map(Number) : upTo(curLesson()), back = q.l ? "#/les/" + q.l + "/oefeningen" : "#/oefenen";
+    const ids = q.l ? q.l.split(",").map(Number).filter(lessonOpen) : upTo(curLesson()), back = q.l ? "#/les/" + q.l + "/oefeningen" : "#/oefenen";
     const seen = new Set(), items = shuffle(orderPool(ids).filter(x => !seen.has(x.nl) && seen.add(x.nl))).slice(0, 10);
     if (!items.length) { $app.innerHTML = `<div class="empty">${Th("q.none")}<br><br><a class="btn" href="${back}">${Th("btn.back")}</a></div>`; return; }
     let i = 0, ok = 0;
@@ -1054,7 +1080,7 @@
       <div class="card"><h2>🃏 ${Th("help.cards")}</h2><table class="gt"><tbody>
         ${["again", "hard", "good", "easy"].map(g => `<tr><th>${Th("grade." + g)}</th><td>${Th("help.grade." + g)}</td></tr>`).join("")}</tbody></table>
         <p style="margin-top:10px">${Th("help.dots")}</p></div>
-      <div class="card"><h2>📈 ${Th("help.levels")}</h2><p class="muted small">${Th("lessons.cefr")}</p><ul class="steps plain">${LEVELS.map(lv => `<li><span class="lv on">${lv}</span><div class="body"><b>${Th("lvl." + lv)}</b><div class="small muted">${Th("lvl." + lv + ".d")}</div></div></li>`).join("")}</ul></div>
+      <div class="card"><h2>📈 ${Th("help.levels")}</h2><p class="muted small">${Th("lessons.cefr")}</p><p class="small">📝 ${Th("help.exam")}</p><ul class="steps plain">${LEVELS.map(lv => `<li><span class="lv on">${lv}</span><div class="body"><b>${Th("lvl." + lv)}</b><div class="small muted">${Th("lvl." + lv + ".d")}</div></div></li>`).join("")}</ul></div>
       <div class="card"><h2>🔊 ${Th("help.sound")}</h2><p>${Th("help.sound.d")}</p></div>
       <div class="card"><h2>💾 ${Th("help.save")}</h2><p>${Th("help.save.d")}</p></div>
       <div class="card"><h2>⌨ ${Th("help.kb")}</h2><p>${Th("help.kb.d")}</p></div>`;
@@ -1128,6 +1154,8 @@
     for (const k in d.drills) { const r = d.drills[k], l = P.drills[k]; P.drills[k] = l ? { last: r.last, best: Math.max(l.best || 0, r.best || 0) } : r; }
     for (const k in d.visits) P.visits[k] = Object.assign({}, d.visits[k], P.visits[k]);
     if (d.settings.currentLesson > (P.settings.currentLesson || 0)) P.settings.currentLesson = d.settings.currentLesson;
+    for (const lv in d.exams) { const r = d.exams[lv], l = P.exams[lv]; if (r && (!l || (r.best || 0) > (l.best || 0) || (r.passed && !l.passed))) P.exams[lv] = Object.assign({}, l, r, { passed: !!(r.passed || (l && l.passed)), best: Math.max((r.best || 0), (l && l.best) || 0) }); }
+    if (lvIdx(d.levelOpen || "A1") > lvIdx(P.levelOpen || "A1")) P.levelOpen = d.levelOpen;
     save();
     return { ok: true, msg: T("toast.imported", { n }) };
   }
@@ -1280,7 +1308,7 @@
   const EXT = {};
   const API = { route, go, render, $app, T, Th, esc, S, P: () => P, save, toast, today, speak, speakAll, sayBtn, slowBtn, spellBtn, LISTEN, SLOW,
     nlHtml, nlw, trHtml, trText, trl, ui, dirOf, LANG, lessons, lessonById, lname, lnum, curLesson, upTo, vocabFor, shuffle, pick,
-    runQuestions, results, LEVELS, logAct, markStudied, nlInput, kbBtn, lookup, EXT, EMBED };
+    runQuestions, results, LEVELS, logAct, markStudied, nlInput, kbBtn, lookup, EXT, EMBED, lvIdx, levelOpen, lessonOpen, lastOfLevel, drillItem };
   (window.NLPlugins || []).forEach(f => { try { f(API); } catch (e) { console.error(e); } });
 
   /* =====================================================================

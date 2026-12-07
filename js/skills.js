@@ -267,6 +267,7 @@
       if (i >= items.length) {
         const pct = Math.round(scores.reduce((n, x) => n + x, 0) / Math.max(1, scores.length) * 100);
         logAct("skill" + (opts.k || "s")); save();
+        if (opts.exam) return opts.onFinish(pct, scores);
         if (opts.onFinish) opts.onFinish(pct);
         return results(pct, scores.filter(x => x >= 0.75).length, scores.length, opts.back);
       }
@@ -335,6 +336,6 @@
     if (auto() && !SP.asrReady()) { $app.innerHTML = `<div class="empty">⏳ ${Th("asr.starting")}</div>`; SP.loadAsr().then(show, show); }
     else show();
   }
-  EXT.speakSession = speakSession; EXT.asrKnows = asrKnows;
+  EXT.speakSession = speakSession; EXT.asrKnows = asrKnows; EXT.sentences = sentences; EXT.questions = questions; EXT.textOf = textOf;
   EXT.rec = rec; EXT.mistake = mistake; EXT.l1 = l1; EXT.hardSounds = hardSounds;
 });

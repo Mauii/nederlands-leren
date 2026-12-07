@@ -10,6 +10,7 @@ Een eenvoudige app om Nederlands te leren, van beginner (A1) tot universitair ni
 - Oefeningen: grammatica, werkwoorden, de/het, meervoud, dictee, getallen, klok, alfabet, zinnen en een mix per les.
 - Uitspraak: elk Nederlands woord en elke zin kan worden beluisterd, ook in de tab Grammatica. De app gebruikt de Nederlandse stem van het toestel: een vrouwen- of mannenstem, met zuidelijke (zachte g) of Hollandse uitspraak.
 - Tikken om te vertalen: tik op een Nederlands woord in een tekst en je ziet de vertaling in je eigen taal.
+- **Toetsen per niveau**: na A1, A2, B1, B2, C1 en C2 is er een toets. Met 70% gaat het volgende niveau open en krijgt de leerder een certificaat.
 - **Vier vaardigheden** – luisteren, spreken, schrijven en begrijpen – met een score en een niveau (A1–C2) per vaardigheid, en **verbeterpunten**: de app ziet welke fouten vaak terugkomen (bijvoorbeeld ui/ou verwarren, of d/t aan het eind) en wijst de juiste oefening aan.
 - **Klankentrainer**: 14 moeilijke Nederlandse klanken (ui, eu, uu, g, w, p/b, …) stap voor stap, zoals bij een logopedist: een tekening van de mond, uitleg in je eigen taal met een ‘brug’ vanuit je moedertaal, het verschil horen, nazeggen met een opname, en zelf zeggen.
 - Rondleiding: na het kiezen van de taal laat de app in 11 korte stappen zien hoe alles werkt. De leerder probeert zelf te luisteren en een woord aan te tikken. De rondleiding is opnieuw te starten via **❓ Uitleg**.
@@ -60,7 +61,18 @@ Geen geluid, of een andere stem nodig? Installeer een Nederlandse stem (voor de 
 
 ---
 
-## 2. Vaardigheden, spreken en de klankentrainer
+## 2. Niveaus en toetsen
+
+- **A1 is open.** Elk volgend niveau gaat pas open als de **toets** van het niveau ervoor gehaald is (70% of meer). Lessen van een niveau dat nog dicht is, staan met 🔒 in de lijst en zijn niet te kiezen.
+- De niveaus op de startpagina laten alleen de voortgang zien (✓ gehaald, het huidige niveau, 🔒 dicht). Kiezen doe je met de lessen.
+- **De toets** (Lessen → onder elk niveau, of na de laatste les van een niveau): ongeveer 28 vragen uit de lessen van dat niveau, over woordenschat, grammatica, luisteren, lezen en schrijven. Spreken komt erbij als de spraakherkenning op de telefoon staat. Tijdens de toets is er geen feedback. Aan het eind zie je de score per onderdeel, je fouten met het goede antwoord, oefeningen voor de zwakke onderdelen en, als je slaagt, een certificaat.
+- Een toets mag je zo vaak doen als je wilt, ook eerder: wie al Nederlands kan, gaat zo meteen naar een hoger niveau. De vragen worden elke keer opnieuw gekozen.
+- Wie de app al gebruikte vóór de toetsen er waren, houdt het niveau open dat hij al had bereikt.
+- De toetsen staan in `js/exams.js`. De grens (70%) is `PASS`.
+
+---
+
+## 3. Vaardigheden, spreken en de klankentrainer
 
 **Vaardigheden** (via Oefenen of de startpagina):
 - 🎧 **Luisteren**: dictee, woordparen (huis – hoes) en zinnen verstaan.
@@ -80,7 +92,7 @@ De score is het gemiddelde van de laatste 30 antwoorden. Het niveau is het hoogs
 
 ---
 
-## 3. De lessen
+## 4. De lessen
 
 | Niveau | Les | Onderwerp |
 |---|---|---|
@@ -123,7 +135,7 @@ Ontbreekt een vertaling, dan toont de app eerst het Engels en anders het Nederla
 
 ---
 
-## 4. Vertalingen
+## 5. Vertalingen
 
 De vertalingen zijn gecontroleerd door moedertaalsprekers. Zie je toch iets dat beter kan, pas het dan aan in de bestanden hieronder.
 - **Arabisch** is standaard-Arabisch; **Armeens** is standaard-Oost-Armeens.
@@ -136,7 +148,7 @@ Waar staan de teksten?
 
 ---
 
-## 5. Een les of woord aanpassen
+## 6. Een les of woord aanpassen
 
 Open een lesbestand in een teksteditor (bijvoorbeeld Kladblok of VS Code). Bewaar het altijd als **UTF-8**.
 
@@ -162,7 +174,7 @@ Ik ___ elke dag naar school. [gaan] > ga {ga|gaat|gaan}
 
 ---
 
-## 6. Een taal toevoegen
+## 7. Een taal toevoegen
 
 Bijvoorbeeld Pools, Spaans of Frans:
 1. `js/core.js`: voeg de taalcode toe aan de lijst `TR` (bijvoorbeeld `"fr"`). De volgorde van deze lijst is de volgorde van de kolommen in de lesbestanden.
@@ -171,7 +183,7 @@ Bijvoorbeeld Pools, Spaans of Frans:
 
 ---
 
-## 7. Testen (voor wie de app aanpast)
+## 8. Testen (voor wie de app aanpast)
 
 Er is een automatische test die de app opent in een onzichtbare Microsoft Edge (of Chrome). Daarvoor is **Python 3** nodig.
 

@@ -390,6 +390,25 @@ hr.sep { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
 .linkbtn { background: none; border: none; color: var(--brand); text-decoration: underline; cursor: pointer; padding: 0; font: inherit; }
 .asrline { margin: 12px 0; }
 .speak.live { background: var(--bad); color: #fff; }
+/* levels and tests */
+.lv.done { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.lv.on.done { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.lv.locked { opacity: .55; }
+.card.locked { opacity: .6; }
+.locknote { margin: -4px 0 10px; color: var(--muted); }
+.examtile { border: 2px dashed var(--brand); }
+.examtile.passed { border: 2px solid var(--ok); }
+.examtile.locked { border-color: var(--line); }
+.examcard { border-inline-start: 5px solid #f08a24; }
+.cert { text-align: center; border: 2px solid #f0b429; background: linear-gradient(180deg, #fff8e6, var(--surface)); }
+.certmark { font-size: 2.6rem; line-height: 1; }
+.partrow { display: grid; grid-template-columns: minmax(120px, 40%) 1fr 48px; gap: 10px; align-items: center; margin: 8px 0; }
+.partrow b { text-align: end; }
+.progress span.low { background: var(--bad); }
+.review { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.review li { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cert { background: var(--surface); } }
+:root[data-theme="dark"] .cert { background: var(--surface); }
 /* sound trainer */
 .sndgrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 .sndtile { text-align: center; margin: 0; }
