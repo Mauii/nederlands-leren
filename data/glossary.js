@@ -630,6 +630,47 @@ de vergelijking ~ vergelijkingen | comparison; simile | المقارنة؛ ال�
 verschillend / verschillende | different; various | مختلف | مختلف | cuda | جیاواز | kala duwan | различный | різний | տարբեր | farklı; çeşitli
 de zee ~ zeeën | sea | البحر | دریا | derya | دەریا | bad | море | море | ծով | deniz
 de deelname | participation | المشاركة | مشارکت | beşdarî | بەشداری | ka qaybgalka | участие | участь | մասնակցություն | katılım
+# Klankentrainer
+de bak ~ bakken | container, tub | وعاء، حوض | ظرف، تشت | qab, teşt | دەفر | weel | ящик, лоток | ящик, лоток | աման, տարա | kap, kutu
+bakken / bakt / bakte | to bake; to fry / bakes / baked | يخبز؛ يقلي | پختن (در فر)؛ سرخ کردن | pijandin; qelandin | برژاندن؛ سوورکردنەوە | dubid; shiil | печь; жарить | пекти; смажити | թխել; տապակել | fırında pişirmek; kızartmak
+de beer ~ beren | bear | دبّ | خرس | hirç | ورچ | orso | медведь | ведмідь | արջ | ayı
+de bijl ~ bijlen | axe | فأس | تبر | bivir | تەور | faas | топор | сокира | կացին | balta
+de boer ~ boeren | farmer | مزارع | کشاورز | cotkar, gundî | جووتیار | beeralay | фермер, крестьянин | фермер, селянин | գյուղացի, ֆերմեր | çiftçi
+de buur ~ buren | neighbour | جار | همسایه | cîran | دراوسێ | deris | сосед | сусід | հարևան | komşu
+de fee ~ feeën | fairy | جنّية | پری | perî | پەری | jinni wanaagsan (sheeko) | фея | фея | փերի | peri
+fel | fierce; bright | شرس؛ ساطع | تند، شدید؛ روشن | hişk; geş | توند؛ گەش | kulul; dhalaalaya | резкий; яркий | різкий; яскравий | կատաղի; վառ | sert; parlak
+fier | proud | فخور | سربلند | serbilind | سەربەرز | ku faanaya | гордый | гордий | հպարտ | gururlu
+de gal | bile | صفراء | صفرا | zirav | زراو | xammeeti | жёлчь | жовч | լեղի | safra
+het gat ~ gaten | hole | ثقب، حفرة | سوراخ | qul | کون | dalool | дыра | дірка | անցք | delik
+het goud | gold | ذهب | طلا | zêr | ئاڵتوون | dahab | золото | золото | ոսկի | altın
+de hal ~ hallen | hall, hallway | مدخل، صالة | راهرو، سالن | hol, korîdor | هۆڵ، ڕاڕەو | qolka laga soo galo | прихожая; зал | передпокій; зал | նախասենյակ; դահլիճ | hol, giriş
+de hoed ~ hoeden | hat | قبعة | کلاه | kum, şewqe | کڵاو | koofiyad | шляпа | капелюх | գլխարկ | şapka
+de koe ~ koeien | cow | بقرة | گاو | çêlek | مانگا | sac | корова | корова | կով | inek
+koel | cool | بارد قليلاً، منعش | خنک | hênik | فێنک | qabow | прохладный | прохолодний | զով | serin
+de kou | cold (the cold) | البرد | سرما | serma | سەرما | qabow | холод | холод | ցուրտ | soğuk
+de kuil ~ kuilen | pit, hole in the ground | حفرة | گودال | çal | چاڵ | god | яма | яма | փոս | çukur
+het lid ~ leden | member | عضو | عضو | endam | ئەندام | xubin | член | член | անդամ | üye
+het lied ~ liederen | song | أغنية | آهنگ، ترانه | stran | گۆرانی | hees | песня | пісня | երգ | şarkı
+het look | garlic | ثوم | سیر | sîr | سیر | toon | чеснок | часник | սխտոր | sarımsak
+de moer ~ moeren | (screw) nut | صامولة | مهره (پیچ) | somûn | مۆرە | qafilaha boolka | гайка | гайка | պնդօղակ | somun
+pa | dad | بابا | بابا | bav | باوە | aabo | папа | тато | հայրիկ | baba
+het pak ~ pakken | suit; package | بدلة؛ طرد | کت‌وشلوار؛ بسته | kostûm; pakêt | قاتی جل؛ پاکەت | suud; xirmo | костюм; пакет | костюм; пакет | կոստյում; փաթեթ | takım elbise; paket
+de peen ~ penen | carrot | جزرة | هویج | gizêr | گێزەر | karooto | морковь | морква | գազար | havuç
+de pijl ~ pijlen | arrow | سهم | پیکان، فلش | tîr | تیر | fallaar | стрела | стріла | նետ | ok
+de reus ~ reuzen | giant | عملاق | غول | dêw | دێو | rag weyn | великан | велетень | հսկա | dev
+het riet | reed | قصب | نی | qamîş | قامیش | cawska dheer ee biyaha | тростник | очерет | եղեգ | kamış, saz
+de rit ~ ritten | ride, trip | رحلة قصيرة، مشوار | سواری، سفر کوتاه | rêwîtî | گەشت | safar gaaban | поездка | поїздка | ուղևորություն | yolculuk
+de roos ~ rozen | rose | وردة | گل سرخ | gul | گوڵ | ubax rose | роза | троянда | վարդ | gül
+de ui ~ uien | onion | بصل | پیاز | pîvaz | پیاز | basal | лук | цибуля | սոխ | soğan
+het vee | cattle, livestock | مواشٍ | دام | terş, heywan | ئاژەڵ | xoolo | скот | худоба | անասուններ | büyükbaş hayvanlar
+het vel ~ vellen | skin; sheet (of paper) | جلد؛ ورقة | پوست؛ برگه | çerm; pel | پێست؛ پەڕە | maqaar; xaashi | кожа; лист | шкіра; аркуш | մաշկ; թերթ | deri; yaprak (kâğıt)
+het vet | fat | دهن | چربی | rûn | چەوری | baruur | жир | жир | ճարպ | yağ
+het voer | (animal) feed | علف | علوفه | alif | ئالیک | quud xoolaad | корм | корм | կեր | yem
+de wind ~ winden | wind | ريح | باد | ba | با | dabayl | ветер | вітер | քամի | rüzgâr
+de wol | wool | صوف | پشم | hirî | خوری | dhogor | шерсть | вовна | բուրդ | yün
+zoet | sweet | حلو | شیرین | şîrîn | شیرین | macaan | сладкий | солодкий | քաղցր | tatlı
+het zout | salt | ملح | نمک | xwê | خوێ | cusbo | соль | сіль | աղ | tuz
+
 # Algemeen
 welkom | welcome | أهلاً وسهلاً | خوش آمدید | bi xêr hatî | بەخێربێیت | soo dhawoow | добро пожаловать | ласкаво просимо | բարի գալուստ | hoş geldin
 `);

@@ -360,6 +360,60 @@ ol.help li { margin-bottom: 8px; }
 .speak:hover { background: var(--brand); color: var(--brand-ink); }
 .empty { padding: 30px 10px; text-align: center; color: var(--muted); }
 hr.sep { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
+/* skills */
+.skills .skillrows { display: grid; gap: 8px; margin-top: 10px; }
+.skillrow { display: grid; grid-template-columns: 28px minmax(84px, auto) 1fr 42px; align-items: center; gap: 8px; text-decoration: none; color: var(--text); }
+.skillrow .ico { font-size: 1.2rem; }
+.skillrow .nm { font-weight: 650; }
+.skillrow .bar { height: 8px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+.skillrow .bar span { display: block; height: 100%; background: var(--brand); border-radius: 6px; }
+.skillrow .pc { text-align: end; }
+.diff { margin-top: 8px; display: grid; gap: 2px; font-size: 1.05rem; }
+.diff mark.bad { background: var(--bad-soft); color: var(--bad); border-radius: 3px; padding: 0 1px; text-decoration: line-through; }
+.diff mark.ok { background: var(--ok-soft); color: var(--ok); border-radius: 3px; padding: 0 1px; font-weight: 700; }
+.readbox { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; text-align: start; }
+.readbox h3 { margin: 2px 0 6px; }
+.readbox p { margin: 4px 0; }
+.readq { font-weight: 650; font-size: 1.1rem; }
+.saybig { font-size: 1.35rem; font-weight: 650; margin: 6px 0; }
+.mic { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; flex-wrap: wrap; }
+.mic .btn.live { background: var(--bad); border-color: var(--bad); animation: tourBtn 1s ease-in-out infinite; }
+.meter { flex: 1; min-width: 80px; height: 10px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: var(--ok); transition: width .08s; }
+.heard { font-size: 1.2rem; margin: 8px 0 2px; }
+.hw { border-radius: 6px; padding: 1px 4px; }
+.hw.ok { background: var(--ok-soft); color: var(--ok); }
+.hw.weak { background: var(--warn-soft); color: var(--warn); }
+.hw.miss { background: var(--bad-soft); color: var(--bad); text-decoration: underline wavy; }
+.hw.skip { color: var(--muted); }
+.selfrate .btn { flex: 1; }
+.linkbtn { background: none; border: none; color: var(--brand); text-decoration: underline; cursor: pointer; padding: 0; font: inherit; }
+.asrline { margin: 12px 0; }
+.speak.live { background: var(--bad); color: #fff; }
+/* sound trainer */
+.sndgrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.sndtile { text-align: center; margin: 0; }
+.sndname { font-size: 1.5rem; font-weight: 800; color: var(--nl); }
+.howgrid { display: grid; gap: 12px; align-items: start; margin-top: 8px; }
+@media (min-width: 640px) { .howgrid { grid-template-columns: 260px 1fr; } }
+.mouth { width: 100%; max-width: 300px; background: var(--surface-2); border-radius: 14px; }
+.mouth .face { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.mouth .palate, .mouth .uvula, .mouth .wall { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; opacity: .8; }
+.mouth .teeth { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.mouth .tongue { fill: #e8879a; stroke: #b4475c; stroke-width: 1.5; opacity: .9; }
+.mouth .mk { fill: none; stroke: #f08a24; stroke-width: 2.5; stroke-linecap: round; }
+.mouth .mkc { fill: rgba(240,138,36,.18); stroke: #f08a24; stroke-width: 2; stroke-dasharray: 3 3; }
+.mouth .vib path { fill: none; stroke: var(--brand); stroke-width: 2; }
+.mouth .frontbg { fill: var(--surface); stroke: var(--line); }
+.mouth .lipo { fill: #e8879a; stroke: #b4475c; stroke-width: 1.2; }
+.mouth .lipi { fill: #5b2330; }
+.mouth .lipl { fill: none; stroke: #5b2330; stroke-width: 2; }
+.bridge { background: var(--brand-soft); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
+#mirrorBox video { width: 100%; max-width: 320px; border-radius: 12px; transform: scaleX(-1); margin-top: 8px; background: #000; }
+.steplist { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.steplist li { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); padding: 6px 0; }
+.steplist .stx { font-size: 1.15rem; font-weight: 650; }
+.okt { color: var(--ok); font-weight: 700; } .badt { color: var(--bad); font-weight: 700; }
 /* tour: the explained part is lit up, the rest is dark */
 .tour { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
 .tour .shade { position: fixed; background: rgba(8, 14, 28, .66); pointer-events: auto; }
@@ -384,3 +438,5 @@ hr.sep { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
 @keyframes tourBtn { 50% { transform: scale(1.07); } }
 @media (prefers-reduced-motion: reduce) { .tour .ring, .tour .hand, .tour .pulse { animation: none; } }
 @media print { .topbar, .bottomnav, .kbd, .toast { display: none !important; } body { padding: 0; } }
+
+[hidden] { display: none !important; }

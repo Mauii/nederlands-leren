@@ -23,6 +23,9 @@
     p.drills = p.drills || {};
     p.visits = p.visits || {};          // { lessonId: { w: 1, g: 1, t: 1, v: 1 } }
     p.act = p.act || { day: 0 };        // what was done today
+    p.skills = p.skills || {};          // { l: listening, s: speaking, w: writing, b: understanding: [{ t, lv, ok }] }
+    p.errlog = p.errlog || [];          // recent mistakes by kind: [{ c, t }]
+    p.sounds = p.sounds || {};          // sound trainer: { ui: { ear, say } }
     p.settings = Object.assign({}, DEFAULT_SETTINGS, p.settings || {});
     if (p.settings.voice === "@device") p.settings.voice = "";
     return p;
@@ -158,15 +161,13 @@
   const speak = (text, rate) => speakAll([text], rate);
   /* listening exercises: a little slower, with a button for very slow */
   const LISTEN = () => Math.min(S().rate || 0.9, 0.85), SLOW = 0.6;
-  /** a word letter by letter, with the Dutch names of the letters (lesson 0) */
+  /** a word letter by letter: the letters themselves (a voice says "B" as "bee"), ij as "lange ij" */
   function spellText(w) {
-    const A = (lessonById(0) || {}).alphabet || [], name = {};
-    A.forEach(a => { name[a[0].toLowerCase()] = a[1].split("/")[0].trim(); });
     const out = [], x = D.bare(w).toLowerCase();
     for (let i = 0; i < x.length; i++) {
       if (x.slice(i, i + 2) === "ij") { out.push("lange ij"); i++; continue; }
-      const c = x[i], base = c.normalize("NFD").replace(/[̀-ͯ]/g, "");
-      if (/\s/.test(c)) out.push("…"); else if (name[base]) out.push(name[base]); else if (/[\p{L}\d]/u.test(c)) out.push(c);
+      const c = x[i], base = c.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (/\s/.test(c)) out.push("…"); else if (/[\p{L}\d]/u.test(base)) out.push(base.toUpperCase());
     }
     return out.join(", ");
   }
@@ -490,6 +491,7 @@
       </div>
       <a class="btn primary block big" href="#/kaarten/sessie" data-tour="study">🃏 ${Th("home.study")} (${due + nw})</a>
       <div class="card" data-tour="today"><h2>${Th("home.today")}</h2>${stepList(todaySteps(), true)}</div>
+      ${EXT.skillsCard ? EXT.skillsCard(true) : ""}
       <a class="tile" href="#/les/${cl}"><div class="card"><div class="lesson-head"><div class="lesson-num">${lnum(L)}</div><div><span class="badge brand">${L.level} · ${esc(lname(L))}</span><h3 style="margin:6px 0 2px">${nlw(L.title)}</h3><div class="muted small">${trHtml(L.tt)}</div></div></div></div></a>
       <div id="pwaSlot"></div>`;
     const sel = document.getElementById("curL"); sel.value = String(cl);
@@ -549,7 +551,7 @@
   function lessonWords(L) {
     let h = "";
     if (L.alphabet) h += `<div class="card"><div class="row"><h2 style="margin:0">${Th("abc.letters")}</h2><span class="spacer"></span><a class="btn sm" href="#/oefenen/alfabet">${Th("abc.practise")}</a></div><p class="muted small">${Th("abc.tap")}</p>
-      <div class="abc" dir="ltr">${L.alphabet.map(a => `<button type="button" class="card flat" data-say="${esc(a[1])}"><span class="L" lang="nl">${esc(a[0].toUpperCase())} ${esc(a[0])}</span><span class="nm" lang="nl">${esc(a[1])}</span></button>`).join("")}</div></div>`;
+      <div class="abc" dir="ltr">${L.alphabet.map(a => `<button type="button" class="card flat" data-say="${esc(a[0].toUpperCase())}"><span class="L" lang="nl">${esc(a[0].toUpperCase())} ${esc(a[0])}</span><span class="nm" lang="nl">${esc(a[1])}</span></button>`).join("")}</div></div>`;
     if (L.sounds) h += `<div class="card"><h2>${Th("abc.sounds")}</h2><p class="muted small">${Th("abc.tap")}</p>
       <div class="abc sounds" dir="ltr">${L.sounds.map(s => `<button type="button" class="card flat" data-say="${esc(s[1])}"><span class="L" lang="nl">${esc(s[0])}</span><span class="nm" lang="nl">${esc(s[1])}</span><span class="small muted">[${esc(s[2])}]</span></button>`).join("")}</div></div>`;
     if (!(L.vocab || []).length) return h;
@@ -748,6 +750,7 @@
       ["#/oefenen/alfabet", "🔤", "prac.abc", "prac.abc.d"], ["#/oefenen/grammatica", "📘", "prac.gram", "prac.gram.d"]
     ];
     $app.innerHTML = `<h1>✏️ ${Th("prac.title")}</h1><p class="muted">${Th("prac.upto", { n: lname(lessonById(cl)) })}</p>
+      ${EXT.skillsCard ? EXT.skillsCard() : ""}
       <div class="grid two">${tiles.map(([h, i, t, d]) => `<a class="tile" href="${h}"><div class="card"><h3><span aria-hidden="true">${i}</span> ${Th(t)}</h3><p class="muted small" style="margin:0">${Th(d)}</p></div></a>`).join("")}</div>
       <h2 style="margin-top:10px">${Th("prac.perlesson")}</h2>
       <div class="chips" dir="ltr">${lessons().filter(l => (l.drills || []).length).map(l => `<a class="chip" href="#/oefen/les/${l.id}" title="${esc(l.title)}">${l.level} · ${lnum(l)}${P.drills[l.id] ? " · " + P.drills[l.id].best + "%" : ""}</a>`).join("")}</div>`;
@@ -797,12 +800,13 @@
       if (good && first) ok++;
       if (!good && first) queue.push(it);
       const sol = acc[0];
+      const extra = opts.onAnswer ? opts.onAnswer(it, { good, first, val, sol, r }) || "" : "";
       if (btn) { btn.classList.add(good ? "ok" : "bad"); document.querySelectorAll("[data-o]").forEach(b => { if (!good && (b.dataset.o === sol || D.check(b.dataset.o, acc) === "ok")) b.classList.add("ok"); b.disabled = true; }); }
       const inp = document.getElementById("ans"); if (inp) { inp.classList.add(r === "ok" ? "ok" : good ? "warn" : "bad"); inp.readOnly = true; }
       const full = it.say || (/_{3,}/.test(it.q || "") && !it.trq ? it.q.replace(/_{3,}/, sol) : "");
       const solHtml = it.tropts ? `<span class="sol" lang="${trl()}" dir="${dirOf(trl())}">${esc(sol)}</span>` : `<span class="sol" lang="nl" dir="ltr">${esc(sol)}</span>`;
       document.getElementById("fb").innerHTML = `<div class="feedback ${r === "ok" ? "ok" : good ? "warn" : "bad"}">${r === "ok" ? Th("fb.right") : good ? Th("fb.accent") : r === "accent" ? Th("fb.accentbad") : val == null ? Th("fb.answer") : Th("fb.wronganswer")}
-        ${r !== "ok" ? " " + solHtml : ""}${it.note ? `<div class="note">${it.note}</div>` : ""}</div>
+        ${r !== "ok" ? " " + solHtml : ""}${it.note ? `<div class="note">${it.note}</div>` : ""}${extra}</div>
         ${full ? `<div class="fullsent">${sayBtn(full)}${slowBtn(full)}${it.play && !/\s/.test(D.bare(full).trim()) ? spellBtn(full) : ""} ${nlHtml(full)}</div>` : ""}
         <div class="row" style="margin-top:10px"><span class="spacer"></span><button type="button" class="btn primary" id="nxt">${Th("btn.next")}</button></div>`;
       document.getElementById("nxt").onclick = next;
@@ -920,7 +924,7 @@
     const L0 = lessonById(0); if (!L0) return go("#/oefenen");
     const A = L0.alphabet || [], SN = L0.sounds || [];
     const items = [];
-    shuffle(A).slice(0, 8).forEach(a => items.push({ trq: "🎧", a: a[0], opts: [a[0], ...shuffle(A.filter(x => x[0] !== a[0])).slice(0, 3).map(x => x[0])], hint: Th("q.letter"), say: a[1], play: true }));
+    shuffle(A).slice(0, 8).forEach(a => items.push({ trq: "🎧", a: a[0], opts: [a[0], ...shuffle(A.filter(x => x[0] !== a[0])).slice(0, 3).map(x => x[0])], hint: Th("q.letter"), say: a[0].toUpperCase(), play: true }));
     shuffle(SN).slice(0, 8).forEach(s => {
       const others = shuffle(SN.filter(x => x[0] !== s[0] && !x[1].includes(s[0]))).slice(0, 3);
       items.push(Math.random() < 0.5
@@ -1269,6 +1273,15 @@
     const nb = tour.el.querySelector("[data-tb=next]"); if (nb) nb.classList.add("pulse");
   }, true);
   document.addEventListener("keydown", e => { if (tour && e.key === "Escape") endTour(); });
+
+  /* =====================================================================
+   * Extra parts in other files (js/skills.js, js/sounds.js): they get these helpers
+   * ===================================================================== */
+  const EXT = {};
+  const API = { route, go, render, $app, T, Th, esc, S, P: () => P, save, toast, today, speak, speakAll, sayBtn, slowBtn, spellBtn, LISTEN, SLOW,
+    nlHtml, nlw, trHtml, trText, trl, ui, dirOf, LANG, lessons, lessonById, lname, lnum, curLesson, upTo, vocabFor, shuffle, pick,
+    runQuestions, results, LEVELS, logAct, markStudied, nlInput, kbBtn, lookup, EXT };
+  (window.NLPlugins || []).forEach(f => { try { f(API); } catch (e) { console.error(e); } });
 
   /* =====================================================================
    * Start

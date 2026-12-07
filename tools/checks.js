@@ -27,7 +27,7 @@
   allVocab.filter(i => /^to /.test(i.t.en || '') && !vset.has(D.bare(i.g))).forEach(i => log('VOCABVERB not in list: L' + i.l + ' ' + i.g));
   (new URLSearchParams(location.search).get('probe') || '').split(',').filter(Boolean).forEach(w => { const r = APP.lookup(w); log('PROBE ' + w + ' => ' + (r ? r.g + ' | ' + r.t.en : 'NONE')); });
   const unknown = {};
-  const NAMES = new Set('a ali amina amsterdam anna antwerpen brussel fatima gent jansen kabul kyiv leila lena nora olena omar peeters samira sara utrecht yusuf mmm nadia ahmed hassan maria eva tom peter jan rotterdam den haag mohammed karim ivan oksana aram nadia lisa mark de vries bakker ahmadi linde aleppo haddad leuven marieke sami eindhoven zwolle lindelaan petrenko herat arnhem rahimi tilburg sanne duo idw naric nt woonstad ind haha limburgs amsterdammer antwerpenaar dari suriname tigrinya haasse hella lucebert'.split(' '));
+  const NAMES = new Set('amir a ali amina amsterdam anna antwerpen brussel fatima gent jansen kabul kyiv leila lena nora olena omar peeters samira sara utrecht yusuf mmm nadia ahmed hassan maria eva tom peter jan rotterdam den haag mohammed karim ivan oksana aram nadia lisa mark de vries bakker ahmadi linde aleppo haddad leuven marieke sami eindhoven zwolle lindelaan petrenko herat arnhem rahimi tilburg sanne duo idw naric nt woonstad ind haha limburgs amsterdammer antwerpenaar dari suriname tigrinya haasse hella lucebert'.split(' '));
   NL.lessons.forEach(l => {
     const s = [];
     l.vocab.forEach(c => c.items.forEach(i => i.ex && s.push(i.ex.nl)));
@@ -35,8 +35,15 @@
     l.grammar.forEach(g => g.examples.forEach(e => s.push(e.nl)));
     s.forEach(x => D.tokens(x).filter(t => t.w).forEach(t => { if (!APP.lookup(t.s) && !NAMES.has(t.s.toLowerCase())) { const k = t.s.toLowerCase(); (unknown[k] = unknown[k] || new Set()).add(l.id); } }));
   });
+  /* the questions of "Begrijpen" and the words of the sound trainer: every word must be tappable too */
+  const extra = [];
+  String(NL.questionText || '').split(String.fromCharCode(10)).forEach(l => { const m = l.match(/^(.*?)\s*\{([^}]*)\}/); if (m) { extra.push(m[1]); m[2].split('|').forEach(o => extra.push(o)); } });
+  (NL.sounds || []).forEach(x => { extra.push(...(x.steps || []), ...(x.words || []), ...(x.pairs || []).flat()); });
+  extra.forEach(x => D.tokens(x).filter(t => t.w).forEach(t => { if (!APP.lookup(t.s) && !NAMES.has(t.s.toLowerCase())) { const k = t.s.toLowerCase(); (unknown[k] = unknown[k] || new Set()).add('Q'); } }));
+  /* every question belongs to an existing text */
+  String(NL.questionText || '').split(String.fromCharCode(10)).forEach(l => { const h = l.match(/^#\s*(\d+)\s*\|\s*(.+)$/); if (h) { const L = NL.lessons.find(x => x.id === +h[1]); if (!L || !L.dialogues.some(d => d.title === h[2].trim())) log('QUESTIONS: no text ' + h[1] + ' | ' + h[2]); } });
   log('UNKNOWN (' + Object.keys(unknown).length + '): ' + Object.entries(unknown).sort().map(([k, v]) => k + '[' + [...v].join(',') + ']').join(' '));
-  const routes = ['#/', '#/lessen', '#/kaarten', '#/oefenen', '#/woordenboek?q=huis', '#/uitleg', '#/instellingen', '#/taal', '#/oefenen/werkwoorden', '#/oefenen/grammatica', '#/oefenen/quiz', '#/oefenen/dehet', '#/oefenen/meervoud', '#/oefenen/dictee', '#/oefenen/getallen', '#/oefenen/klok', '#/oefenen/alfabet', '#/oefenen/zinnen', '#/oefenen/werkwoorden/sessie', '#/oefen/mix', '#/kaarten/sessie'];
+  const routes = ['#/vaardigheden', '#/vaardigheden/l', '#/vaardigheden/w', '#/vaardigheden/b', '#/vaardigheden/s', '#/klanken', '#/klank/ui', '#/klank/g', '#/klank/cl', '#/klank/vf', '#/', '#/lessen', '#/kaarten', '#/oefenen', '#/woordenboek?q=huis', '#/uitleg', '#/instellingen', '#/taal', '#/oefenen/werkwoorden', '#/oefenen/grammatica', '#/oefenen/quiz', '#/oefenen/dehet', '#/oefenen/meervoud', '#/oefenen/dictee', '#/oefenen/getallen', '#/oefenen/klok', '#/oefenen/alfabet', '#/oefenen/zinnen', '#/oefenen/werkwoorden/sessie', '#/oefen/mix', '#/kaarten/sessie'];
   NL.lessons.forEach(l => ['', '/woorden', '/grammatica', '/teksten', '/oefeningen'].forEach(t => routes.push('#/les/' + l.id + t)));
   NL.lessons.forEach(l => routes.push('#/oefen/les/' + l.id));
   for (const r of routes) {

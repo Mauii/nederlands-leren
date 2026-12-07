@@ -27,6 +27,7 @@ version = "nl-" + h.hexdigest()[:12]
 
 SW = """/* Nederlands leren – service worker. Made by tools/build_sw.py: do not edit by hand. */
 const VERSION = %s;
+const ASR = "nl-asr-1";   // speech recognition (vendor/): only when the learner downloads it; kept across versions
 const FILES = %s;
 
 self.addEventListener("install", e => {
@@ -37,7 +38,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith("nl-") && k !== VERSION).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith("nl-") && k !== VERSION && k !== ASR).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -46,6 +47,14 @@ self.addEventListener("fetch", e => {
   if (r.method !== "GET") return;
   const url = new URL(r.url);
   if (url.origin !== self.location.origin) return;
+  /* speech recognition: from the phone once downloaded */
+  if (url.pathname.includes("/vendor/")) {
+    e.respondWith(caches.open(ASR).then(c => c.match(url.href).then(m => m || fetch(url.href).then(res => {
+      if (res.ok && res.status === 200) c.put(url.href, res.clone());
+      return res;
+    }))));
+    return;
+  }
   /* the app itself: always from the phone, so it opens fast and without internet */
   const req = r.mode === "navigate" ? new URL("index.html", self.registration.scope).href : r;
   e.respondWith(caches.open(VERSION).then(c => c.match(req, { ignoreSearch: true })).then(m => m || fetch(r)));

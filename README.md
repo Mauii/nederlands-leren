@@ -10,6 +10,8 @@ Een eenvoudige app om Nederlands te leren, van beginner (A1) tot universitair ni
 - Oefeningen: grammatica, werkwoorden, de/het, meervoud, dictee, getallen, klok, alfabet, zinnen en een mix per les.
 - Uitspraak: elk Nederlands woord en elke zin kan worden beluisterd, ook in de tab Grammatica. De app gebruikt de Nederlandse stem van het toestel: een vrouwen- of mannenstem, met zuidelijke (zachte g) of Hollandse uitspraak.
 - Tikken om te vertalen: tik op een Nederlands woord in een tekst en je ziet de vertaling in je eigen taal.
+- **Vier vaardigheden** – luisteren, spreken, schrijven en begrijpen – met een score en een niveau (A1–C2) per vaardigheid, en **verbeterpunten**: de app ziet welke fouten vaak terugkomen (bijvoorbeeld ui/ou verwarren, of d/t aan het eind) en wijst de juiste oefening aan.
+- **Klankentrainer**: 14 moeilijke Nederlandse klanken (ui, eu, uu, g, w, p/b, …) stap voor stap, zoals bij een logopedist: een tekening van de mond, uitleg in je eigen taal met een ‘brug’ vanuit je moedertaal, het verschil horen, nazeggen met een opname, en zelf zeggen.
 - Rondleiding: na het kiezen van de taal laat de app in 11 korte stappen zien hoe alles werkt. De leerder probeert zelf te luisteren en een woord aan te tikken. De rondleiding is opnieuw te starten via **❓ Uitleg**.
 - Werkt als app op telefoon en computer (PWA), ook zonder internet.
 
@@ -58,7 +60,27 @@ Geen geluid, of een andere stem nodig? Installeer een Nederlandse stem (voor de 
 
 ---
 
-## 2. De lessen
+## 2. Vaardigheden, spreken en de klankentrainer
+
+**Vaardigheden** (via Oefenen of de startpagina):
+- 🎧 **Luisteren**: dictee, woordparen (huis – hoes) en zinnen verstaan.
+- 🗣️ **Spreken**: een zin of woord hardop zeggen.
+- ✍️ **Schrijven**: woorden en zinnen typen. Bij een fout wijst de app letter voor letter aan wat er anders moet.
+- 📖 **Begrijpen**: een tekst uit de les lezen en vragen beantwoorden (`data/questions.js`), en zinnen begrijpen.
+
+De score is het gemiddelde van de laatste 30 antwoorden. Het niveau is het hoogste niveau met minstens 70% goed. Fouten worden per soort geteld en verschijnen als **verbeterpunten**, met een knop naar de juiste oefening.
+
+**Spreken: helemaal privé.** Er gaat nooit geluid naar Google, Apple of een andere server.
+- Zonder extra download: de leerder neemt zichzelf op, luistert, vergelijkt met het voorbeeld en zegt zelf hoe het ging.
+- Met **spraakherkenning op de telefoon** (één keer 46 MB downloaden, daarna ook zonder internet): de app beoordeelt de uitspraak zelf. Per woord zie je groen (goed verstaan), oranje (bijna) of rood (niet verstaan). Bij woordparen hoort de app of je *huis* of *hoes* zei.
+- Techniek: [Vosk](https://alphacephei.com/vosk/) in de browser, met het Nederlandse model `vosk-model-small-nl-0.22` (Apache-2.0). Zie `vendor/vosk/README.md`. De opname blijft in het geheugen van de telefoon en wordt niet bewaard.
+- `data/asr-missing.js` bevat de 26 woorden die het model niet kent. Zinnen met die woorden worden bij Spreken niet gebruikt. Na nieuwe teksten: `python tools/asr_vocab.py`.
+
+**Klankentrainer** (`data/sounds.js`, `js/sounds.js`): per klank een uitleg in 11 talen, een brug vanuit de moedertaal, woordparen, oefenstappen en welke moedertalen de klank extra moeilijk vinden. Bij **Mijn moedertaal** kiest de leerder zijn taal; de klanken die voor die taal het moeilijkst zijn, staan dan bovenaan. De **spiegel** gebruikt de camera aan de voorkant; het beeld blijft op de telefoon.
+
+---
+
+## 3. De lessen
 
 | Niveau | Les | Onderwerp |
 |---|---|---|
@@ -101,7 +123,7 @@ Ontbreekt een vertaling, dan toont de app eerst het Engels en anders het Nederla
 
 ---
 
-## 3. Vertalingen
+## 4. Vertalingen
 
 De vertalingen zijn gecontroleerd door moedertaalsprekers. Zie je toch iets dat beter kan, pas het dan aan in de bestanden hieronder.
 - **Arabisch** is standaard-Arabisch; **Armeens** is standaard-Oost-Armeens.
@@ -114,7 +136,7 @@ Waar staan de teksten?
 
 ---
 
-## 4. Een les of woord aanpassen
+## 5. Een les of woord aanpassen
 
 Open een lesbestand in een teksteditor (bijvoorbeeld Kladblok of VS Code). Bewaar het altijd als **UTF-8**.
 
@@ -140,7 +162,7 @@ Ik ___ elke dag naar school. [gaan] > ga {ga|gaat|gaan}
 
 ---
 
-## 5. Een taal toevoegen
+## 6. Een taal toevoegen
 
 Bijvoorbeeld Pools, Spaans of Frans:
 1. `js/core.js`: voeg de taalcode toe aan de lijst `TR` (bijvoorbeeld `"fr"`). De volgorde van deze lijst is de volgorde van de kolommen in de lesbestanden.
@@ -149,7 +171,7 @@ Bijvoorbeeld Pools, Spaans of Frans:
 
 ---
 
-## 6. Testen (voor wie de app aanpast)
+## 7. Testen (voor wie de app aanpast)
 
 Er is een automatische test die de app opent in een onzichtbare Microsoft Edge (of Chrome). Daarvoor is **Python 3** nodig.
 

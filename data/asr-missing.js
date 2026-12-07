@@ -1,0 +1,2 @@
+/* Words the speech recognition does not know (made by tools/asr_vocab.py): speaking exercises skip sentences with them. */
+NL.asrMissing = "dari haasse idw jongerentaal kernzin kyiv leenwoorden lievelingskleur lievelingsvak lindelaan naric olena peen petrenko pistolet rahimi schakeljaar schrijfcursus schrijftaal standaardtaal sympathiekst taalbewijs taalcentrum teamoverleg tigrinya voorbeeldzin";
