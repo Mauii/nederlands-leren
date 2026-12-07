@@ -1,5 +1,5 @@
 /* Nederlands leren – service worker. Made by tools/build_sw.py: do not edit by hand. */
-const VERSION = "nl-9b4435e18257";
+const VERSION = "nl-9d42a7156635";
 const ASR = "nl-asr-1";   // speech recognition (vendor/): only when the learner downloads it; kept across versions
 const FILES = [
   "index.html",

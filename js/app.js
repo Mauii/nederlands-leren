@@ -1280,7 +1280,7 @@
   const EXT = {};
   const API = { route, go, render, $app, T, Th, esc, S, P: () => P, save, toast, today, speak, speakAll, sayBtn, slowBtn, spellBtn, LISTEN, SLOW,
     nlHtml, nlw, trHtml, trText, trl, ui, dirOf, LANG, lessons, lessonById, lname, lnum, curLesson, upTo, vocabFor, shuffle, pick,
-    runQuestions, results, LEVELS, logAct, markStudied, nlInput, kbBtn, lookup, EXT };
+    runQuestions, results, LEVELS, logAct, markStudied, nlInput, kbBtn, lookup, EXT, EMBED };
   (window.NLPlugins || []).forEach(f => { try { f(API); } catch (e) { console.error(e); } });
 
   /* =====================================================================

@@ -131,7 +131,7 @@
 
   /* ---------- the download of the speech recognition (on the phone itself) ---------- */
   EXT.asrCard = function () {
-    if (!SP || !SP.available()) return "";
+    if (!SP || !SP.available() || A.EMBED) return "";   // (the preview copy has no speech recognition files)
     if (SP.asrInstalled()) return `<p class="small muted asrline">✅ ${Th("asr.on")} · <button type="button" class="linkbtn" id="asrRemove">${Th("asr.remove")}</button></p>`;
     return `<div class="card asr" id="asrCard"><h2 style="margin:0 0 6px">🎙️ ${Th("asr.title")}</h2><p class="small" style="margin:0 0 6px">${Th("asr.d")}</p><p class="small muted" style="margin:0 0 10px">🔒 ${Th("asr.private")}</p>
       <button type="button" class="btn primary" id="asrBtn">⬇️ ${Th("asr.btn")}</button><div class="progress" id="asrBar" hidden style="margin-top:10px"><span></span></div><p class="small" id="asrMsg" style="margin:6px 0 0"></p></div>`;

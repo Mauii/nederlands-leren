@@ -20,6 +20,16 @@
   S.asrReady = () => !!model;
   S._model = () => model;   // for tools/asr_vocab.py
 
+  /** a file of the speech recognition, kept in its own cache (also when the service worker does not handle this page yet) */
+  async function cached(url) {
+    const abs = new URL(url, location.href).href;
+    if (!window.caches) return fetch(abs);
+    const c = await caches.open("nl-asr-1"), hit = await c.match(abs);
+    if (hit) return hit;
+    const r = await fetch(abs);
+    if (r.ok && r.status === 200) c.put(abs, r.clone()).catch(() => { });
+    return r;
+  }
   function loadScript(src) {
     return new Promise((res, rej) => {
       if (window.Vosk) return res();
@@ -28,7 +38,7 @@
   }
   /** the model file, read through the service worker (so it is kept on the phone), with progress 0…1 */
   async function fetchModel(onProgress) {
-    const r = await fetch(MODEL); if (!r.ok) throw new Error("model " + r.status);
+    const r = await cached(MODEL); if (!r.ok) throw new Error("model " + r.status);
     const total = +r.headers.get("content-length") || 40.5e6;
     if (!r.body || !r.body.getReader) { const b = await r.blob(); onProgress && onProgress(1); return b; }
     const rd = r.body.getReader(), parts = []; let got = 0;
@@ -40,6 +50,7 @@
     if (model) return Promise.resolve(model);
     if (loading) return loading;
     loading = (async () => {
+      try { await (await cached(LIB)).blob(); } catch (e) { }
       await loadScript(LIB);
       const blob = await fetchModel(onProgress), url = URL.createObjectURL(blob);
       try { model = await window.Vosk.createModel(url, -2); }
