@@ -14,7 +14,7 @@
   const mem = {};
   const get = k => { try { const v = localStorage.getItem(k); return v != null ? v : (mem[k] || null); } catch (e) { return mem[k] || null; } };
   const put = (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) { } };
-  const DEFAULT_SETTINGS = { ui: null, tr: "auto", currentLesson: 0, direction: "both", newPerDay: 15, accentStrict: false, autoSpeak: true, theme: "auto", cardMode: "flip", rate: 0.9, voice: "", accent: "zuid", gender: "f" };
+  const DEFAULT_SETTINGS = { ui: null, tr: "auto", currentLesson: 0, direction: "both", newPerDay: 15, accentStrict: false, autoSpeak: true, theme: "auto", cardMode: "flip", rate: 0.9, voice: "", accent: "zuid" };
   function normalize(p) {
     p = p && typeof p === "object" && !Array.isArray(p) ? p : {};
     p.cards = p.cards && typeof p.cards === "object" ? p.cards : {};
@@ -110,7 +110,7 @@
   /* =====================================================================
    * Speech: the Dutch voice of the phone or computer (text-to-speech). Nothing is recorded or sent anywhere.
    * Settings: accent "zuid" (Flemish voices: soft g, closer to Limburg) or "noord" (Holland),
-   * gender "f" or "m", and optionally one particular voice ("voice").
+   * and optionally one particular voice ("voice").
    * ===================================================================== */
   let voices = [], allVoices = 0, voiceWarned = false, voiceDlgShown = false, ttsBroken = false, speakTimer = null;
   const hasTTS = "speechSynthesis" in window, bootT = Date.now();
@@ -123,18 +123,13 @@
   }
   if (hasTTS) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); fillVoice(); if (NATIVE && (location.hash || "").startsWith("#/stem")) render(); if (NATIVE) nativeCheck(); }; }
   if (NATIVE) setTimeout(() => nativeCheck(), 1500);
-  /* a browser does not say whether a voice is a man or a woman: the known Dutch voices of iPhone, Mac, Windows, Chrome */
-  const FEMALE = /claire|ellen|colette|fenna|dena|hanna|lotte|google nederlands|female|vrouw|\+f\d/i;
-  const MALE = /xander|frank|maarten|arnaud|\bmale\b|\bman\b|\+m\d/i;
-  const genderOf = v => !v ? "" : FEMALE.test(v.name) ? "f" : MALE.test(v.name) ? "m" : "";
-  const wantGender = () => S().gender === "m" ? "m" : "f";
   const southern = v => /be/i.test(v.lang);
   const namedVoice = () => voices.find(v => v.name === S().voice) || null;
   function pickVoice() {
     if (!voices.length) loadVoices();
     const s = S(), named = namedVoice(); if (named) return named;
-    const g = wantGender(), south = s.accent !== "noord";
-    const score = v => (genderOf(v) === g ? 0 : genderOf(v) ? 4 : 1.5) + (southern(v) === south ? 0 : 2) + (/natural|online|neural|premium|enhanced/i.test(v.name) ? 0 : 0.5);
+    const south = s.accent !== "noord";
+    const score = v => (southern(v) === south ? 0 : 2) + (/natural|online|neural|premium|enhanced/i.test(v.name) ? 0 : 0.5);
     return voices.slice().sort((a, b) => score(a) - score(b))[0] || null;
   }
   /* words that voices often say wrong, and things that should not be read aloud */
@@ -148,11 +143,9 @@
     return t && !/[.!?…:]$/.test(t) ? t + "." : t;
   }
   function utter(text, rate) {
-    const u = new SpeechSynthesisUtterance(text), v = pickVoice(), want = wantGender(), got = genderOf(v);
+    const u = new SpeechSynthesisUtterance(text), v = pickVoice();
     u.lang = v ? v.lang : (S().accent === "noord" ? "nl-NL" : "nl-BE"); if (v) u.voice = v;
     u.rate = rate || S().rate || 0.9;
-    /* no voice of the chosen kind on this phone: a lower (man) or higher (woman) version of the voice there is */
-    u.pitch = namedVoice() || got === want ? 1 : want === "m" ? 0.75 : got === "m" ? 1.3 : 1;
     /* the phone says it cannot speak Dutch (no voice data): from now on the app asks to install a Dutch voice */
     u.onerror = e => { if (/language-unavailable|voice-unavailable|synthesis-unavailable/.test((e && e.error) || "") && !ttsBroken) { ttsBroken = true; fillVoice(); voiceProblem(); } };
     return u;
@@ -266,14 +259,12 @@
     /* check again: forget the old answer, so that the app asks again after the restart */
     else { if (hasTTS) speechSynthesis.cancel(); delete S().voiceTest; save(); ttsBroken = false; location.reload(); }
   });
-  /** what the settings page says about the voice: missing voice, no man/woman voice, no southern voice */
+  /** what the settings page says about the voice: missing voice, no southern voice */
   function voiceNotes() {
     if (!hasTTS) return [T("toast.nospeech")];
     const v = pickVoice(); if (!v) return [T("set.novoice")];
     if (namedVoice()) return [];
-    const out = [], g = genderOf(v), want = wantGender();
-    if (want === "m" && g !== "m") out.push(T("voice.nomale"));
-    if (want === "f" && g === "m") out.push(T("voice.nofemale"));
+    const out = [];
     if (S().accent !== "noord" && !southern(v)) out.push(T("voice.nosouth"));
     return out;
   }
@@ -288,17 +279,16 @@
     const src = S().voiceSrc || "auto";
     return src === "app" || (src === "auto" && deviceVoiceBad());
   }
-  const appvName = () => ({ f: "Nathalie", m: "RDH" })[wantGender()];
+  const appvName = () => "Nathalie";
   const cellular = () => { const c = navigator.connection; return !!(c && (c.saveData || c.type === "cellular")); };
   /** load the app's voice (from the phone when it was downloaded before), then say what was waiting */
   function appvLoad(asked) {
     if (!APPV || appvState === "loading") return;
-    if (APPV.isLoaded() && APPV.current() === APPV.voiceName(wantGender())) { appvState = "ready"; return appvFlush(); }
+    if (APPV.isLoaded()) { appvState = "ready"; return appvFlush(); }
     if (!APPV.loaded() && cellular() && !asked) { if (!appvAsked) appvAsk(); return; }   // mobile data: ask first
     appvState = "loading"; appvProgress = 0; appvBar();
-    APPV.load(wantGender(), p => { appvProgress = p; appvBar(); }).then(() => {
+    APPV.load(p => { appvProgress = p; appvBar(); }).then(() => {
       appvState = "ready"; appvBar();
-      if (APPV.current() !== APPV.voiceName(wantGender())) return appvLoad(true);   // the other voice (man/woman) was chosen meanwhile
       fillVoice(); appvFlush();
       if ((location.hash || "").startsWith("#/stem")) render();
     }, () => { appvState = "error"; appvBar(); toast(T("tts.error")); });
@@ -327,7 +317,7 @@
   const fixText = t => FIXES.reduce((x, [re, to]) => x.replace(re, (m, pre) => pre + to), t);
   function appSpeak(list, rate, cb) {
     const job = [list.map(fixText), rate || S().rate || 0.9, cb || {}];
-    if (APPV.isLoaded() && APPV.current() === APPV.voiceName(wantGender())) { appvPending = null; return APPV.speak(...job); }
+    if (APPV.isLoaded()) { appvPending = null; return APPV.speak(...job); }
     appvPending = job; appvLoad();
   }
   if (APPV) {
@@ -1293,10 +1283,7 @@
       <div class="card"><h2>🔊 ${Th("set.sound")}</h2>
         <label class="check"><input type="checkbox" id="spk"> ${Th("set.autospeak")}</label>
         ${APPV ? `<label class="field"><span>${Th("set.vsrc")}</span><select id="vsrc"><option value="auto">${Th("vsrc.auto")}</option><option value="app">${Th("vsrc.app")}</option><option value="device">${Th("vsrc.device")}</option></select></label>` : ""}
-        <div class="grid two">
-          <label class="field"><span>${Th("set.accent")}</span><select id="accent"><option value="zuid">${Th("accent.south")}</option><option value="noord">${Th("accent.north")}</option></select></label>
-          <label class="field"><span>${Th("set.gender")}</span><select id="gender"><option value="f">${Th("gender.f")}</option><option value="m">${Th("gender.m")}</option></select></label>
-        </div>
+        <label class="field"><span>${Th("set.accent")}</span><select id="accent"><option value="zuid">${Th("accent.south")}</option><option value="noord">${Th("accent.north")}</option></select></label>
         ${voices.length > 1 ? `<details class="field"><summary class="small">${Th("set.voice.pick")}</summary><select id="voice" style="margin-top:6px"><option value="">${Th("set.voice.auto")}</option>${voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select></details>` : ""}
         <label class="field"><span>${Th("set.rate")}</span><select id="rate"><option value="0.7">${Th("rate.slow")}</option><option value="0.9">${Th("rate.mid")}</option><option value="1">${Th("rate.normal")}</option></select></label>
         <div class="row"><button type="button" class="btn sm" data-vtest>🔊 ${Th("set.test")}</button><a class="btn sm" href="#/stem">🛠️ ${Th("voice.settings")}</a></div>
@@ -1315,18 +1302,18 @@
       </div>`;
     const $ = id => document.getElementById(id);
     $("tr").value = LANG(s.tr) && s.tr !== "nl" ? s.tr : "auto"; $("dir").value = s.direction; $("mode").value = s.cardMode; $("acc").checked = s.accentStrict;
-    $("spk").checked = s.autoSpeak; $("rate").value = String(s.rate); $("theme").value = s.theme; $("accent").value = s.accent === "noord" ? "noord" : "zuid"; $("gender").value = s.gender === "m" ? "m" : "f";
+    $("spk").checked = s.autoSpeak; $("rate").value = String(s.rate); $("theme").value = s.theme; $("accent").value = s.accent === "noord" ? "noord" : "zuid";
     if ($("voice")) $("voice").value = voices.some(v => v.name === s.voice) ? s.voice : "";
     if ($("vsrc")) $("vsrc").value = s.voiceSrc || "auto";
     const upd = () => {
-      const kind = s.gender + s.accent;
+      const acc0 = s.accent;
       s.tr = $("tr").value; s.newPerDay = Math.max(0, Math.min(200, +$("npd").value || 0)); s.direction = $("dir").value; s.cardMode = $("mode").value;
-      s.accentStrict = $("acc").checked; s.autoSpeak = $("spk").checked; s.rate = +$("rate").value; s.theme = $("theme").value; s.accent = $("accent").value; s.gender = $("gender").value; s.voice = $("voice") ? $("voice").value : ""; if ($("vsrc")) s.voiceSrc = $("vsrc").value;
-      /* woman/man or the accent changed: a voice picked by name before no longer applies */
-      if (s.gender + s.accent !== kind) { s.voice = ""; if (useAppVoice()) appvLoad(true); }
+      s.accentStrict = $("acc").checked; s.autoSpeak = $("spk").checked; s.rate = +$("rate").value; s.theme = $("theme").value; s.accent = $("accent").value; s.voice = $("voice") ? $("voice").value : ""; if ($("vsrc")) s.voiceSrc = $("vsrc").value;
+      /* the accent changed: a voice picked by name before no longer applies */
+      if (s.accent !== acc0) s.voice = "";
       save(); applyTheme(); toast(T("toast.saved")); render();
     };
-    ["tr", "npd", "dir", "mode", "acc", "spk", "rate", "theme", "accent", "gender", "voice", "vsrc"].forEach(id => { if ($(id)) $(id).onchange = upd; });
+    ["tr", "npd", "dir", "mode", "acc", "spk", "rate", "theme", "accent", "voice", "vsrc"].forEach(id => { if ($(id)) $(id).onchange = upd; });
     $("exp").onclick = () => {
       $("io").value = btoa(unescape(encodeURIComponent(JSON.stringify(P)))); $("io").select();
       try { navigator.clipboard.writeText($("io").value).then(() => toast(T("toast.copied")), () => toast(T("toast.copyself"))); } catch (e) { toast(T("toast.copyself")); }

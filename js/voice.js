@@ -6,7 +6,7 @@
  *
  * NLVoice.supported()            can this browser run it?
  * NLVoice.isLoaded() / loaded()  loaded now / loaded before on this phone
- * NLVoice.load(gender, onProgress) → Promise    gender "f" (Nathalie) or "m" (RDH)
+ * NLVoice.load(onProgress) → Promise    the voice: Nathalie (Flemish)
  * NLVoice.speak(texts, rate, {onstart, onend, onerror})
  * NLVoice.stop()
  * NLVoice.SIZE_MB                about how much is downloaded once
@@ -14,20 +14,16 @@
 (function () {
   "use strict";
   const BASE = "vendor/piper/", CACHE = "nl-tts-1", FLAG = "nederlandsleren.tts";
-  const VOICES = { f: "nl_BE-nathalie-medium", m: "nl_BE-rdh-medium" };
-  /* Nathalie speaks low for a woman (about 150 Hz; women about 180–220 Hz): on a phone she can sound like a man.
-     Her voice is made a bit higher (3 half tones): the audio is made a bit slower and played that much faster. */
-  const PITCH = { "nl_BE-nathalie-medium": 1.19 };
+  const VOICE = "nl_BE-nathalie-medium";
   /* the real sizes of the large files (from tools/build_tts.py), for the progress bar */
-  const SIZES = { "ort-wasm-simd.wasm": 10595041, "piper_phonemize.data": 885735, "nl_BE-nathalie-medium.onnx": 63221984, "nl_BE-rdh-medium.onnx": 63221984 };
+  const SIZES = { "ort-wasm-simd.wasm": 10595041, "piper_phonemize.data": 885735, "nl_BE-nathalie-medium.onnx": 63221984 };
   const V = window.NLVoice = { SIZE_MB: 76 };
-  let ort = null, session = null, config = null, current = "", loading = null, loadingName = "", pitch = 1;
+  let ort = null, session = null, config = null, current = "", loading = null;
   let wasmBin = null, dataBin = null, ctx = null, source = null, token = 0;
 
   V.supported = () => typeof WebAssembly === "object" && !!(window.AudioContext || window.webkitAudioContext) && typeof BigInt64Array === "function";
   V.isLoaded = () => !!session;
   V.loaded = () => { try { return localStorage.getItem(FLAG) === "1"; } catch (e) { return false; } };
-  V.voiceName = g => VOICES[g === "m" ? "m" : "f"];
   V.current = () => current;
 
   /** a file of the voice, from the phone's cache, or downloaded once (with progress 0…1) */
@@ -59,15 +55,10 @@
     });
   }
 
-  /* one voice at a time: another voice asked for while one is loading is loaded after it, so the last choice wins */
-  V.load = function (gender, onProgress) {
-    const name = V.voiceName(gender);
-    if (session && current === name && !loading) return Promise.resolve();
-    if (loading && loadingName === name) return loading;
-    const p = (loading || Promise.resolve()).catch(() => { }).then(() => session && current === name ? undefined : loadVoice(name, onProgress));
-    loadingName = name; loading = p;
-    p.catch(() => { }).then(() => { if (loading === p) loading = null; });
-    return p;
+  V.load = function (onProgress) {
+    if (session) return Promise.resolve();
+    if (!loading) { loading = loadVoice(VOICE, onProgress); loading.catch(() => { }).then(() => { loading = null; }); }
+    return loading;
   };
   function loadVoice(name, onProgress) {
     return (async () => {
@@ -86,7 +77,9 @@
       ort.env.wasm.numThreads = 1;   // no cross-origin isolation on GitHub Pages
       ort.env.wasm.wasmPaths = { "ort-wasm-simd.wasm": URL.createObjectURL(new Blob([ortWasm], { type: "application/wasm" })) };
       session = await ort.InferenceSession.create(model, { executionProviders: ["wasm"] });
-      current = name; pitch = PITCH[name] || 1;
+      current = name;
+      /* a voice of an earlier version (a man's voice) that is still on the phone: remove it */
+      if (window.caches) caches.open(CACHE).then(c => c.keys().then(ks => ks.forEach(r => { if (/\/voices\//.test(r.url) && !r.url.includes("/" + name + ".")) c.delete(r); }))).catch(() => { });
       try { localStorage.setItem(FLAG, "1"); } catch (e) { }
       if (onProgress) onProgress(1);
     })();
@@ -115,7 +108,7 @@
     const feeds = {
       input: new ort.Tensor("int64", BigInt64Array.from(ids, BigInt), [1, ids.length]),
       input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(ids.length)]), [1]),
-      scales: new ort.Tensor("float32", Float32Array.from([inf.noise_scale ?? 0.667, (inf.length_scale ?? 1) * pitch / (rate || 1), inf.noise_w ?? 0.8]), [3])
+      scales: new ort.Tensor("float32", Float32Array.from([inf.noise_scale ?? 0.667, (inf.length_scale ?? 1) / (rate || 1), inf.noise_w ?? 0.8]), [3])
     };
     const res = await session.run(feeds);
     return res.output.data;
@@ -135,7 +128,7 @@
   function play(pcm, my) {
     return new Promise(resolve => {
       if (my !== token) return resolve();
-      const c = audio(), buf = c.createBuffer(1, pcm.length, Math.round(config.audio.sample_rate * pitch));
+      const c = audio(), buf = c.createBuffer(1, pcm.length, config.audio.sample_rate);
       buf.copyToChannel(pcm instanceof Float32Array ? pcm : Float32Array.from(pcm), 0);
       const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination);
       s.onended = () => { if (source === s) source = null; resolve(); };

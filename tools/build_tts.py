@@ -2,7 +2,7 @@
 
     python tools/build_tts.py
 
-- the voices: Piper nl_BE nathalie (woman) and rdh (man), medium quality, CC0 (rhasspy/piper-voices on Hugging Face)
+- the voice: Piper nl_BE nathalie (Flemish), medium quality, CC0 (rhasspy/piper-voices on Hugging Face)
 - onnxruntime-web 1.18.0 (MIT): runs the voice; only the wasm build without threads (GitHub Pages has no cross-origin isolation)
 - @diffusionstudio/piper-wasm 1.0.0 (MIT wrapper around espeak-ng, GPL-3.0): turns text into sounds.
   Its data file holds espeak-ng for every language (18 MB); this script keeps only Dutch and the shared files.
@@ -12,7 +12,7 @@ import io, json, re, sys, tarfile, hashlib, pathlib, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "vendor" / "piper"
 CACHE = ROOT / "tools" / ".cache"
-VOICES = {"nl_BE-nathalie-medium": "nl/nl_BE/nathalie/medium", "nl_BE-rdh-medium": "nl/nl_BE/rdh/medium"}
+VOICES = {"nl_BE-nathalie-medium": "nl/nl_BE/nathalie/medium"}
 HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 NPM = {"piper-wasm": "https://registry.npmjs.org/@diffusionstudio/piper-wasm/-/piper-wasm-1.0.0.tgz",
        "ort": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.18.0.tgz"}

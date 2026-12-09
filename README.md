@@ -8,7 +8,7 @@ Een eenvoudige app om Nederlands te leren, van beginner (A1) tot universitair ni
 - 29 lessen (0–28), ongeveer 790 woorden met een voorbeeldzin, 84 grammaticaonderwerpen en bijna 200 werkwoorden met vervoegingstabellen.
 - Woordkaarten met herhaling op het juiste moment en een voorbeeldzin bij elk woord.
 - Oefeningen: grammatica, werkwoorden, de/het, meervoud, dictee, getallen, klok, alfabet, zinnen en een mix per les.
-- Uitspraak: elk Nederlands woord en elke zin kan worden beluisterd, ook in de tab Grammatica. De app gebruikt de Nederlandse stem van het toestel: een vrouwen- of mannenstem, met zuidelijke (zachte g) of Hollandse uitspraak.
+- Uitspraak: elk Nederlands woord en elke zin kan worden beluisterd, ook in de tab Grammatica. De app gebruikt de Nederlandse stem van het toestel, met zuidelijke (zachte g) of Hollandse uitspraak; werkt die niet, dan haar eigen Vlaamse stem.
 - Tikken om te vertalen: tik op een Nederlands woord in een tekst en je ziet de vertaling in je eigen taal.
 - **Toetsen per niveau**: na A1, A2, B1, B2, C1 en C2 is er een toets. Met 70% gaat het volgende niveau open en krijgt de leerder een certificaat.
 - **Vier vaardigheden** – luisteren, spreken, schrijven en begrijpen – met een score en een niveau (A1–C2) per vaardigheid, en **verbeterpunten**: de app ziet welke fouten vaak terugkomen (bijvoorbeeld ui/ou verwarren, of d/t aan het eind) en wijst de juiste oefening aan.
@@ -47,10 +47,9 @@ De app kan ook op een andere plek staan (Netlify, Cloudflare Pages of de server 
 
 ### Uitspraak (luisteren)
 De app gebruikt de **Nederlandse stem van het toestel** (tekst-naar-spraak). Er wordt niets opgenomen of naar een server gestuurd.
-- Bij **Instellingen → Geluid** kies je **Vrouw** of **Man**, en de **uitspraak**:
+- Bij **Instellingen → Geluid** kies je de **uitspraak**:
   - **Zuidelijk**: zachte g, zoals in Limburg en Vlaanderen. Dit is de standaard; de app gebruikt dan een Vlaamse stem.
   - **Hollands**: harde g.
-- Een computerstem zegt niet of hij een man of een vrouw is. De app herkent de bekende Nederlandse stemmen van iPhone, Mac, Windows en Chrome. Ontbreekt de gekozen soort stem, dan maakt de app de stem lager of hoger en legt uit hoe je een echte stem toevoegt.
 - Bij luisteroefeningen spreekt de stem iets langzamer. Met **🐢** hoor je het extra langzaam. Na het antwoord kun je een woord met **🔤** laten spellen.
 - Afkortingen die stemmen vaak verkeerd zeggen (IND, DUO, cv, tv, azc, 112 …) staan in een lijstje in `js/app.js` (`LEX`). Klinkt een woord vreemd, dan kun je het daar toevoegen.
 
@@ -59,7 +58,7 @@ De app gebruikt de **Nederlandse stem van het toestel** (tekst-naar-spraak). Er 
 - Is er wel een Nederlandse stem, of laat de browser zijn stemmen niet zien? Dan vraagt de startpagina één keer: "Tik op ▶ en luister. Hoor je goed Nederlands?" Bij **Nee** gaat de app naar de stappen om een stem te installeren. Een nieuwe stem of een ander toestel geeft opnieuw de vraag.
 - De pagina **Stem installeren** (`#/stem`, ook via Instellingen → Geluid → Stem controleren en via Uitleg) toont de stappen voor het eigen toestel: Android (met een knop naar "Speech Services by Google" in de Play Store), iPhone/iPad, Windows (met een knop naar de spraakinstellingen) en Mac. Daarna: **Opnieuw controleren**.
 
-**Eigen stem van de app.** Heeft het toestel geen werkende Nederlandse stem (bijvoorbeeld Samsung TTS als standaard, of de leerder tikte bij de controle op **Nee**)? Dan gebruikt de app vanzelf haar eigen Vlaamse stem: **Nathalie** (vrouw) of **RDH** (man). Er hoeft niets ingesteld te worden.
+**Eigen stem van de app.** Heeft het toestel geen werkende Nederlandse stem (bijvoorbeeld Samsung TTS als standaard, of de leerder tikte bij de controle op **Nee**)? Dan gebruikt de app vanzelf haar eigen Vlaamse stem (**Nathalie**). Er hoeft niets ingesteld te worden.
 - De stem wordt één keer gedownload (ongeveer 76 MB, met een balkje onderaan) en blijft daarna op het toestel, ook zonder internet. Met mobiele data vraagt de app eerst of het mag.
 - De stem draait op het toestel zelf: er gaat geen tekst of geluid naar een server. De bestanden staan in `vendor/piper/` (zie de README daar voor de licenties) en worden gemaakt met `python tools/build_tts.py`.
 - Bij **Instellingen → Geluid → Welke stem** kies je **Automatisch** (standaard), **Stem van de app** of **Stem van het toestel**.
