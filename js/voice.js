@@ -26,25 +26,33 @@
   V.loaded = () => { try { return localStorage.getItem(FLAG) === "1"; } catch (e) { return false; } };
   V.current = () => current;
 
+  /* no data for this long while the app is on screen: the download stopped (weak wifi). Then the app says so. */
+  const STALL_MS = 30000;
   /** a file of the voice, from the phone's cache, or downloaded once (with progress 0…1) */
   async function file(url, onProgress, weight) {
     const abs = new URL(url, location.href).href;
     let r = null, c = null;
     if (window.caches) { try { c = await caches.open(CACHE); r = await c.match(abs); } catch (e) { c = null; } }
     const fresh = !r;
-    if (fresh) {
-      r = await fetch(abs);
-      if (!r.ok) throw new Error(url + " " + r.status);
-    }
+    const ctl = fresh && window.AbortController ? new AbortController() : null;
+    let timer = 0;
+    const watch = () => { clearTimeout(timer); if (ctl) timer = setTimeout(() => document.hidden ? watch() : ctl.abort(), STALL_MS); };
     let out;
-    if (!onProgress || !r.body || !r.body.getReader) out = new Uint8Array(await r.arrayBuffer());
-    else {
-      /* the website sends the files compressed: its "content-length" is smaller than what arrives, so use the real size */
-      const total = SIZES[url.split("/").pop()] || +r.headers.get("content-length") || 0, rd = r.body.getReader(), parts = []; let got = 0;
-      for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; if (total) onProgress(Math.min(1, got / total), weight); }
-      out = new Uint8Array(got); let o = 0; parts.forEach(p => { out.set(p, o); o += p.length; });
-      onProgress(1, weight);
-    }
+    try {
+      if (fresh) {
+        watch();
+        r = await fetch(abs, ctl ? { signal: ctl.signal } : {});
+        if (!r.ok) throw new Error(url + " " + r.status);
+      }
+      if (!onProgress || !r.body || !r.body.getReader) out = new Uint8Array(await r.arrayBuffer());
+      else {
+        /* the website sends the files compressed: its "content-length" is smaller than what arrives, so use the real size */
+        const total = SIZES[url.split("/").pop()] || +r.headers.get("content-length") || 0, rd = r.body.getReader(), parts = []; let got = 0;
+        for (;;) { const { done, value } = await rd.read(); if (done) break; watch(); parts.push(value); got += value.length; if (total) onProgress(Math.min(1, got / total), weight); }
+        out = new Uint8Array(got); let o = 0; parts.forEach(p => { out.set(p, o); o += p.length; });
+        onProgress(1, weight);
+      }
+    } finally { clearTimeout(timer); }
     /* keep it on the phone (after downloading: storing first would stop the progress bar until all is downloaded) */
     if (fresh && c && r.status === 200) c.put(abs, new Response(out, { headers: { "Content-Type": r.headers.get("content-type") || "application/octet-stream" } })).catch(() => { });
     return out;

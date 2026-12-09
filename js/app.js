@@ -291,14 +291,21 @@
       appvState = "ready"; appvBar();
       fillVoice(); appvFlush();
       if ((location.hash || "").startsWith("#/stem")) render();
-    }, () => { appvState = "error"; appvBar(); toast(T("tts.error")); });
+    }, () => { appvState = "error"; appvBar(); });
   }
   function appvFlush() { if (appvPending) { const [l, r, cb] = appvPending; appvPending = null; APPV.speak(l, r, cb); } }
   /** a small bar at the bottom while the voice loads */
   function appvBar() {
     let el = document.getElementById("ttsBar");
-    if (appvState !== "loading") { if (el) el.remove(); return; }
+    if (appvState !== "loading" && appvState !== "error") { if (el) el.remove(); return; }
     if (!el) { el = document.createElement("div"); el.id = "ttsBar"; el.className = "ttsbar"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    /* the download stopped (no internet, weak wifi): say so, with a button to try again */
+    if (appvState === "error") {
+      el.innerHTML = `<span>⚠️ ${Th("tts.error")}</span><div class="row"><button type="button" class="btn sm primary" data-appvretry>🔄 ${Th("tts.load")}</button><button type="button" class="btn sm" data-appvclose>✕</button></div>`;
+      el.querySelector("[data-appvretry]").onclick = () => appvLoad(true);
+      el.querySelector("[data-appvclose]").onclick = () => el.remove();
+      return;
+    }
     const pc = Math.round(appvProgress * 100);
     el.innerHTML = `<span>🔊 ${Th("tts.loading", { p: pc })}</span><span class="progress"><span style="width:${pc}%"></span></span>`;
   }
@@ -323,6 +330,8 @@
   if (APPV) {
     /* phones allow sound only after a tap */
     ["pointerdown", "keydown"].forEach(t => document.addEventListener(t, () => APPV.unlock(), { passive: true }));
+    /* internet back after the download stopped: try again by itself */
+    window.addEventListener("online", () => { if (appvState === "error") appvLoad(true); });
     /* needed on this phone? load it already (from the phone, or on wifi from the internet) */
     setTimeout(() => { if (S().ui && useAppVoice()) appvLoad(); }, 2600);
   }
