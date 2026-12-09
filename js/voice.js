@@ -15,8 +15,11 @@
   "use strict";
   const BASE = "vendor/piper/", CACHE = "nl-tts-1", FLAG = "nederlandsleren.tts";
   const VOICES = { f: "nl_BE-nathalie-medium", m: "nl_BE-rdh-medium" };
+  /* Nathalie speaks low for a woman (about 150 Hz; women about 180–220 Hz): on a phone she can sound like a man.
+     Her voice is made a bit higher (3 half tones): the audio is made a bit slower and played that much faster. */
+  const PITCH = { "nl_BE-nathalie-medium": 1.19 };
   const V = window.NLVoice = { SIZE_MB: 76 };
-  let ort = null, session = null, config = null, current = "", loading = null, loadingName = "";
+  let ort = null, session = null, config = null, current = "", loading = null, loadingName = "", pitch = 1;
   let wasmBin = null, dataBin = null, ctx = null, source = null, token = 0;
 
   V.supported = () => typeof WebAssembly === "object" && !!(window.AudioContext || window.webkitAudioContext) && typeof BigInt64Array === "function";
@@ -48,12 +51,18 @@
     });
   }
 
+  /* one voice at a time: another voice asked for while one is loading is loaded after it, so the last choice wins */
   V.load = function (gender, onProgress) {
     const name = V.voiceName(gender);
-    if (session && current === name) return Promise.resolve();
+    if (session && current === name && !loading) return Promise.resolve();
     if (loading && loadingName === name) return loading;
-    loadingName = name;
-    loading = (async () => {
+    const p = (loading || Promise.resolve()).catch(() => { }).then(() => session && current === name ? undefined : loadVoice(name, onProgress));
+    loadingName = name; loading = p;
+    p.catch(() => { }).then(() => { if (loading === p) loading = null; });
+    return p;
+  };
+  function loadVoice(name, onProgress) {
+    return (async () => {
       /* progress over all files together: the voice is by far the largest */
       const share = { voice: 0.83, ort: 0.14, data: 0.03 }, done = { voice: 0, ort: 0, data: 0 };
       const prog = (p, w) => { done[w] = p; if (onProgress) onProgress(Math.min(0.99, done.voice * share.voice + done.ort * share.ort + done.data * share.data)); };
@@ -68,13 +77,11 @@
       ort.env.wasm.numThreads = 1;   // no cross-origin isolation on GitHub Pages
       ort.env.wasm.wasmPaths = { "ort-wasm-simd.wasm": URL.createObjectURL(new Blob([ortWasm], { type: "application/wasm" })) };
       session = await ort.InferenceSession.create(model, { executionProviders: ["wasm"] });
-      current = name;
+      current = name; pitch = PITCH[name] || 1;
       try { localStorage.setItem(FLAG, "1"); } catch (e) { }
       if (onProgress) onProgress(1);
     })();
-    loading.catch(() => { }).then(() => { loading = null; });
-    return loading;
-  };
+  }
 
   /* ---------- text → sound numbers (espeak-ng) ---------- */
   function phonemeIds(text) {
@@ -99,7 +106,7 @@
     const feeds = {
       input: new ort.Tensor("int64", BigInt64Array.from(ids, BigInt), [1, ids.length]),
       input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(ids.length)]), [1]),
-      scales: new ort.Tensor("float32", Float32Array.from([inf.noise_scale ?? 0.667, (inf.length_scale ?? 1) / (rate || 1), inf.noise_w ?? 0.8]), [3])
+      scales: new ort.Tensor("float32", Float32Array.from([inf.noise_scale ?? 0.667, (inf.length_scale ?? 1) * pitch / (rate || 1), inf.noise_w ?? 0.8]), [3])
     };
     const res = await session.run(feeds);
     return res.output.data;
@@ -119,7 +126,7 @@
   function play(pcm, my) {
     return new Promise(resolve => {
       if (my !== token) return resolve();
-      const c = audio(), buf = c.createBuffer(1, pcm.length, config.audio.sample_rate);
+      const c = audio(), buf = c.createBuffer(1, pcm.length, Math.round(config.audio.sample_rate * pitch));
       buf.copyToChannel(pcm instanceof Float32Array ? pcm : Float32Array.from(pcm), 0);
       const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination);
       s.onended = () => { if (source === s) source = null; resolve(); };

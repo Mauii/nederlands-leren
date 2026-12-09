@@ -297,7 +297,9 @@
     if (!APPV.loaded() && cellular() && !asked) { if (!appvAsked) appvAsk(); return; }   // mobile data: ask first
     appvState = "loading"; appvProgress = 0; appvBar();
     APPV.load(wantGender(), p => { appvProgress = p; appvBar(); }).then(() => {
-      appvState = "ready"; appvBar(); fillVoice(); appvFlush();
+      appvState = "ready"; appvBar();
+      if (APPV.current() !== APPV.voiceName(wantGender())) return appvLoad(true);   // the other voice (man/woman) was chosen meanwhile
+      fillVoice(); appvFlush();
       if ((location.hash || "").startsWith("#/stem")) render();
     }, () => { appvState = "error"; appvBar(); toast(T("tts.error")); });
   }
@@ -1315,8 +1317,11 @@
     if ($("voice")) $("voice").value = voices.some(v => v.name === s.voice) ? s.voice : "";
     if ($("vsrc")) $("vsrc").value = s.voiceSrc || "auto";
     const upd = () => {
+      const kind = s.gender + s.accent;
       s.tr = $("tr").value; s.newPerDay = Math.max(0, Math.min(200, +$("npd").value || 0)); s.direction = $("dir").value; s.cardMode = $("mode").value;
       s.accentStrict = $("acc").checked; s.autoSpeak = $("spk").checked; s.rate = +$("rate").value; s.theme = $("theme").value; s.accent = $("accent").value; s.gender = $("gender").value; s.voice = $("voice") ? $("voice").value : ""; if ($("vsrc")) s.voiceSrc = $("vsrc").value;
+      /* woman/man or the accent changed: a voice picked by name before no longer applies */
+      if (s.gender + s.accent !== kind) { s.voice = ""; if (useAppVoice()) appvLoad(true); }
       save(); applyTheme(); toast(T("toast.saved")); render();
     };
     ["tr", "npd", "dir", "mode", "acc", "spk", "rate", "theme", "accent", "gender", "voice", "vsrc"].forEach(id => { if ($(id)) $(id).onchange = upd; });
