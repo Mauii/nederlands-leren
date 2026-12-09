@@ -497,6 +497,11 @@ voice.use=Gebruik deze
 voice.used=Deze stem wordt nu gebruikt.
 voice.nodutch=geen
 voice.chrome=Tip: open de app in Chrome. In Samsung Internet en Firefox werkt voorlezen vaak niet goed.
+native.noengine=Deze app leest voor met de spraakdienst van Google. Die staat nog niet op je telefoon. Tik op de knop, daarna in de Play Store op Installeren, en kom terug naar deze app.
+native.store=Spraakdienst installeren
+native.nodata=De Nederlandse stem moet nog één keer gedownload worden. Tik op de knop en daarna op de download-pijl bij Nederlands.
+native.download=Nederlandse stem downloaden
+native.offline=De stem werkt nu via internet. Wil je ook zonder internet luisteren? Download dan de Nederlandse stem.
 `);
 
   add("en", `
@@ -974,6 +979,11 @@ voice.use=Use this one
 voice.used=This voice is used now.
 voice.nodutch=none
 voice.chrome=Tip: open the app in Chrome. In Samsung Internet and Firefox, reading aloud often does not work well.
+native.noengine=This app reads aloud with Google's speech service. It is not on your phone yet. Tap the button, then Install in the Play Store, and come back to this app.
+native.store=Install the speech service
+native.nodata=The Dutch voice still has to be downloaded once. Tap the button, then the download arrow next to Dutch.
+native.download=Download the Dutch voice
+native.offline=The voice now works through the internet. Do you also want to listen without internet? Then download the Dutch voice.
 `);
 
   add("ar", `
@@ -1451,6 +1461,11 @@ voice.use=استخدم هذا الصوت
 voice.used=يُستخدم هذا الصوت الآن.
 voice.nodutch=لا يوجد
 voice.chrome=نصيحة: افتح التطبيق في Chrome. في Samsung Internet وFirefox لا تعمل القراءة بصوت عالٍ جيداً في الغالب.
+native.noengine=يقرأ هذا التطبيق بصوت عالٍ باستخدام خدمة الكلام من Google، وهي غير موجودة على هاتفك بعد. اضغط على الزر، ثم على "تثبيت" في Play Store، وارجع إلى هذا التطبيق.
+native.store=تثبيت خدمة الكلام
+native.nodata=يجب تنزيل الصوت الهولندي مرة واحدة. اضغط على الزر، ثم على سهم التنزيل بجانب الهولندية.
+native.download=تنزيل الصوت الهولندي
+native.offline=الصوت يعمل الآن عبر الإنترنت. هل تريد الاستماع بدون إنترنت أيضاً؟ نزّل إذن الصوت الهولندي.
 `);
 
   add("fa", `
@@ -1928,6 +1943,11 @@ voice.use=از این استفاده کن
 voice.used=حالا از این صدا استفاده می‌شود.
 voice.nodutch=هیچ
 voice.chrome=نکته: برنامه را در Chrome باز کن. در Samsung Internet و Firefox بلندخوانی اغلب خوب کار نمی‌کند.
+native.noengine=این برنامه با سرویس گفتار Google متن را می‌خواند. این سرویس هنوز روی گوشی‌ات نیست. روی دکمه بزن، بعد در Play Store روی «نصب» بزن و به این برنامه برگرد.
+native.store=نصب سرویس گفتار
+native.nodata=صدای هلندی باید یک بار دانلود شود. روی دکمه بزن و بعد روی فلش دانلود کنار هلندی بزن.
+native.download=دانلود صدای هلندی
+native.offline=صدا الان از راه اینترنت کار می‌کند. می‌خواهی بدون اینترنت هم گوش کنی؟ پس صدای هلندی را دانلود کن.
 `);
 
   add("kmr", `
@@ -2405,6 +2425,11 @@ voice.use=Vê bi kar bîne
 voice.used=Niha ev deng tê bikaranîn.
 voice.nodutch=tune
 voice.chrome=Şîret: sepanê di Chrome de veke. Di Samsung Internet û Firefox de xwendina bi deng pir caran baş naxebite.
+native.noengine=Ev sepan bi xizmeta axaftinê ya Google bi deng dixwîne. Ew hîn li ser telefona te tune. Li ser bişkokê bitikîne, paşê di Play Store de li ser "Install" bitikîne û vegere vê sepanê.
+native.store=Xizmeta axaftinê saz bike
+native.nodata=Dengê Holendî divê carekê were daxistin. Li ser bişkokê bitikîne, paşê li ser tîra daxistinê ya li kêleka Holendî (Dutch).
+native.download=Dengê Holendî daxe
+native.offline=Deng niha bi înternetê dixebite. Tu dixwazî bê înternet jî guhdarî bikî? Wê demê dengê Holendî daxe.
 `);
 
   add("ckb", `
@@ -2882,6 +2907,11 @@ voice.use=ئەمە بەکاربهێنە
 voice.used=ئێستا ئەم دەنگە بەکاردێت.
 voice.nodutch=نییە
 voice.chrome=ئامۆژگاری: ئەپەکە لە Chrome بکەرەوە. لە Samsung Internet و Firefox خوێندنەوەی بە دەنگ زۆرجار باش کار ناکات.
+native.noengine=ئەم ئەپە بە خزمەتگوزاریی قسەکردنی Google دەخوێنێتەوە. ئەمە هێشتا لەسەر مۆبایلەکەت نییە. لە دوگمەکە بدە، پاشان لە Play Store لە "Install" بدە و بگەڕێوە بۆ ئەم ئەپە.
+native.store=دامەزراندنی خزمەتگوزاریی قسەکردن
+native.nodata=دەنگی هۆڵەندی دەبێت یەک جار دابگیرێت. لە دوگمەکە بدە، پاشان لە تیری داگرتن لای هۆڵەندی (Dutch) بدە.
+native.download=داگرتنی دەنگی هۆڵەندی
+native.offline=دەنگەکە ئێستا لە ڕێگەی ئینتەرنێتەوە کار دەکات. دەتەوێت بەبێ ئینتەرنێتیش گوێ بگریت؟ کەواتە دەنگی هۆڵەندی دابگرە.
 `);
 
   add("so", `
@@ -3359,6 +3389,11 @@ voice.use=Isticmaal kan
 voice.used=Codkan ayaa hadda la isticmaalayaa.
 voice.nodutch=ma jiro
 voice.chrome=Talo: app-ka ku fur Chrome. Samsung Internet iyo Firefox, akhrinta codka badanaa si fiican uma shaqeyso.
+native.noengine=App-kani wuxuu cod ku akhriyaa adeegga hadalka ee Google. Wali kuma jiro telefoonkaaga. Taabo badhanka, kadibna Play Store-ka ku taabo "Install", oo dib ugu soo noqo app-kan.
+native.store=Rakib adeegga hadalka
+native.nodata=Codka Holandiiska waa in hal mar la soo dejiyaa. Taabo badhanka, kadibna taabo fallaadha soo dejinta ee ku ag taal Holandiiska (Dutch).
+native.download=Soo deji codka Holandiiska
+native.offline=Codku hadda wuxuu ku shaqeeyaa internet. Ma rabtaa inaad dhegaysato internet la'aan? Markaas soo deji codka Holandiiska.
 `);
 
   add("ru", `
@@ -3836,6 +3871,11 @@ voice.use=Использовать
 voice.used=Теперь используется этот голос.
 voice.nodutch=нет
 voice.chrome=Совет: открой приложение в Chrome. В Samsung Internet и Firefox чтение вслух часто работает плохо.
+native.noengine=Это приложение читает вслух с помощью речевого сервиса Google. Его пока нет на твоём телефоне. Нажми на кнопку, потом в Play Store нажми «Установить» и вернись в это приложение.
+native.store=Установить речевой сервис
+native.nodata=Нидерландский голос нужно один раз загрузить. Нажми на кнопку, потом на стрелку загрузки рядом с нидерландским.
+native.download=Загрузить нидерландский голос
+native.offline=Сейчас голос работает через интернет. Хочешь слушать и без интернета? Тогда загрузи нидерландский голос.
 `);
 
   add("uk", `
@@ -4313,6 +4353,11 @@ voice.use=Використати
 voice.used=Тепер використовується цей голос.
 voice.nodutch=немає
 voice.chrome=Порада: відкрий застосунок у Chrome. У Samsung Internet і Firefox читання вголос часто працює погано.
+native.noengine=Цей застосунок читає вголос за допомогою мовного сервісу Google. Його ще немає на твоєму телефоні. Натисни кнопку, потім у Play Store натисни «Установити» і повернися в цей застосунок.
+native.store=Установити мовний сервіс
+native.nodata=Нідерландський голос треба один раз завантажити. Натисни кнопку, потім стрілку завантаження біля нідерландської.
+native.download=Завантажити нідерландський голос
+native.offline=Зараз голос працює через інтернет. Хочеш слухати і без інтернету? Тоді завантаж нідерландський голос.
 `);
 
   add("hy", `
@@ -4790,6 +4835,11 @@ voice.use=Օգտագործել սա
 voice.used=Այժմ օգտագործվում է այս ձայնը։
 voice.nodutch=չկա
 voice.chrome=Խորհուրդ՝ բացիր հավելվածը Chrome-ում։ Samsung Internet-ում և Firefox-ում բարձրաձայն կարդալը հաճախ լավ չի աշխատում։
+native.noengine=Այս հավելվածը բարձրաձայն կարդում է Google-ի խոսքի ծառայությամբ։ Այն դեռ չկա քո հեռախոսում։ Սեղմիր կոճակը, հետո Play Store-ում սեղմիր «Install» և վերադարձիր այս հավելված։
+native.store=Տեղադրել խոսքի ծառայությունը
+native.nodata=Հոլանդերեն ձայնը պետք է մեկ անգամ ներբեռնել։ Սեղմիր կոճակը, հետո՝ ներբեռնման սլաքը հոլանդերենի (Dutch) կողքին։
+native.download=Ներբեռնել հոլանդերեն ձայնը
+native.offline=Ձայնն այժմ աշխատում է ինտերնետով։ Ուզո՞ւմ ես լսել նաև առանց ինտերնետի։ Այդ դեպքում ներբեռնիր հոլանդերեն ձայնը։
 `);
   add("tr", `
 nav.home=Ana sayfa
@@ -5266,5 +5316,10 @@ voice.use=Bunu kullan
 voice.used=Artık bu ses kullanılıyor.
 voice.nodutch=yok
 voice.chrome=İpucu: uygulamayı Chrome'da aç. Samsung Internet ve Firefox'ta sesli okuma çoğu zaman iyi çalışmaz.
+native.noengine=Bu uygulama Google'ın konuşma hizmetiyle sesli okur. Bu hizmet henüz telefonunda yok. Düğmeye dokun, sonra Play Store'da "Yükle" düğmesine dokun ve bu uygulamaya geri dön.
+native.store=Konuşma hizmetini yükle
+native.nodata=Hollandaca sesin bir kez indirilmesi gerekiyor. Düğmeye dokun, sonra Felemenkçenin yanındaki indirme okuna dokun.
+native.download=Hollandaca sesi indir
+native.offline=Ses şu anda internet üzerinden çalışıyor. İnternet olmadan da dinlemek ister misin? O zaman Hollandaca sesi indir.
 `);
 })();

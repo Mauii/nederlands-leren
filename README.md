@@ -66,6 +66,18 @@ Geen geluid, of een andere stem nodig? Installeer een Nederlandse stem (voor de 
 
 ---
 
+### Android-app (test)
+Op Android-telefoons staat vaak een spraakengine zonder Nederlands als standaard (bijvoorbeeld Samsung TTS). In de browser kan de app dat niet veranderen. De Android-app (`android/`) lost dat op:
+- De app leest voor met de spraakdienst van Google (**Speech Services by Google**), wat de standaard op de telefoon ook is. Instellingen veranderen is niet nodig.
+- Met internet leest Google meteen Nederlands voor, ook voordat de Nederlandse stem gedownload is. Google downloadt de stem daarna zelf, zodat ze ook zonder internet werkt.
+- Staat de spraakdienst van Google niet op de telefoon, dan toont de app (in de taal van de leerder) één knop naar de Play Store. Daarna werkt alles vanzelf.
+- De web-app zit in de APK, zodat de app ook zonder internet werkt. `js/native.js` laat het voorlezen via Google lopen; in een gewone browser doet dat bestand niets.
+
+**Bouwen:** `python tools/build_apk.py` (test) of `python tools/build_apk.py --release`. Nodig: Android Studio (met de Android SDK: build-tools 36, platform android-36). Er is geen Gradle nodig.
+De sleutel waarmee de app ondertekend is, staat **buiten** deze map, in `../Android-sleutel`. Bewaar een kopie: zonder dezelfde sleutel kan een nieuwe versie niet over de oude heen geïnstalleerd worden. Zet die map nooit online.
+
+**Installeren:** het APK-bestand op de telefoon openen → Android vraagt één keer om installeren uit deze bron toe te staan → **Installeren**. Play Protect kan waarschuwen voor een onbekende ontwikkelaar (de app staat niet in de Play Store): kies **Toch installeren**.
+
 ## 2. Niveaus en toetsen
 
 - **A1 is open.** Elk volgend niveau gaat pas open als de **toets** van het niveau ervoor gehaald is (70% of meer). Lessen van een niveau dat nog dicht is, staan met 🔒 in de lijst en zijn niet te kiezen.

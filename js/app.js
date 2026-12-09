@@ -114,12 +114,14 @@
    * ===================================================================== */
   let voices = [], allVoices = 0, voiceWarned = false, voiceDlgShown = false, ttsBroken = false, speakTimer = null;
   const hasTTS = "speechSynthesis" in window, bootT = Date.now();
+  /* inside the Android app (js/native.js): Google's speech engine, with buttons that fix a missing voice */
+  const NATIVE = window.NLNative || null;
   function loadVoices() {
     if (!hasTTS) return;
     const all = speechSynthesis.getVoices(); allVoices = all.length;
     voices = all.filter(v => /^nl([-_]|$)/i.test(v.lang));
   }
-  if (hasTTS) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); fillVoice(); }; }
+  if (hasTTS) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); fillVoice(); if (NATIVE && (location.hash || "").startsWith("#/stem")) render(); }; }
   /* a browser does not say whether a voice is a man or a woman: the known Dutch voices of iPhone, Mac, Windows, Chrome */
   const FEMALE = /claire|ellen|colette|fenna|dena|hanna|lotte|google nederlands|female|vrouw|\+f\d/i;
   const MALE = /xander|frank|maarten|arnaud|\bmale\b|\bman\b|\+m\d/i;
@@ -164,6 +166,11 @@
    * A web page cannot install a voice itself: #/stem shows how, step by step, for the learner's device. */
   const voiceSig = () => { const v = pickVoice(); return v ? v.name + "|" + v.lang : "-"; };
   function voiceState() {
+    if (NATIVE) {
+      const s = NATIVE.state();
+      if (s === "ok") { if (!voices.length) loadVoices(); return ttsBroken ? "bad" : "ok"; }
+      return s === "starting" ? "unknown" : "missing";
+    }
     if (!hasTTS) return "none";
     if (!voices.length) loadVoices();
     const t = S().voiceTest;
@@ -173,13 +180,20 @@
     if (t && t.ok && t.sig === voiceSig()) return "ok";
     return allVoices ? "missing" : "unknown";
   }
-  const voiceConfirmed = () => { const t = S().voiceTest; return !!(t && t.ok && t.sig === voiceSig()); };
+  /* in the Android app the voice is Google's Dutch voice: no need to ask */
+  const voiceConfirmed = () => { if (NATIVE) return true; const t = S().voiceTest; return !!(t && t.ok && t.sig === voiceSig()); };
+  /** Android app: what is missing, in the learner's language, with the one button that fixes it */
+  function nativeFix() {
+    const s = NATIVE.state(), store = s === "noengine";
+    return `<p>${Th(store ? "native.noengine" : "native.nodata")}</p><button type="button" class="btn primary" data-native="${store ? "store" : "data"}">${store ? "📲 " + Th("native.store") : "⬇️ " + Th("native.download")}</button>`;
+  }
   /** the card on the home page and in Settings: a warning, or (once) "do you hear good Dutch?" */
   function voiceCard(where) {
     const st = voiceState();
     /* the voices of many browsers arrive a moment after the start: wait for them before asking */
-    if (st === "unknown" && Date.now() - bootT < 2000) { setTimeout(fillVoice, 2100 - (Date.now() - bootT)); return ""; }
+    if (st === "unknown" && (NATIVE || Date.now() - bootT < 2000)) { if (!NATIVE) setTimeout(fillVoice, 2100 - (Date.now() - bootT)); return ""; }
     if (st === "ok" && voiceConfirmed()) return where === "set" ? `<p class="small" style="margin:8px 0 0">✓ ${Th("voice.ok", { v: (pickVoice() || {}).name || "✓" })}</p>` : "";
+    if (NATIVE && st !== "ok") return `<div class="card voicewarn"><h2>🔇 ${Th("voice.title")}</h2>${nativeFix()}</div>`;
     if (st !== "ok" && st !== "unknown")
       return `<div class="card voicewarn"><h2>🔇 ${Th("voice.title")}</h2><p>${Th(st === "none" ? "voice.none" : st === "bad" ? "voice.bad" : "voice.banner")}</p>${st === "none" ? "" : `<a class="btn primary" href="#/stem">${Th("voice.fix")}</a>`}</div>`;
     return `<div class="card voiceask"><h2>🔊 ${Th("voice.test")}</h2><p>${Th("voice.ask")}</p>${voiceButtons()}</div>`;
@@ -213,13 +227,16 @@
     voiceDlgShown = true;
     let d = document.getElementById("voiceDlg");
     if (!d) { d = document.createElement("dialog"); d.id = "voiceDlg"; d.className = "dlg"; document.body.appendChild(d); }
-    d.innerHTML = `<h2>🔇 ${Th("voice.title")}</h2><p>${Th("voice.dlg")}</p><div class="row"><a class="btn primary" href="#/stem" data-close>${Th("voice.fix")}</a><button type="button" class="btn" data-close>${Th("voice.later")}</button></div>`;
+    d.innerHTML = NATIVE ? `<h2>🔇 ${Th("voice.title")}</h2>${nativeFix().replace('class="btn primary"', 'class="btn primary" data-close')}<div class="row" style="margin-top:8px"><button type="button" class="btn" data-close>${Th("voice.later")}</button></div>`
+      : `<h2>🔇 ${Th("voice.title")}</h2><p>${Th("voice.dlg")}</p><div class="row"><a class="btn primary" href="#/stem" data-close>${Th("voice.fix")}</a><button type="button" class="btn" data-close>${Th("voice.later")}</button></div>`;
     d.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => { try { d.close(); } catch (e) { } }));
     if (d.showModal) { try { d.showModal(); return; } catch (e) { } }
     go("#/stem");
   }
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-vtest], [data-vyes], [data-vno], [data-vrecheck], [data-vtry], [data-vuse]"); if (!b) return;
+    const b = e.target.closest("[data-vtest], [data-vyes], [data-vno], [data-vrecheck], [data-vtry], [data-vuse], [data-native]"); if (!b) return;
+    /* Android app: open the Play Store or Google's voice download; back in the app, the engine starts again by itself */
+    if (b.hasAttribute("data-native")) { const k = b.dataset.native; ttsBroken = false; voiceDlgShown = false; if (k === "store") NATIVE.openStore(); else if (k === "data") NATIVE.installData(); else NATIVE.openSettings(); return; }
     if (b.hasAttribute("data-vtest")) speakTest();
     else if (b.hasAttribute("data-vtry")) speakTest(b.getAttribute("data-vtry"));
     else if (b.hasAttribute("data-vuse")) { S().voice = b.getAttribute("data-vuse"); delete S().voiceTest; ttsBroken = false; save(); toast(T("voice.used")); render(); }
@@ -1270,16 +1287,24 @@
       win: li("voice.win.1", `<a class="btn sm primary" href="ms-settings:speech">⚙️ ${Th("voice.win.open")}</a>`) + li("voice.win.2") + li("voice.win.3"),
       mac: li("voice.mac.1") + li("voice.mac.2") + li("voice.mac.3")
     }[dev];
-    $app.innerHTML = `<a class="btn ghost sm" href="#/instellingen" data-back="#/instellingen">‹ ${Th("set.title")}</a>
-      <h1>🔊 ${Th("voice.title")}</h1>
-      <div class="card ${st === "ok" ? "" : "voicewarn"}"><p style="margin-top:0"><b>${status}</b></p>${st === "none" ? "" : `<p>${Th("voice.ask")}</p>${voiceButtons()}`}
+    /* Android app: no settings to go through; one button for what is missing */
+    const ni = NATIVE ? NATIVE.info() : null;
+    const main = NATIVE
+      ? `<div class="card ${st === "ok" ? "" : "voicewarn"}">${st === "ok"
+          ? `<p style="margin-top:0"><b>${status}</b></p><div class="row"><button type="button" class="btn" data-vtest>▶ ${Th("voice.play")}</button></div>
+             ${NATIVE.offlineReady() ? "" : `<p class="small">${Th("native.offline")}</p><button type="button" class="btn" data-native="data">⬇️ ${Th("native.download")}</button>`}`
+          : st === "unknown" ? `<p class="muted" style="margin:0">…</p>` : nativeFix()}</div>`
+      : `<div class="card ${st === "ok" ? "" : "voicewarn"}"><p style="margin-top:0"><b>${status}</b></p>${st === "none" ? "" : `<p>${Th("voice.ask")}</p>${voiceButtons()}`}
         ${bi.weak ? `<p class="small" style="margin-bottom:0">💡 ${Th("voice.chrome")}</p>` : ""}</div>
       ${st === "none" ? "" : `<div class="card"><h2>${Th("voice.device")}</h2>
         <div class="chips">${DEVICES.map(d => `<a class="chip ${d === dev ? "on" : ""}" href="#/stem?d=${d}">${Th("voice.dev." + d)}</a>`).join("")}</div>
         <ol class="vsteps">${steps}</ol>
-        <button type="button" class="btn primary" data-vrecheck>🔄 ${Th("voice.recheck")}</button></div>`}
+        <button type="button" class="btn primary" data-vrecheck>🔄 ${Th("voice.recheck")}</button></div>`}`;
+    $app.innerHTML = `<a class="btn ghost sm" href="#/instellingen" data-back="#/instellingen">‹ ${Th("set.title")}</a>
+      <h1>🔊 ${Th("voice.title")}</h1>
+      ${main}
       <details class="card vinfo"${st === "ok" ? "" : " open"}><summary><b>${Th("voice.info")}</b></summary>
-        <p class="small" dir="ltr">${esc(bi.text)} · ${Th("voice.count", { n: allVoices })}</p>
+        <p class="small" dir="ltr">${esc(ni ? `${ni.model} · Android ${ni.android} · ${ni.engine === "google" ? "Google" : (ni.defaultEngine || "?")}` : bi.text)} · ${Th("voice.count", { n: allVoices })}</p>
         <p class="small" style="margin-bottom:6px"><b>${Th("voice.dutch")}</b></p>
         ${voices.length ? `<ul class="vlist">${voices.map(x => `<li><div class="wrow"><span class="g" dir="ltr">${esc(x.name)} <span class="pl">${esc(x.lang)}${v && v.name === x.name ? " · ✓" : ""}</span></span>
           <span class="row" style="gap:6px"><button type="button" class="btn sm" data-vtry="${esc(x.name)}">▶</button><button type="button" class="btn sm" data-vuse="${esc(x.name)}">${Th("voice.use")}</button></span></div></li>`).join("")}</ul>`
@@ -1291,7 +1316,7 @@
    * The app on the home screen (PWA) and without internet
    * ===================================================================== */
   let installEvt = null;
-  const WEB = /^https?:$/.test(location.protocol);
+  const WEB = /^https?:$/.test(location.protocol) && !window.AndroidTTS;   // the Android app has its files inside: no service worker, no "install"
   const standalone = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } };
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   /** the card "Install the app": on the home page only when it can be installed, in Settings always (with a hint) */
