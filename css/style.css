@@ -459,3 +459,13 @@ hr.sep { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
 @media print { .topbar, .bottomnav, .kbd, .toast { display: none !important; } body { padding: 0; } }
 
 [hidden] { display: none !important; }
+
+/* a Dutch voice: the warning, the steps and the window */
+.voicewarn { border-color: var(--warn); background: var(--warn-soft); }
+.voicewarn h2 { color: var(--warn); margin-top: 0; }
+.voiceask h2 { margin-top: 0; }
+.vsteps { margin: 14px 0; padding-inline-start: 24px; display: grid; gap: 12px; line-height: 1.5; }
+.vsteps li > .btn { display: flex; width: fit-content; margin-top: 6px; }
+dialog.dlg { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 18px; max-width: min(440px, calc(100vw - 32px)); box-shadow: var(--shadow); }
+dialog.dlg::backdrop { background: rgba(10, 15, 25, .45); }
+dialog.dlg h2 { margin-top: 0; }

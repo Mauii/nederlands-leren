@@ -54,6 +54,11 @@ De app gebruikt de **Nederlandse stem van het toestel** (tekst-naar-spraak). Er 
 - Bij luisteroefeningen spreekt de stem iets langzamer. Met **🐢** hoor je het extra langzaam. Na het antwoord kun je een woord met **🔤** laten spellen.
 - Afkortingen die stemmen vaak verkeerd zeggen (IND, DUO, cv, tv, azc, 112 …) staan in een lijstje in `js/app.js` (`LEX`). Klinkt een woord vreemd, dan kun je het daar toevoegen.
 
+**Controle van de Nederlandse stem.** Een website kan zelf geen stem installeren. Daarom controleert de app of er een Nederlandse stem is:
+- Staat er geen Nederlandse stem op het toestel, of meldt het toestel tijdens het voorlezen dat Nederlands ontbreekt? Dan leest de app niet voor met een stem van een andere taal. Er verschijnt een venster en op de startpagina een melding met de knop **Stem installeren**.
+- Is er wel een Nederlandse stem, of laat de browser zijn stemmen niet zien? Dan vraagt de startpagina één keer: "Tik op ▶ en luister. Hoor je goed Nederlands?" Bij **Nee** gaat de app naar de stappen om een stem te installeren. Een nieuwe stem of een ander toestel geeft opnieuw de vraag.
+- De pagina **Stem installeren** (`#/stem`, ook via Instellingen → Geluid → Stem controleren en via Uitleg) toont de stappen voor het eigen toestel: Android (met een knop naar "Speech Services by Google" in de Play Store), iPhone/iPad, Windows (met een knop naar de spraakinstellingen) en Mac. Daarna: **Opnieuw controleren**.
+
 Geen geluid, of een andere stem nodig? Installeer een Nederlandse stem (voor de zuidelijke uitspraak: **Nederlands (België)**):
 - **Android:** Instellingen → Systeem → Talen → Tekst-naar-spraak → Google spraakservices → stemgegevens installeren → Nederlands.
 - **iPhone/iPad:** Instellingen → Toegankelijkheid → Gesproken materiaal → Stemmen → Nederlands.

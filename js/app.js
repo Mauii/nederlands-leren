@@ -112,10 +112,14 @@
    * Settings: accent "zuid" (Flemish voices: soft g, closer to Limburg) or "noord" (Holland),
    * gender "f" or "m", and optionally one particular voice ("voice").
    * ===================================================================== */
-  let voices = [], voiceWarned = false, speakTimer = null;
-  const hasTTS = "speechSynthesis" in window;
-  function loadVoices() { if (hasTTS) voices = speechSynthesis.getVoices().filter(v => /^nl([-_]|$)/i.test(v.lang)); }
-  if (hasTTS) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+  let voices = [], allVoices = 0, voiceWarned = false, voiceDlgShown = false, ttsBroken = false, speakTimer = null;
+  const hasTTS = "speechSynthesis" in window, bootT = Date.now();
+  function loadVoices() {
+    if (!hasTTS) return;
+    const all = speechSynthesis.getVoices(); allVoices = all.length;
+    voices = all.filter(v => /^nl([-_]|$)/i.test(v.lang));
+  }
+  if (hasTTS) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); fillVoice(); }; }
   /* a browser does not say whether a voice is a man or a woman: the known Dutch voices of iPhone, Mac, Windows, Chrome */
   const FEMALE = /claire|ellen|colette|fenna|dena|hanna|lotte|google nederlands|female|vrouw|\+f\d/i;
   const MALE = /xander|frank|maarten|arnaud|\bmale\b|\bman\b|\+m\d/i;
@@ -146,8 +150,66 @@
     u.rate = rate || S().rate || 0.9;
     /* no voice of the chosen kind on this phone: a lower (man) or higher (woman) version of the voice there is */
     u.pitch = namedVoice() || got === want ? 1 : want === "m" ? 0.75 : got === "m" ? 1.3 : 1;
+    /* the phone says it cannot speak Dutch (no voice data): from now on the app asks to install a Dutch voice */
+    u.onerror = e => { if (/language-unavailable|voice-unavailable|synthesis-unavailable/.test((e && e.error) || "") && !ttsBroken) { ttsBroken = true; fillVoice(); voiceProblem(); } };
     return u;
   }
+
+  /* ---------- is there a Dutch voice? ----------
+   * ok       a Dutch voice is on the phone
+   * missing  the phone has voices, but no Dutch one: Dutch would be read with the voice of another language
+   * unknown  the browser does not show its voices (it may still work: the learner listens and says yes or no)
+   * bad      the learner heard no good Dutch, or the phone said it has no Dutch voice data
+   * none     this browser cannot speak at all
+   * A web page cannot install a voice itself: #/stem shows how, step by step, for the learner's device. */
+  const voiceSig = () => { const v = pickVoice(); return v ? v.name + "|" + v.lang : "-"; };
+  function voiceState() {
+    if (!hasTTS) return "none";
+    if (!voices.length) loadVoices();
+    const t = S().voiceTest;
+    if (ttsBroken || (t && t.ok === false && t.sig === voiceSig())) return "bad";
+    if (voices.length) return "ok";
+    /* not in the list, but the learner heard good Dutch (some phones do not list every voice): trust the learner */
+    if (t && t.ok && t.sig === voiceSig()) return "ok";
+    return allVoices ? "missing" : "unknown";
+  }
+  const voiceConfirmed = () => { const t = S().voiceTest; return !!(t && t.ok && t.sig === voiceSig()); };
+  /** the card on the home page and in Settings: a warning, or (once) "do you hear good Dutch?" */
+  function voiceCard(where) {
+    const st = voiceState();
+    /* the voices of many browsers arrive a moment after the start: wait for them before asking */
+    if (st === "unknown" && Date.now() - bootT < 2000) { setTimeout(fillVoice, 2100 - (Date.now() - bootT)); return ""; }
+    if (st === "ok" && voiceConfirmed()) return where === "set" ? `<p class="small" style="margin:8px 0 0">✓ ${Th("voice.ok", { v: (pickVoice() || {}).name || "✓" })}</p>` : "";
+    if (st !== "ok" && st !== "unknown")
+      return `<div class="card voicewarn"><h2>🔇 ${Th("voice.title")}</h2><p>${Th(st === "none" ? "voice.none" : st === "bad" ? "voice.bad" : "voice.banner")}</p>${st === "none" ? "" : `<a class="btn primary" href="#/stem">${Th("voice.fix")}</a>`}</div>`;
+    return `<div class="card voiceask"><h2>🔊 ${Th("voice.test")}</h2><p>${Th("voice.ask")}</p>${voiceButtons()}</div>`;
+  }
+  const voiceButtons = () => `<div class="row"><button type="button" class="btn" data-vtest>▶ ${Th("voice.play")}</button><button type="button" class="btn ok" data-vyes>✓ ${Th("voice.yes")}</button><button type="button" class="btn bad" data-vno>✗ ${Th("voice.no")}</button></div>`;
+  function fillVoice() { const el = document.getElementById("voiceSlot"); if (el) el.innerHTML = voiceCard(el.dataset.where || "home"); }
+  /** the test sentence: always spoken, also when the app would otherwise not speak (to hear what is wrong) */
+  function speakTest() {
+    if (!hasTTS) return toast(T("toast.nospeech"));
+    speechSynthesis.cancel(); clearTimeout(speakTimer);
+    speakTimer = setTimeout(() => speechSynthesis.speak(utter(ttsText("Hallo! Welkom. Ik leer Nederlands."))), 150);
+  }
+  /** no Dutch voice: say so (the first time with a window and a button to the steps), and do not read Dutch with another language's voice */
+  function voiceProblem() {
+    if (voiceDlgShown) { toast(T("toast.novoice")); return; }
+    voiceDlgShown = true;
+    let d = document.getElementById("voiceDlg");
+    if (!d) { d = document.createElement("dialog"); d.id = "voiceDlg"; d.className = "dlg"; document.body.appendChild(d); }
+    d.innerHTML = `<h2>🔇 ${Th("voice.title")}</h2><p>${Th("voice.dlg")}</p><div class="row"><a class="btn primary" href="#/stem" data-close>${Th("voice.fix")}</a><button type="button" class="btn" data-close>${Th("voice.later")}</button></div>`;
+    d.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => { try { d.close(); } catch (e) { } }));
+    if (d.showModal) { try { d.showModal(); return; } catch (e) { } }
+    go("#/stem");
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-vtest], [data-vyes], [data-vno], [data-vrecheck]"); if (!b) return;
+    if (b.hasAttribute("data-vtest")) speakTest();
+    else if (b.hasAttribute("data-vyes")) { S().voiceTest = { ok: true, sig: voiceSig(), t: Date.now() }; ttsBroken = false; save(); toast(T("voice.thanks")); render(); }
+    else if (b.hasAttribute("data-vno")) { S().voiceTest = { ok: false, sig: voiceSig(), t: Date.now() }; save(); go("#/stem"); }
+    else { if (hasTTS) speechSynthesis.cancel(); ttsBroken = false; location.reload(); }
+  });
   /** what the settings page says about the voice: missing voice, no man/woman voice, no southern voice */
   function voiceNotes() {
     if (!hasTTS) return [T("toast.nospeech")];
@@ -162,7 +224,8 @@
   function speakAll(list, rate) {
     list = list.map(ttsText).filter(Boolean);
     if (!hasTTS) { if (!voiceWarned) { voiceWarned = true; toast(T("toast.nospeech")); } return; }
-    if (!pickVoice() && !voiceWarned) { voiceWarned = true; toast(T("toast.novoice")); }
+    const vs = voiceState();
+    if (vs === "missing" || vs === "bad") { if (list.length) voiceProblem(); return; }
     const busy = speechSynthesis.speaking || speechSynthesis.pending;
     speechSynthesis.cancel(); clearTimeout(speakTimer);
     if (!list.length) return;
@@ -418,7 +481,7 @@
       if (m) {
         const seg = path.split("/")[1] || "home", nav = { les: "lessen", oefen: "oefenen", taal: "instellingen" }[seg] || seg;
         document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === nav));
-        fn(m, q); fillInstall(); window.scrollTo(0, 0); if (tour) { tour.key = ""; placeTour(); } return;
+        fn(m, q); fillInstall(); fillVoice(); window.scrollTo(0, 0); if (tour) { tour.key = ""; placeTour(); } return;
       }
     }
     $app.innerHTML = `<div class="empty">404 · <a href="#/">${Th("nav.home")}</a></div>`;
@@ -503,6 +566,7 @@
         <div class="card center"><div class="kpi">${nw}</div><div class="muted small">${Th("home.new")}</div></div>
         <div class="card center"><div class="kpi">${tot.learned}</div><div class="muted small">${Th("home.learned")}</div></div>
       </div>
+      <div id="voiceSlot"></div>
       <a class="btn primary block big" href="#/kaarten/sessie" data-tour="study">🃏 ${Th("home.study")} (${due + nw})</a>
       <div class="card" data-tour="today"><h2>${Th("home.today")}</h2>${stepList(todaySteps(), true)}</div>
       ${EXT.examCard ? EXT.examCard(L) : ""}
@@ -1081,7 +1145,7 @@
         ${["again", "hard", "good", "easy"].map(g => `<tr><th>${Th("grade." + g)}</th><td>${Th("help.grade." + g)}</td></tr>`).join("")}</tbody></table>
         <p style="margin-top:10px">${Th("help.dots")}</p></div>
       <div class="card"><h2>📈 ${Th("help.levels")}</h2><p class="muted small">${Th("lessons.cefr")}</p><p class="small">📝 ${Th("help.exam")}</p><ul class="steps plain">${LEVELS.map(lv => `<li><span class="lv on">${lv}</span><div class="body"><b>${Th("lvl." + lv)}</b><div class="small muted">${Th("lvl." + lv + ".d")}</div></div></li>`).join("")}</ul></div>
-      <div class="card"><h2>🔊 ${Th("help.sound")}</h2><p>${Th("help.sound.d")}</p></div>
+      <div class="card"><h2>🔊 ${Th("help.sound")}</h2><p>${Th("help.sound.d")}</p><a class="btn primary" href="#/stem">🛠️ ${Th("voice.fix")}</a></div>
       <div class="card"><h2>💾 ${Th("help.save")}</h2><p>${Th("help.save.d")}</p></div>
       <div class="card"><h2>⌨ ${Th("help.kb")}</h2><p>${Th("help.kb.d")}</p></div>`;
     document.getElementById("tourBtn").onclick = () => startTour();
@@ -1112,8 +1176,9 @@
         </div>
         ${voices.length > 1 ? `<details class="field"><summary class="small">${Th("set.voice.pick")}</summary><select id="voice" style="margin-top:6px"><option value="">${Th("set.voice.auto")}</option>${voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select></details>` : ""}
         <label class="field"><span>${Th("set.rate")}</span><select id="rate"><option value="0.7">${Th("rate.slow")}</option><option value="0.9">${Th("rate.mid")}</option><option value="1">${Th("rate.normal")}</option></select></label>
-        <div class="row"><button type="button" class="btn sm" data-say="Hallo! Welkom. Ik leer Nederlands.">🔊 ${Th("set.test")}</button></div>
-        ${voiceNotes().map(n => `<p class="small muted" style="margin:8px 0 0">${esc(n)}</p>`).join("")}
+        <div class="row"><button type="button" class="btn sm" data-vtest>🔊 ${Th("set.test")}</button><a class="btn sm" href="#/stem">🛠️ ${Th("voice.settings")}</a></div>
+        <div id="voiceSlot" data-where="set"></div>
+        ${voiceState() === "ok" ? voiceNotes().map(n => `<p class="small muted" style="margin:8px 0 0">${esc(n)}</p>`).join("") : ""}
       </div>
       <div class="card"><h2>🎨 ${Th("set.theme")}</h2>
         <select id="theme"><option value="auto">${Th("theme.auto")}</option><option value="light">${Th("theme.light")}</option><option value="dark">${Th("theme.dark")}</option></select>
@@ -1159,6 +1224,32 @@
     save();
     return { ok: true, msg: T("toast.imported", { n }) };
   }
+
+  /* =====================================================================
+   * A Dutch voice: check it, and the steps to install one on Android, iPhone/iPad, Windows and Mac
+   * ===================================================================== */
+  const DEVICES = ["and", "ios", "win", "mac"];
+  const myDevice = () => { const ua = navigator.userAgent; return isIOS ? "ios" : /android/i.test(ua) ? "and" : /windows/i.test(ua) ? "win" : /macintosh|mac os x/i.test(ua) ? "mac" : "and"; };
+  route(/^\/stem$/, (m, q) => {
+    const st = voiceState(), dev = DEVICES.includes(q.d) ? q.d : myDevice(), v = pickVoice();
+    const status = { ok: `✓ ${Th("voice.ok", { v: v ? v.name : "" })}`, missing: `✗ ${Th("voice.missing")}`, unknown: Th("voice.unknown"),
+      bad: `✗ ${Th("voice.bad")}`, none: `✗ ${Th("voice.none")}` }[st];
+    const li = (k, extra) => `<li><span>${Th(k)}</span>${extra || ""}</li>`;
+    const steps = {
+      and: li("voice.and.1", `<a class="btn sm primary" href="https://play.google.com/store/apps/details?id=com.google.android.tts" target="_blank" rel="noopener">▶ ${Th("voice.and.store")}</a>`)
+        + li("voice.and.2") + li("voice.and.3") + li("voice.and.4") + li("voice.and.5"),
+      ios: li("voice.ios.1") + li("voice.ios.2") + li("voice.ios.3"),
+      win: li("voice.win.1", `<a class="btn sm primary" href="ms-settings:speech">⚙️ ${Th("voice.win.open")}</a>`) + li("voice.win.2") + li("voice.win.3"),
+      mac: li("voice.mac.1") + li("voice.mac.2") + li("voice.mac.3")
+    }[dev];
+    $app.innerHTML = `<a class="btn ghost sm" href="#/instellingen" data-back="#/instellingen">‹ ${Th("set.title")}</a>
+      <h1>🔊 ${Th("voice.title")}</h1>
+      <div class="card ${st === "ok" ? "" : "voicewarn"}"><p style="margin-top:0"><b>${status}</b></p>${st === "none" ? "" : `<p>${Th("voice.ask")}</p>${voiceButtons()}`}</div>
+      ${st === "none" ? "" : `<div class="card"><h2>${Th("voice.device")}</h2>
+        <div class="chips">${DEVICES.map(d => `<a class="chip ${d === dev ? "on" : ""}" href="#/stem?d=${d}">${Th("voice.dev." + d)}</a>`).join("")}</div>
+        <ol class="vsteps">${steps}</ol>
+        <button type="button" class="btn primary" data-vrecheck>🔄 ${Th("voice.recheck")}</button></div>`}`;
+  });
 
   /* =====================================================================
    * The app on the home screen (PWA) and without internet
