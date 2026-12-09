@@ -472,3 +472,8 @@ dialog.dlg h2 { margin-top: 0; }
 .vsilent { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--warn-soft); border: 1px solid var(--warn); }
 .vinfo summary { cursor: pointer; }
 .vinfo .vlist { margin: 0; }
+
+/* the app's own voice: loading bar */
+.ttsbar { position: fixed; left: 12px; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 70; display: flex; flex-direction: column; gap: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow); font-size: .92rem; max-width: 520px; margin: 0 auto; }
+.ttsbar .progress { display: block; }

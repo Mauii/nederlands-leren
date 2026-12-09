@@ -27,7 +27,8 @@ version = "nl-" + h.hexdigest()[:12]
 
 SW = """/* Nederlands leren – service worker. Made by tools/build_sw.py: do not edit by hand. */
 const VERSION = %s;
-const ASR = "nl-asr-1";   // speech recognition (vendor/): only when the learner downloads it; kept across versions
+const ASR = "nl-asr-1";   // speech recognition (vendor/vosk/): only when the learner downloads it; kept across versions
+const TTS = "nl-tts-1";   // the app's own Dutch voice (vendor/piper/, js/voice.js): only on phones that need it; kept across versions
 const FILES = %s;
 
 self.addEventListener("install", e => {
@@ -38,7 +39,7 @@ self.addEventListener("install", e => {
 
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith("nl-") && k !== VERSION && k !== ASR).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith("nl-") && k !== VERSION && k !== ASR && k !== TTS).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -47,9 +48,9 @@ self.addEventListener("fetch", e => {
   if (r.method !== "GET") return;
   const url = new URL(r.url);
   if (url.origin !== self.location.origin) return;
-  /* speech recognition: from the phone once downloaded */
+  /* speech recognition and the app's own voice: from the phone once downloaded */
   if (url.pathname.includes("/vendor/")) {
-    e.respondWith(caches.open(ASR).then(c => c.match(url.href).then(m => m || fetch(url.href).then(res => {
+    e.respondWith(caches.open(url.pathname.includes("/vendor/piper/") ? TTS : ASR).then(c => c.match(url.href).then(m => m || fetch(url.href).then(res => {
       if (res.ok && res.status === 200) c.put(url.href, res.clone());
       return res;
     }))));

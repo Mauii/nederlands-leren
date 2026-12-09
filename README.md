@@ -59,6 +59,12 @@ De app gebruikt de **Nederlandse stem van het toestel** (tekst-naar-spraak). Er 
 - Is er wel een Nederlandse stem, of laat de browser zijn stemmen niet zien? Dan vraagt de startpagina één keer: "Tik op ▶ en luister. Hoor je goed Nederlands?" Bij **Nee** gaat de app naar de stappen om een stem te installeren. Een nieuwe stem of een ander toestel geeft opnieuw de vraag.
 - De pagina **Stem installeren** (`#/stem`, ook via Instellingen → Geluid → Stem controleren en via Uitleg) toont de stappen voor het eigen toestel: Android (met een knop naar "Speech Services by Google" in de Play Store), iPhone/iPad, Windows (met een knop naar de spraakinstellingen) en Mac. Daarna: **Opnieuw controleren**.
 
+**Eigen stem van de app.** Heeft het toestel geen werkende Nederlandse stem (bijvoorbeeld Samsung TTS als standaard, of de leerder tikte bij de controle op **Nee**)? Dan gebruikt de app vanzelf haar eigen Vlaamse stem: **Nathalie** (vrouw) of **RDH** (man). Er hoeft niets ingesteld te worden.
+- De stem wordt één keer gedownload (ongeveer 76 MB, met een balkje onderaan) en blijft daarna op het toestel, ook zonder internet. Met mobiele data vraagt de app eerst of het mag.
+- De stem draait op het toestel zelf: er gaat geen tekst of geluid naar een server. De bestanden staan in `vendor/piper/` (zie de README daar voor de licenties) en worden gemaakt met `python tools/build_tts.py`.
+- Bij **Instellingen → Geluid → Welke stem** kies je **Automatisch** (standaard), **Stem van de app** of **Stem van het toestel**.
+- Spreekt de stem een woord verkeerd uit? Open `#/stemcheck` (link onderaan de pagina Stem installeren): luister per les naar alle woorden en voorbeeldzinnen, vink aan wat fout klinkt en kopieer de lijst. De verbetering komt in `data/tts-fixes.js`: het woord en hoe het geschreven moet worden om goed te klinken, bijvoorbeeld `"Scheveningen": "Scheeveningen"`.
+
 Geen geluid, of een andere stem nodig? Installeer een Nederlandse stem (voor de zuidelijke uitspraak: **Nederlands (België)**):
 - **Android:** Instellingen → Systeem → Talen → Tekst-naar-spraak → Google spraakservices → stemgegevens installeren → Nederlands.
 - **iPhone/iPad:** Instellingen → Toegankelijkheid → Gesproken materiaal → Stemmen → Nederlands.
@@ -71,7 +77,7 @@ Op Android-telefoons staat vaak een spraakengine zonder Nederlands als standaard
 - De app leest voor met de spraakdienst van Google (**Speech Services by Google**), wat de standaard op de telefoon ook is. Instellingen veranderen is niet nodig.
 - Met internet leest Google meteen Nederlands voor, ook voordat de Nederlandse stem gedownload is. Google downloadt de stem daarna zelf, zodat ze ook zonder internet werkt.
 - Staat de spraakdienst van Google niet op de telefoon, dan toont de app (in de taal van de leerder) één knop naar de Play Store. Daarna werkt alles vanzelf.
-- De web-app zit in de APK, zodat de app ook zonder internet werkt. `js/native.js` laat het voorlezen via Google lopen; in een gewone browser doet dat bestand niets.
+- De app laadt de website (https://mauii.github.io/nederlands-leren/), zodat de APK klein blijft en de lessen vanzelf bijgewerkt worden. De website bewaart zichzelf op de telefoon, zodat de app ook zonder internet werkt. `js/native.js` laat het voorlezen via Google lopen; in een gewone browser doet dat bestand niets.
 
 **Bouwen:** `python tools/build_apk.py` (test) of `python tools/build_apk.py --release`. Nodig: Android Studio (met de Android SDK: build-tools 36, platform android-36). Er is geen Gradle nodig.
 De sleutel waarmee de app ondertekend is, staat **buiten** deze map, in `../Android-sleutel`. Bewaar een kopie: zonder dezelfde sleutel kan een nieuwe versie niet over de oude heen geïnstalleerd worden. Zet die map nooit online.

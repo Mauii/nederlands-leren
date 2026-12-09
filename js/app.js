@@ -121,7 +121,8 @@
     const all = speechSynthesis.getVoices(); allVoices = all.length;
     voices = all.filter(v => /^nl([-_]|$)/i.test(v.lang));
   }
-  if (hasTTS) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); fillVoice(); if (NATIVE && (location.hash || "").startsWith("#/stem")) render(); }; }
+  if (hasTTS) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); fillVoice(); if (NATIVE && (location.hash || "").startsWith("#/stem")) render(); if (NATIVE) nativeCheck(); }; }
+  if (NATIVE) setTimeout(() => nativeCheck(), 1500);
   /* a browser does not say whether a voice is a man or a woman: the known Dutch voices of iPhone, Mac, Windows, Chrome */
   const FEMALE = /claire|ellen|colette|fenna|dena|hanna|lotte|google nederlands|female|vrouw|\+f\d/i;
   const MALE = /xander|frank|maarten|arnaud|\bmale\b|\bman\b|\+m\d/i;
@@ -182,6 +183,18 @@
   }
   /* in the Android app the voice is Google's Dutch voice: no need to ask */
   const voiceConfirmed = () => { if (NATIVE) return true; const t = S().voiceTest; return !!(t && t.ok && t.sig === voiceSig()); };
+  /* in a browser on Android: the Android app takes care of the voice by itself (released on GitHub) */
+  const APK = "";   // the Android app is not released yet; when it is: "https://github.com/Mauii/nederlands-leren/releases/latest/download/nederlands-leren.apk"
+  const androidWeb = () => !!APK && !NATIVE && /android/i.test(navigator.userAgent);
+  const appOffer = () => `<div class="appoffer"><p>${Th("app.why")}</p><a class="btn primary" href="${APK}">📲 ${Th("app.get")}</a><p class="small muted">${Th("app.how")}</p></div>`;
+  /* Android app: when Google's speech service is missing, say so right at the start (not only after tapping 🔊) */
+  let nativeAsked = false;
+  function nativeCheck() {
+    if (!NATIVE || nativeAsked || !S().ui) return;
+    const st = NATIVE.state(); if (st === "starting") return;
+    nativeAsked = true;
+    if (st === "noengine") voiceProblem();   // with the app's own voice: it simply takes over
+  }
   /** Android app: what is missing, in the learner's language, with the one button that fixes it */
   function nativeFix() {
     const s = NATIVE.state(), store = s === "noengine";
@@ -189,13 +202,14 @@
   }
   /** the card on the home page and in Settings: a warning, or (once) "do you hear good Dutch?" */
   function voiceCard(where) {
+    if (useAppVoice()) return where === "set" ? `<p class="small" style="margin:8px 0 0">✓ ${Th("tts.using", { v: appvName() })}${appvState === "loading" ? " · " + Th("tts.loading", { p: Math.round(appvProgress * 100) }) : ""}</p>` : "";
     const st = voiceState();
     /* the voices of many browsers arrive a moment after the start: wait for them before asking */
     if (st === "unknown" && (NATIVE || Date.now() - bootT < 2000)) { if (!NATIVE) setTimeout(fillVoice, 2100 - (Date.now() - bootT)); return ""; }
     if (st === "ok" && voiceConfirmed()) return where === "set" ? `<p class="small" style="margin:8px 0 0">✓ ${Th("voice.ok", { v: (pickVoice() || {}).name || "✓" })}</p>` : "";
     if (NATIVE && st !== "ok") return `<div class="card voicewarn"><h2>🔇 ${Th("voice.title")}</h2>${nativeFix()}</div>`;
     if (st !== "ok" && st !== "unknown")
-      return `<div class="card voicewarn"><h2>🔇 ${Th("voice.title")}</h2><p>${Th(st === "none" ? "voice.none" : st === "bad" ? "voice.bad" : "voice.banner")}</p>${st === "none" ? "" : `<a class="btn primary" href="#/stem">${Th("voice.fix")}</a>`}</div>`;
+      return `<div class="card voicewarn"><h2>🔇 ${Th("voice.title")}</h2><p>${Th(st === "none" ? "voice.none" : st === "bad" ? "voice.bad" : "voice.banner")}</p>${androidWeb() ? appOffer() + `<a class="btn" href="#/stem">${Th("voice.fix")}</a>` : st === "none" ? "" : `<a class="btn primary" href="#/stem">${Th("voice.fix")}</a>`}</div>`;
     return `<div class="card voiceask"><h2>🔊 ${Th("voice.test")}</h2><p>${Th("voice.ask")}</p>${voiceButtons()}</div>`;
   }
   const voiceButtons = () => `<div class="row"><button type="button" class="btn" data-vtest>▶ ${Th("voice.play")}</button><button type="button" class="btn ok" data-vyes>✓ ${Th("voice.yes")}</button><button type="button" class="btn bad" data-vno>✗ ${Th("voice.no")}</button></div>`;
@@ -204,9 +218,14 @@
    * The phone does not start speaking within a few seconds? Then it is silent: say what to do (volume, restart). */
   let silentTimer = null;
   function speakTest(voiceName) {
-    if (!hasTTS) return toast(T("toast.nospeech"));
-    speechSynthesis.cancel(); clearTimeout(speakTimer); clearTimeout(silentTimer);
     document.querySelectorAll(".vsilent").forEach(x => x.remove());
+    clearTimeout(silentTimer);
+    if (!voiceName && useAppVoice()) {
+      if (APPV.isLoaded()) silentTimer = setTimeout(() => voiceSilent(), 6000);
+      return appSpeak([ttsText("Hallo! Welkom. Ik leer Nederlands.")], S().rate, { onstart: () => clearTimeout(silentTimer) });
+    }
+    if (!hasTTS) return toast(T("toast.nospeech"));
+    speechSynthesis.cancel(); clearTimeout(speakTimer);
     speakTimer = setTimeout(() => {
       const u = utter(ttsText("Hallo! Welkom. Ik leer Nederlands.")), one = voiceName && voices.find(x => x.name === voiceName);
       if (one) { u.voice = one; u.lang = one.lang; u.pitch = 1; }
@@ -223,11 +242,13 @@
   }
   /** no Dutch voice: say so (the first time with a window and a button to the steps), and do not read Dutch with another language's voice */
   function voiceProblem() {
+    if (APPV && (S().voiceSrc || "auto") !== "device") { appvLoad(); return; }   // the app's own voice takes over
     if (voiceDlgShown) { toast(T("toast.novoice")); return; }
     voiceDlgShown = true;
     let d = document.getElementById("voiceDlg");
     if (!d) { d = document.createElement("dialog"); d.id = "voiceDlg"; d.className = "dlg"; document.body.appendChild(d); }
     d.innerHTML = NATIVE ? `<h2>🔇 ${Th("voice.title")}</h2>${nativeFix().replace('class="btn primary"', 'class="btn primary" data-close')}<div class="row" style="margin-top:8px"><button type="button" class="btn" data-close>${Th("voice.later")}</button></div>`
+      : androidWeb() ? `<h2>🔇 ${Th("voice.title")}</h2><p>${Th("voice.dlg")}</p>${appOffer()}<div class="row"><a class="btn" href="#/stem" data-close>${Th("voice.fix")}</a><button type="button" class="btn" data-close>${Th("voice.later")}</button></div>`
       : `<h2>🔇 ${Th("voice.title")}</h2><p>${Th("voice.dlg")}</p><div class="row"><a class="btn primary" href="#/stem" data-close>${Th("voice.fix")}</a><button type="button" class="btn" data-close>${Th("voice.later")}</button></div>`;
     d.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => { try { d.close(); } catch (e) { } }));
     if (d.showModal) { try { d.showModal(); return; } catch (e) { } }
@@ -256,8 +277,68 @@
     if (S().accent !== "noord" && !southern(v)) out.push(T("voice.nosouth"));
     return out;
   }
+  /* ---------- the app's own Dutch voice (js/voice.js) ----------
+   * Used by itself when the phone has no working Dutch voice (or when chosen in Settings): nothing to install or set.
+   * Downloaded once (about 76 MB) and kept on the phone: by itself on wifi, after a question on mobile data. */
+  const APPV = window.NLVoice && window.NLVoice.supported() ? window.NLVoice : null;
+  let appvState = "", appvProgress = 0, appvPending = null, appvAsked = false;
+  function deviceVoiceBad() { const st = voiceState(); return st === "missing" || st === "bad" || st === "none" || ttsBroken; }
+  function useAppVoice() {
+    if (!APPV) return false;
+    const src = S().voiceSrc || "auto";
+    return src === "app" || (src === "auto" && deviceVoiceBad());
+  }
+  const appvName = () => ({ f: "Nathalie", m: "RDH" })[wantGender()];
+  const cellular = () => { const c = navigator.connection; return !!(c && (c.saveData || c.type === "cellular")); };
+  /** load the app's voice (from the phone when it was downloaded before), then say what was waiting */
+  function appvLoad(asked) {
+    if (!APPV || appvState === "loading") return;
+    if (APPV.isLoaded() && APPV.current() === APPV.voiceName(wantGender())) { appvState = "ready"; return appvFlush(); }
+    if (!APPV.loaded() && cellular() && !asked) { if (!appvAsked) appvAsk(); return; }   // mobile data: ask first
+    appvState = "loading"; appvProgress = 0; appvBar();
+    APPV.load(wantGender(), p => { appvProgress = p; appvBar(); }).then(() => {
+      appvState = "ready"; appvBar(); fillVoice(); appvFlush();
+      if ((location.hash || "").startsWith("#/stem")) render();
+    }, () => { appvState = "error"; appvBar(); toast(T("tts.error")); });
+  }
+  function appvFlush() { if (appvPending) { const [l, r, cb] = appvPending; appvPending = null; APPV.speak(l, r, cb); } }
+  /** a small bar at the bottom while the voice loads */
+  function appvBar() {
+    let el = document.getElementById("ttsBar");
+    if (appvState !== "loading") { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = "ttsBar"; el.className = "ttsbar"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    const pc = Math.round(appvProgress * 100);
+    el.innerHTML = `<span>🔊 ${Th("tts.loading", { p: pc })}</span><span class="progress"><span style="width:${pc}%"></span></span>`;
+  }
+  /** mobile data: ask once before downloading */
+  function appvAsk() {
+    appvAsked = true;
+    let d = document.getElementById("voiceDlg");
+    if (!d) { d = document.createElement("dialog"); d.id = "voiceDlg"; d.className = "dlg"; document.body.appendChild(d); }
+    d.innerHTML = `<h2>🔊 ${Th("voice.title")}</h2><p>${Th("tts.ask", { mb: APPV.SIZE_MB })}</p><div class="row"><button type="button" class="btn primary" data-appv>⬇️ ${Th("tts.load")}</button><button type="button" class="btn" data-close>${Th("voice.later")}</button></div>`;
+    d.querySelector("[data-appv]").addEventListener("click", () => { try { d.close(); } catch (e) { } appvLoad(true); });
+    d.querySelector("[data-close]").addEventListener("click", () => { try { d.close(); } catch (e) { } });
+    if (d.showModal) { try { d.showModal(); } catch (e) { } }
+  }
+  /* words the app's own voice says wrong, written the way they sound (data/tts-fixes.js) */
+  const FIXES = Object.entries(window.TTS_FIX || {}).map(([w, to]) => [new RegExp("(^|[^\\p{L}])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}])", "giu"), to]);
+  const fixText = t => FIXES.reduce((x, [re, to]) => x.replace(re, (m, pre) => pre + to), t);
+  function appSpeak(list, rate, cb) {
+    const job = [list.map(fixText), rate || S().rate || 0.9, cb || {}];
+    if (APPV.isLoaded() && APPV.current() === APPV.voiceName(wantGender())) { appvPending = null; return APPV.speak(...job); }
+    appvPending = job; appvLoad();
+  }
+  if (APPV) {
+    /* phones allow sound only after a tap */
+    ["pointerdown", "keydown"].forEach(t => document.addEventListener(t, () => APPV.unlock(), { passive: true }));
+    /* needed on this phone? load it already (from the phone, or on wifi from the internet) */
+    setTimeout(() => { if (S().ui && useAppVoice()) appvLoad(); }, 2600);
+  }
+
   function speakAll(list, rate) {
     list = list.map(ttsText).filter(Boolean);
+    if (useAppVoice()) { if (hasTTS) speechSynthesis.cancel(); if (list.length) appSpeak(list, rate); return; }
+    if (APPV) APPV.stop();
     if (!hasTTS) { if (!voiceWarned) { voiceWarned = true; toast(T("toast.nospeech")); } return; }
     /* no Dutch voice in the list, or the phone said it cannot speak Dutch: do not read Dutch with another voice.
        (When the learner answered "no", the app keeps speaking: the home page shows how to install a voice.) */
@@ -549,6 +630,7 @@
       S().ui = b.dataset.ui; save(); applyLang();
       go(first ? "#/" : "#/instellingen");
       if (first) startTour();
+      if (NATIVE) setTimeout(nativeCheck, 800);   // Android app without Google's speech service: say so in the chosen language
     });
   });
 
@@ -1206,6 +1288,7 @@
       </div>
       <div class="card"><h2>🔊 ${Th("set.sound")}</h2>
         <label class="check"><input type="checkbox" id="spk"> ${Th("set.autospeak")}</label>
+        ${APPV ? `<label class="field"><span>${Th("set.vsrc")}</span><select id="vsrc"><option value="auto">${Th("vsrc.auto")}</option><option value="app">${Th("vsrc.app")}</option><option value="device">${Th("vsrc.device")}</option></select></label>` : ""}
         <div class="grid two">
           <label class="field"><span>${Th("set.accent")}</span><select id="accent"><option value="zuid">${Th("accent.south")}</option><option value="noord">${Th("accent.north")}</option></select></label>
           <label class="field"><span>${Th("set.gender")}</span><select id="gender"><option value="f">${Th("gender.f")}</option><option value="m">${Th("gender.m")}</option></select></label>
@@ -1214,6 +1297,7 @@
         <label class="field"><span>${Th("set.rate")}</span><select id="rate"><option value="0.7">${Th("rate.slow")}</option><option value="0.9">${Th("rate.mid")}</option><option value="1">${Th("rate.normal")}</option></select></label>
         <div class="row"><button type="button" class="btn sm" data-vtest>🔊 ${Th("set.test")}</button><a class="btn sm" href="#/stem">🛠️ ${Th("voice.settings")}</a></div>
         <div id="voiceSlot" data-where="set"></div>
+        ${androidWeb() ? `<p class="small" style="margin:10px 0 0">📲 ${Th("app.why")} <a href="${APK}">${Th("app.get")}</a></p><p class="small muted" style="margin:4px 0 0">${Th("app.move", { set: T("set.title"), exp: T("set.export"), imp: T("set.import") })}</p>` : ""}
         ${voiceState() === "ok" ? voiceNotes().map(n => `<p class="small muted" style="margin:8px 0 0">${esc(n)}</p>`).join("") : ""}
       </div>
       <div class="card"><h2>🎨 ${Th("set.theme")}</h2>
@@ -1229,12 +1313,13 @@
     $("tr").value = LANG(s.tr) && s.tr !== "nl" ? s.tr : "auto"; $("dir").value = s.direction; $("mode").value = s.cardMode; $("acc").checked = s.accentStrict;
     $("spk").checked = s.autoSpeak; $("rate").value = String(s.rate); $("theme").value = s.theme; $("accent").value = s.accent === "noord" ? "noord" : "zuid"; $("gender").value = s.gender === "m" ? "m" : "f";
     if ($("voice")) $("voice").value = voices.some(v => v.name === s.voice) ? s.voice : "";
+    if ($("vsrc")) $("vsrc").value = s.voiceSrc || "auto";
     const upd = () => {
       s.tr = $("tr").value; s.newPerDay = Math.max(0, Math.min(200, +$("npd").value || 0)); s.direction = $("dir").value; s.cardMode = $("mode").value;
-      s.accentStrict = $("acc").checked; s.autoSpeak = $("spk").checked; s.rate = +$("rate").value; s.theme = $("theme").value; s.accent = $("accent").value; s.gender = $("gender").value; s.voice = $("voice") ? $("voice").value : "";
+      s.accentStrict = $("acc").checked; s.autoSpeak = $("spk").checked; s.rate = +$("rate").value; s.theme = $("theme").value; s.accent = $("accent").value; s.gender = $("gender").value; s.voice = $("voice") ? $("voice").value : ""; if ($("vsrc")) s.voiceSrc = $("vsrc").value;
       save(); applyTheme(); toast(T("toast.saved")); render();
     };
-    ["tr", "npd", "dir", "mode", "acc", "spk", "rate", "theme", "accent", "gender", "voice"].forEach(id => { if ($(id)) $(id).onchange = upd; });
+    ["tr", "npd", "dir", "mode", "acc", "spk", "rate", "theme", "accent", "gender", "voice", "vsrc"].forEach(id => { if ($(id)) $(id).onchange = upd; });
     $("exp").onclick = () => {
       $("io").value = btoa(unescape(encodeURIComponent(JSON.stringify(P)))); $("io").select();
       try { navigator.clipboard.writeText($("io").value).then(() => toast(T("toast.copied")), () => toast(T("toast.copyself"))); } catch (e) { toast(T("toast.copyself")); }
@@ -1296,13 +1381,19 @@
           : st === "unknown" ? `<p class="muted" style="margin:0">…</p>` : nativeFix()}</div>`
       : `<div class="card ${st === "ok" ? "" : "voicewarn"}"><p style="margin-top:0"><b>${status}</b></p>${st === "none" ? "" : `<p>${Th("voice.ask")}</p>${voiceButtons()}`}
         ${bi.weak ? `<p class="small" style="margin-bottom:0">💡 ${Th("voice.chrome")}</p>` : ""}</div>
+      ${androidWeb() ? `<div class="card">${appOffer()}</div>` : ""}
       ${st === "none" ? "" : `<div class="card"><h2>${Th("voice.device")}</h2>
         <div class="chips">${DEVICES.map(d => `<a class="chip ${d === dev ? "on" : ""}" href="#/stem?d=${d}">${Th("voice.dev." + d)}</a>`).join("")}</div>
         <ol class="vsteps">${steps}</ol>
         <button type="button" class="btn primary" data-vrecheck>🔄 ${Th("voice.recheck")}</button></div>`}`;
+    const own = useAppVoice() ? `<div class="card"><p style="margin-top:0"><b>✓ ${Th("tts.using", { v: appvName() })}</b></p>
+        ${appvState === "loading" ? `<p class="small">${Th("tts.loading", { p: Math.round(appvProgress * 100) })}</p>` : `<div class="row"><button type="button" class="btn" data-vtest>▶ ${Th("voice.play")}</button></div>`}</div>
+      <h2>${Th("vsrc.device")}</h2>` : "";
     $app.innerHTML = `<a class="btn ghost sm" href="#/instellingen" data-back="#/instellingen">‹ ${Th("set.title")}</a>
       <h1>🔊 ${Th("voice.title")}</h1>
+      ${own}
       ${main}
+      ${APPV ? `<p class="small" lang="nl" dir="ltr"><a href="#/stemcheck">🔎 Uitspraak van de app-stem controleren (voor begeleiders)</a></p>` : ""}
       <details class="card vinfo"${st === "ok" ? "" : " open"}><summary><b>${Th("voice.info")}</b></summary>
         <p class="small" dir="ltr">${esc(ni ? `${ni.model} · Android ${ni.android} · ${ni.engine === "google" ? "Google" : (ni.defaultEngine || "?")}` : bi.text)} · ${Th("voice.count", { n: allVoices })}</p>
         <p class="small" style="margin-bottom:6px"><b>${Th("voice.dutch")}</b></p>
@@ -1313,15 +1404,49 @@
   });
 
   /* =====================================================================
+   * For supervisors (in Dutch): listen to the app's own voice word by word and sentence by sentence, tick what it
+   * says wrong, copy the list. The fixes go into data/tts-fixes.js. Not in the menu: #/stemcheck (link on #/stem).
+   * ===================================================================== */
+  const SC_KEY = "nederlandsleren.stemcheck";
+  route(/^\/stemcheck$/, (m, q) => {
+    if (!APPV) { $app.innerHTML = `<div class="empty">Deze browser kan de stem van de app niet afspelen.</div>`; return; }
+    const L = lessonById(q.l != null ? +q.l : NL.lessons[0].id) || NL.lessons[0];
+    let marked = []; try { marked = JSON.parse(get(SC_KEY) || "[]"); } catch (e) { }
+    const row = (text, sentence) => `<li><div class="wrow"><label class="check" style="flex:1;margin:0"><input type="checkbox" data-sc="${esc(text)}" ${marked.includes(text) ? "checked" : ""}> <span lang="nl" dir="ltr" class="${sentence ? "small" : ""}">${esc(text)}</span></label><button type="button" class="btn sm" data-appsay="${esc(text)}" aria-label="▶">▶</button></div></li>`;
+    const items = vocabFor([L.id]);
+    $app.innerHTML = `<a class="btn ghost sm" href="#/stem">‹ ${Th("voice.title")}</a>
+      <h1 lang="nl" dir="ltr">🔎 Uitspraak controleren</h1>
+      <div class="card" lang="nl" dir="ltr"><p style="margin-top:0">Luister naar de stem van de app (${esc(appvName())}). Klinkt een woord of zin fout? Vink het aan. Met <b>Kopieer de lijst</b> kopieer je alles wat aangevinkt is (van alle lessen). Stuur die lijst door: dan wordt de uitspraak verbeterd.</p>
+        <div class="chips">${NL.lessons.map(l => `<a class="chip ${l.id === L.id ? "on" : ""}" href="#/stemcheck?l=${l.id}">${l.id}</a>`).join("")}</div>
+        <div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="scCopy">📋 Kopieer de lijst: ${marked.length}</button><button type="button" class="btn" id="scClear">Lijst leegmaken</button></div>
+        <textarea id="scOut" readonly hidden style="margin-top:8px"></textarea></div>
+      <div class="card" lang="nl" dir="ltr"><h2 style="margin-top:0">${esc(L.level + " · " + lname(L))}</h2><ul class="vlist">${items.map(it => row(it.g) + (it.ex ? row(it.ex.nl, true) : "")).join("")}</ul></div>`;
+    const keep = () => { put(SC_KEY, JSON.stringify(marked)); document.getElementById("scCopy").textContent = "📋 Kopieer de lijst: " + marked.length; };
+    $app.querySelectorAll("[data-sc]").forEach(c => c.onchange = () => {
+      const t = c.getAttribute("data-sc"); marked = marked.filter(x => x !== t); if (c.checked) marked.push(t); keep();
+    });
+    document.getElementById("scCopy").onclick = () => {
+      const out = document.getElementById("scOut"); out.hidden = false; out.value = marked.join("\n"); out.select();
+      try { navigator.clipboard.writeText(out.value).then(() => toast("Gekopieerd ✓"), () => { }); } catch (e) { }
+    };
+    document.getElementById("scClear").onclick = () => { marked = []; keep(); render(); };
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-appsay]"); if (!b || !APPV) return;
+    e.preventDefault(); appSpeak([ttsText(b.getAttribute("data-appsay"))], S().rate);
+  });
+
+  /* =====================================================================
    * The app on the home screen (PWA) and without internet
    * ===================================================================== */
   let installEvt = null;
-  const WEB = /^https?:$/.test(location.protocol) && !window.AndroidTTS;   // the Android app has its files inside: no service worker, no "install"
+  const WEB = /^https?:$/.test(location.protocol);
   const standalone = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } };
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   /** the card "Install the app": on the home page only when it can be installed, in Settings always (with a hint) */
   function fillInstall() {
     const el = document.getElementById("pwaSlot"); if (!el) return;
+    if (NATIVE) { el.innerHTML = ""; return; }   // inside the Android app: it is already an app
     const all = el.dataset.all === "1"; let body = "";
     if (!EMBED && !standalone() && (all || !S().pwaHide)) {
       if (installEvt) body = `<button type="button" class="btn primary" id="pwaBtn">📲 ${Th("pwa.btn")}</button>`;
@@ -1468,6 +1593,6 @@
    * ===================================================================== */
   document.getElementById("langBtn").onclick = () => go("#/taal");
   applyTheme(); applyLang(); render();
-  if (S().ui && !S().tour) startTour();
+  if (S().ui && !S().tour && !/^#\/stem/.test(location.hash)) startTour();   // not on the voice pages (help from a supervisor)
   window.APP = { render, go, lookup, T, P: () => P, speakAll, ttsText, spellText, pickVoice: () => pickVoice() && pickVoice().name, startTour, endTour, tour: () => tour && { i: tour.i, n: TOUR.length, target: !!tourTarget(TOUR[tour.i]) } };
 })();
