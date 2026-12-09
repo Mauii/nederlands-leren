@@ -76,6 +76,13 @@ def main():
             (OUT / "voices" / (name + ext)).write_bytes(src.read_bytes())
     for f in sorted(OUT.rglob("*")):
         if f.is_file(): print(f"  {f.relative_to(ROOT)}  {f.stat().st_size / 1e6:.2f} MB")
+    # the real sizes of the large files, for the progress bar in js/voice.js (the website sends them compressed)
+    big = ["ort-wasm-simd.wasm", "piper_phonemize.data"] + [f"voices/{n}.onnx" for n in VOICES]
+    sizes = ", ".join(f'"{pathlib.Path(f).name}": {(OUT / f).stat().st_size}' for f in big)
+    vj = ROOT / "js" / "voice.js"
+    t = vj.read_bytes().decode("utf-8")
+    t = re.sub(r"const SIZES = \{[^}]*\};", "const SIZES = { " + sizes + " };", t)
+    vj.write_bytes(t.encode("utf-8"))
 
 
 if __name__ == "__main__":

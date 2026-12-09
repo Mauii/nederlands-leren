@@ -18,6 +18,8 @@
   /* Nathalie speaks low for a woman (about 150 Hz; women about 180–220 Hz): on a phone she can sound like a man.
      Her voice is made a bit higher (3 half tones): the audio is made a bit slower and played that much faster. */
   const PITCH = { "nl_BE-nathalie-medium": 1.19 };
+  /* the real sizes of the large files (from tools/build_tts.py), for the progress bar */
+  const SIZES = { "ort-wasm-simd.wasm": 10595041, "piper_phonemize.data": 885735, "nl_BE-nathalie-medium.onnx": 63221984, "nl_BE-rdh-medium.onnx": 63221984 };
   const V = window.NLVoice = { SIZE_MB: 76 };
   let ort = null, session = null, config = null, current = "", loading = null, loadingName = "", pitch = 1;
   let wasmBin = null, dataBin = null, ctx = null, source = null, token = 0;
@@ -33,16 +35,22 @@
     const abs = new URL(url, location.href).href;
     let r = null, c = null;
     if (window.caches) { try { c = await caches.open(CACHE); r = await c.match(abs); } catch (e) { c = null; } }
-    if (!r) {
+    const fresh = !r;
+    if (fresh) {
       r = await fetch(abs);
       if (!r.ok) throw new Error(url + " " + r.status);
-      if (c && r.status === 200) { try { await c.put(abs, r.clone()); } catch (e) { } }
     }
-    if (!onProgress || !r.body || !r.body.getReader) return new Uint8Array(await r.arrayBuffer());
-    const total = +r.headers.get("content-length") || 0, rd = r.body.getReader(), parts = []; let got = 0;
-    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; if (total) onProgress(got / total, weight); }
-    const out = new Uint8Array(got); let o = 0; parts.forEach(p => { out.set(p, o); o += p.length; });
-    onProgress(1, weight);
+    let out;
+    if (!onProgress || !r.body || !r.body.getReader) out = new Uint8Array(await r.arrayBuffer());
+    else {
+      /* the website sends the files compressed: its "content-length" is smaller than what arrives, so use the real size */
+      const total = SIZES[url.split("/").pop()] || +r.headers.get("content-length") || 0, rd = r.body.getReader(), parts = []; let got = 0;
+      for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; if (total) onProgress(Math.min(1, got / total), weight); }
+      out = new Uint8Array(got); let o = 0; parts.forEach(p => { out.set(p, o); o += p.length; });
+      onProgress(1, weight);
+    }
+    /* keep it on the phone (after downloading: storing first would stop the progress bar until all is downloaded) */
+    if (fresh && c && r.status === 200) c.put(abs, new Response(out, { headers: { "Content-Type": r.headers.get("content-type") || "application/octet-stream" } })).catch(() => { });
     return out;
   }
   function script(src) {
@@ -71,7 +79,8 @@
       ort = window.ort;
       const [ortWasm, wasm, data, cfg, model] = await Promise.all([
         file(BASE + "ort-wasm-simd.wasm", prog, "ort"), file(BASE + "piper_phonemize.wasm"), file(BASE + "piper_phonemize.data", prog, "data"),
-        file(BASE + "voices/" + name + ".onnx.json"), file(BASE + "voices/" + name + ".onnx", prog, "voice")]);
+        file(BASE + "voices/" + name + ".onnx.json"), file(BASE + "voices/" + name + ".onnx", prog, "voice"),
+        file(BASE + "ort.wasm.min.js"), file(BASE + "piper_phonemize.js")]);   // the last two: only kept on the phone, for use without internet
       wasmBin = wasm; dataBin = data.buffer;
       config = JSON.parse(new TextDecoder().decode(cfg));
       ort.env.wasm.numThreads = 1;   // no cross-origin isolation on GitHub Pages
