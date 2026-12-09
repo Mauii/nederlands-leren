@@ -605,7 +605,9 @@
     }
     $app.innerHTML = `<div class="empty">404 · <a href="#/">${Th("nav.home")}</a></div>`;
   }
-  window.addEventListener("hashchange", () => { if (!EMBED) render(); });
+  /* a new version of the app arrived while it was open: use it at the next page change (the progress is saved already) */
+  let appUpdated = false;
+  window.addEventListener("hashchange", () => { if (EMBED) return; if (appUpdated) return location.reload(); render(); });
   const go = h => {
     if (EMBED) { const r = h.replace(/^#/, "") || "/"; if (r !== ROUTE) HIST.push(ROUTE); ROUTE = r; render(); }
     else if (location.hash === h) render(); else location.hash = h;
@@ -1470,6 +1472,8 @@
   }
   if (!EMBED && WEB && "serviceWorker" in navigator) {
     try {
+      /* only when an older version was running: on the very first visit the page is new already */
+      if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => { appUpdated = true; });
       navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
         if (S().ui && !get("nederlandsleren.offline")) { put("nederlandsleren.offline", "1"); setTimeout(() => toast(T("pwa.offline")), 1200); }
       }).catch(() => { });
