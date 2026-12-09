@@ -469,3 +469,6 @@ hr.sep { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
 dialog.dlg { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 18px; max-width: min(440px, calc(100vw - 32px)); box-shadow: var(--shadow); }
 dialog.dlg::backdrop { background: rgba(10, 15, 25, .45); }
 dialog.dlg h2 { margin-top: 0; }
+.vsilent { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--warn-soft); border: 1px solid var(--warn); }
+.vinfo summary { cursor: pointer; }
+.vinfo .vlist { margin: 0; }

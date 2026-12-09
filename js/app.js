@@ -186,11 +186,26 @@
   }
   const voiceButtons = () => `<div class="row"><button type="button" class="btn" data-vtest>▶ ${Th("voice.play")}</button><button type="button" class="btn ok" data-vyes>✓ ${Th("voice.yes")}</button><button type="button" class="btn bad" data-vno>✗ ${Th("voice.no")}</button></div>`;
   function fillVoice() { const el = document.getElementById("voiceSlot"); if (el) el.innerHTML = voiceCard(el.dataset.where || "home"); }
-  /** the test sentence: always spoken, also when the app would otherwise not speak (to hear what is wrong) */
-  function speakTest() {
+  /** the test sentence: always spoken, also when the app would otherwise not speak (to hear what is wrong).
+   * The phone does not start speaking within a few seconds? Then it is silent: say what to do (volume, restart). */
+  let silentTimer = null;
+  function speakTest(voiceName) {
     if (!hasTTS) return toast(T("toast.nospeech"));
-    speechSynthesis.cancel(); clearTimeout(speakTimer);
-    speakTimer = setTimeout(() => speechSynthesis.speak(utter(ttsText("Hallo! Welkom. Ik leer Nederlands."))), 150);
+    speechSynthesis.cancel(); clearTimeout(speakTimer); clearTimeout(silentTimer);
+    document.querySelectorAll(".vsilent").forEach(x => x.remove());
+    speakTimer = setTimeout(() => {
+      const u = utter(ttsText("Hallo! Welkom. Ik leer Nederlands.")), one = voiceName && voices.find(x => x.name === voiceName);
+      if (one) { u.voice = one; u.lang = one.lang; u.pitch = 1; }
+      let started = false;
+      u.onstart = () => { started = true; clearTimeout(silentTimer); };
+      silentTimer = setTimeout(() => { if (!started) voiceSilent(); }, 4500);
+      speechSynthesis.speak(u);
+    }, 150);
+  }
+  function voiceSilent() {
+    const html = `<p class="vsilent">🔇 ${Th("voice.silent")}</p>`, at = document.querySelector("[data-vtest]");
+    const box = at && at.closest(".card");
+    if (box) box.insertAdjacentHTML("beforeend", html); else toast(T("voice.silent"));
   }
   /** no Dutch voice: say so (the first time with a window and a button to the steps), and do not read Dutch with another language's voice */
   function voiceProblem() {
@@ -204,11 +219,14 @@
     go("#/stem");
   }
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-vtest], [data-vyes], [data-vno], [data-vrecheck]"); if (!b) return;
+    const b = e.target.closest("[data-vtest], [data-vyes], [data-vno], [data-vrecheck], [data-vtry], [data-vuse]"); if (!b) return;
     if (b.hasAttribute("data-vtest")) speakTest();
+    else if (b.hasAttribute("data-vtry")) speakTest(b.getAttribute("data-vtry"));
+    else if (b.hasAttribute("data-vuse")) { S().voice = b.getAttribute("data-vuse"); delete S().voiceTest; ttsBroken = false; save(); toast(T("voice.used")); render(); }
     else if (b.hasAttribute("data-vyes")) { S().voiceTest = { ok: true, sig: voiceSig(), t: Date.now() }; ttsBroken = false; save(); toast(T("voice.thanks")); render(); }
     else if (b.hasAttribute("data-vno")) { S().voiceTest = { ok: false, sig: voiceSig(), t: Date.now() }; save(); go("#/stem"); }
-    else { if (hasTTS) speechSynthesis.cancel(); ttsBroken = false; location.reload(); }
+    /* check again: forget the old answer, so that the app asks again after the restart */
+    else { if (hasTTS) speechSynthesis.cancel(); delete S().voiceTest; save(); ttsBroken = false; location.reload(); }
   });
   /** what the settings page says about the voice: missing voice, no man/woman voice, no southern voice */
   function voiceNotes() {
@@ -224,8 +242,9 @@
   function speakAll(list, rate) {
     list = list.map(ttsText).filter(Boolean);
     if (!hasTTS) { if (!voiceWarned) { voiceWarned = true; toast(T("toast.nospeech")); } return; }
-    const vs = voiceState();
-    if (vs === "missing" || vs === "bad") { if (list.length) voiceProblem(); return; }
+    /* no Dutch voice in the list, or the phone said it cannot speak Dutch: do not read Dutch with another voice.
+       (When the learner answered "no", the app keeps speaking: the home page shows how to install a voice.) */
+    if (voiceState() === "missing" || ttsBroken) { if (list.length) voiceProblem(); return; }
     const busy = speechSynthesis.speaking || speechSynthesis.pending;
     speechSynthesis.cancel(); clearTimeout(speakTimer);
     if (!list.length) return;
@@ -1230,8 +1249,17 @@
    * ===================================================================== */
   const DEVICES = ["and", "ios", "win", "mac"];
   const myDevice = () => { const ua = navigator.userAgent; return isIOS ? "ios" : /android/i.test(ua) ? "and" : /windows/i.test(ua) ? "win" : /macintosh|mac os x/i.test(ua) ? "mac" : "and"; };
+  /** the browser and system, short ("Chrome 131 · Android 14"): for whoever helps the learner */
+  function browserInfo() {
+    const ua = navigator.userAgent;
+    const B = [[/SamsungBrowser\/(\d+)/, "Samsung Internet"], [/EdgA?\/(\d+)/, "Edge"], [/(?:Firefox|FxiOS)\/(\d+)/, "Firefox"], [/OPR\/(\d+)/, "Opera"],
+      [/CriOS\/(\d+)/, "Chrome"], [/Chrome\/(\d+)/, "Chrome"], [/Version\/(\d+).*Safari/, "Safari"]];
+    const hit = B.find(([re]) => re.test(ua)), name = hit ? hit[1] + " " + ua.match(hit[0])[1] : "?";
+    const os = (ua.match(/Android [\d.]+|iPhone OS [\d_]+|CPU OS [\d_]+|Windows NT [\d.]+|Mac OS X [\d_.]+|CrOS/) || ["?"])[0].replace(/_/g, ".").replace(/^(iPhone |CPU )OS/, "iOS");
+    return { text: name + " · " + os, weak: !!hit && /Samsung|Firefox/.test(hit[1]) && /Android/i.test(ua) };
+  }
   route(/^\/stem$/, (m, q) => {
-    const st = voiceState(), dev = DEVICES.includes(q.d) ? q.d : myDevice(), v = pickVoice();
+    const st = voiceState(), dev = DEVICES.includes(q.d) ? q.d : myDevice(), v = pickVoice(), bi = browserInfo();
     const status = { ok: `✓ ${Th("voice.ok", { v: v ? v.name : "" })}`, missing: `✗ ${Th("voice.missing")}`, unknown: Th("voice.unknown"),
       bad: `✗ ${Th("voice.bad")}`, none: `✗ ${Th("voice.none")}` }[st];
     const li = (k, extra) => `<li><span>${Th(k)}</span>${extra || ""}</li>`;
@@ -1244,11 +1272,19 @@
     }[dev];
     $app.innerHTML = `<a class="btn ghost sm" href="#/instellingen" data-back="#/instellingen">‹ ${Th("set.title")}</a>
       <h1>🔊 ${Th("voice.title")}</h1>
-      <div class="card ${st === "ok" ? "" : "voicewarn"}"><p style="margin-top:0"><b>${status}</b></p>${st === "none" ? "" : `<p>${Th("voice.ask")}</p>${voiceButtons()}`}</div>
+      <div class="card ${st === "ok" ? "" : "voicewarn"}"><p style="margin-top:0"><b>${status}</b></p>${st === "none" ? "" : `<p>${Th("voice.ask")}</p>${voiceButtons()}`}
+        ${bi.weak ? `<p class="small" style="margin-bottom:0">💡 ${Th("voice.chrome")}</p>` : ""}</div>
       ${st === "none" ? "" : `<div class="card"><h2>${Th("voice.device")}</h2>
         <div class="chips">${DEVICES.map(d => `<a class="chip ${d === dev ? "on" : ""}" href="#/stem?d=${d}">${Th("voice.dev." + d)}</a>`).join("")}</div>
         <ol class="vsteps">${steps}</ol>
-        <button type="button" class="btn primary" data-vrecheck>🔄 ${Th("voice.recheck")}</button></div>`}`;
+        <button type="button" class="btn primary" data-vrecheck>🔄 ${Th("voice.recheck")}</button></div>`}
+      <details class="card vinfo"${st === "ok" ? "" : " open"}><summary><b>${Th("voice.info")}</b></summary>
+        <p class="small" dir="ltr">${esc(bi.text)} · ${Th("voice.count", { n: allVoices })}</p>
+        <p class="small" style="margin-bottom:6px"><b>${Th("voice.dutch")}</b></p>
+        ${voices.length ? `<ul class="vlist">${voices.map(x => `<li><div class="wrow"><span class="g" dir="ltr">${esc(x.name)} <span class="pl">${esc(x.lang)}${v && v.name === x.name ? " · ✓" : ""}</span></span>
+          <span class="row" style="gap:6px"><button type="button" class="btn sm" data-vtry="${esc(x.name)}">▶</button><button type="button" class="btn sm" data-vuse="${esc(x.name)}">${Th("voice.use")}</button></span></div></li>`).join("")}</ul>`
+          : `<p class="small muted">— ${Th("voice.nodutch")}</p>`}
+      </details>`;
   });
 
   /* =====================================================================

@@ -474,7 +474,7 @@ voice.and.store=Openen in Play Store
 voice.and.2=Open de Instellingen van je telefoon en zoek naar "tekst-naar-spraak" (of "TTS").
 voice.and.3=Kies bij "Voorkeursengine" de engine van Google. Op een Samsung staat daar vaak "Samsung TTS": kies Google.
 voice.and.4=Tik op het tandwiel ⚙ naast de engine → "Spraakgegevens installeren" → Nederlands (België) of Nederlands (Nederland). Wacht tot de download klaar is.
-voice.and.5=Open deze app in Chrome en tik hieronder op "Opnieuw controleren".
+voice.and.5=Herstart je telefoon (of sluit Chrome helemaal af). Pas daarna ziet Chrome de nieuwe stem. Open dan deze app in Chrome en tik op "Opnieuw controleren".
 voice.ios.1=Open Instellingen → Toegankelijkheid → Gesproken materiaal → Stemmen.
 voice.ios.2=Kies Nederlands en download een stem: Ellen (België) of Xander (Nederland).
 voice.ios.3=Sluit Safari helemaal af. Open de app opnieuw en tik op "Opnieuw controleren".
@@ -489,6 +489,14 @@ voice.dev.and=Android
 voice.dev.ios=iPhone / iPad
 voice.dev.win=Windows
 voice.dev.mac=Mac
+voice.silent=Hoor je niets? Zet het volume hoger. Helpt dat niet: herstart je telefoon (of sluit Chrome helemaal af) en probeer opnieuw. Na een nieuwe stem of engine is dat vaak nodig.
+voice.info=Wat ziet de app op dit toestel?
+voice.count={n} stemmen in totaal
+voice.dutch=Nederlandse stemmen
+voice.use=Gebruik deze
+voice.used=Deze stem wordt nu gebruikt.
+voice.nodutch=geen
+voice.chrome=Tip: open de app in Chrome. In Samsung Internet en Firefox werkt voorlezen vaak niet goed.
 `);
 
   add("en", `
@@ -943,7 +951,7 @@ voice.and.store=Open in Play Store
 voice.and.2=Open your phone's Settings and search for "text-to-speech" (or "TTS").
 voice.and.3=Under "Preferred engine", choose Google's engine. On a Samsung it often says "Samsung TTS": choose Google.
 voice.and.4=Tap the gear ⚙ next to the engine → "Install voice data" → Dutch (Belgium) or Dutch (Netherlands). Wait until the download is finished.
-voice.and.5=Open this app in Chrome and tap "Check again" below.
+voice.and.5=Restart your phone (or close Chrome completely). Only then does Chrome see the new voice. Then open this app in Chrome and tap "Check again".
 voice.ios.1=Open Settings → Accessibility → Spoken Content → Voices.
 voice.ios.2=Choose Dutch and download a voice: Ellen (Belgium) or Xander (Netherlands).
 voice.ios.3=Close Safari completely. Open the app again and tap "Check again".
@@ -958,6 +966,14 @@ voice.dev.and=Android
 voice.dev.ios=iPhone / iPad
 voice.dev.win=Windows
 voice.dev.mac=Mac
+voice.silent=Do you hear nothing? Turn the volume up. If that does not help: restart your phone (or close Chrome completely) and try again. After a new voice or engine this is often needed.
+voice.info=What does the app see on this device?
+voice.count={n} voices in total
+voice.dutch=Dutch voices
+voice.use=Use this one
+voice.used=This voice is used now.
+voice.nodutch=none
+voice.chrome=Tip: open the app in Chrome. In Samsung Internet and Firefox, reading aloud often does not work well.
 `);
 
   add("ar", `
@@ -1412,7 +1428,7 @@ voice.and.store=افتح في Play Store
 voice.and.2=افتح إعدادات الهاتف وابحث عن "تحويل النص إلى كلام" (أو "TTS").
 voice.and.3=عند "المحرك المفضل" اختر محرك Google. في هواتف Samsung يكون هناك غالباً "Samsung TTS": اختر Google.
 voice.and.4=اضغط على الترس ⚙ بجانب المحرك ← "تثبيت البيانات الصوتية" ← الهولندية (بلجيكا) أو الهولندية (هولندا). انتظر حتى ينتهي التنزيل.
-voice.and.5=افتح هذا التطبيق في Chrome واضغط أدناه على "افحص مرة أخرى".
+voice.and.5=أعد تشغيل الهاتف (أو أغلق Chrome تماماً). بعد ذلك فقط يرى Chrome الصوت الجديد. ثم افتح هذا التطبيق في Chrome واضغط على "افحص مرة أخرى".
 voice.ios.1=افتح الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات.
 voice.ios.2=اختر الهولندية ونزّل صوتاً: Ellen (بلجيكا) أو Xander (هولندا).
 voice.ios.3=أغلق Safari تماماً. افتح التطبيق من جديد واضغط على "افحص مرة أخرى".
@@ -1427,6 +1443,14 @@ voice.dev.and=أندرويد
 voice.dev.ios=آيفون / آيباد
 voice.dev.win=Windows
 voice.dev.mac=Mac
+voice.silent=لا تسمع شيئاً؟ ارفع مستوى الصوت. إذا لم ينفع ذلك: أعد تشغيل الهاتف (أو أغلق Chrome تماماً) وحاول مرة أخرى. هذا ضروري غالباً بعد صوت أو محرك جديد.
+voice.info=ماذا يرى التطبيق على هذا الجهاز؟
+voice.count=مجموع الأصوات: {n}
+voice.dutch=الأصوات الهولندية
+voice.use=استخدم هذا الصوت
+voice.used=يُستخدم هذا الصوت الآن.
+voice.nodutch=لا يوجد
+voice.chrome=نصيحة: افتح التطبيق في Chrome. في Samsung Internet وFirefox لا تعمل القراءة بصوت عالٍ جيداً في الغالب.
 `);
 
   add("fa", `
@@ -1881,7 +1905,7 @@ voice.and.store=باز کردن در Play Store
 voice.and.2=تنظیمات گوشی را باز کن و دنبال "تبدیل متن به گفتار" (یا "TTS") بگرد.
 voice.and.3=در "موتور ترجیحی" موتور Google را انتخاب کن. در گوشی‌های Samsung آنجا اغلب "Samsung TTS" است: Google را انتخاب کن.
 voice.and.4=روی چرخ‌دندهٔ ⚙ کنار موتور بزن ← "نصب داده‌های صوتی" ← هلندی (بلژیک) یا هلندی (هلند). صبر کن تا دانلود تمام شود.
-voice.and.5=این برنامه را در Chrome باز کن و پایین روی "دوباره بررسی کن" بزن.
+voice.and.5=گوشی را دوباره راه‌اندازی کن (یا Chrome را کامل ببند). فقط بعد از آن Chrome صدای جدید را می‌بیند. بعد این برنامه را در Chrome باز کن و روی "دوباره بررسی کن" بزن.
 voice.ios.1=تنظیمات ← دسترس‌پذیری ← محتوای گفتاری ← صداها را باز کن.
 voice.ios.2=هلندی را انتخاب کن و یک صدا دانلود کن: Ellen (بلژیک) یا Xander (هلند).
 voice.ios.3=Safari را کامل ببند. برنامه را دوباره باز کن و روی "دوباره بررسی کن" بزن.
@@ -1896,6 +1920,14 @@ voice.dev.and=اندروید
 voice.dev.ios=آیفون / آیپد
 voice.dev.win=Windows
 voice.dev.mac=Mac
+voice.silent=چیزی نمی‌شنوی؟ صدا را بلندتر کن. اگر کمک نکرد: گوشی را دوباره راه‌اندازی کن (یا Chrome را کامل ببند) و دوباره امتحان کن. بعد از صدا یا موتور جدید اغلب این لازم است.
+voice.info=برنامه روی این دستگاه چه می‌بیند؟
+voice.count=تعداد کل صداها: {n}
+voice.dutch=صداهای هلندی
+voice.use=از این استفاده کن
+voice.used=حالا از این صدا استفاده می‌شود.
+voice.nodutch=هیچ
+voice.chrome=نکته: برنامه را در Chrome باز کن. در Samsung Internet و Firefox بلندخوانی اغلب خوب کار نمی‌کند.
 `);
 
   add("kmr", `
@@ -2350,7 +2382,7 @@ voice.and.store=Di Play Store de veke
 voice.and.2=Mîhengên (Settings) telefona xwe veke û li "Text-to-speech" (an "TTS") bigere.
 voice.and.3=Li "Preferred engine" motora Google hilbijêre. Li ser Samsung pir caran "Samsung TTS" heye: Google hilbijêre.
 voice.and.4=Li ser çerxa ⚙ ya li kêleka motorê bitikîne → "Install voice data" → Dutch (Belgium) an Dutch (Netherlands). Li bendê be heta daxistin biqede.
-voice.and.5=Vê sepanê di Chrome de veke û li jêr li ser "Dîsa kontrol bike" bitikîne.
+voice.and.5=Telefona xwe ji nû ve dest pê bike (an Chrome bi tevahî bigire). Tenê piştî wê Chrome dengê nû dibîne. Paşê vê sepanê di Chrome de veke û li ser "Dîsa kontrol bike" bitikîne.
 voice.ios.1=Settings → Accessibility → Spoken Content → Voices veke.
 voice.ios.2=Dutch (Holendî) hilbijêre û dengekî daxe: Ellen (Belçîka) an Xander (Holanda).
 voice.ios.3=Safari bi tevahî bigire. Sepanê dîsa veke û li ser "Dîsa kontrol bike" bitikîne.
@@ -2365,6 +2397,14 @@ voice.dev.and=Android
 voice.dev.ios=iPhone / iPad
 voice.dev.win=Windows
 voice.dev.mac=Mac
+voice.silent=Tu tiştekî nabihîzî? Dengê telefonê bilind bike. Heke ev ne bes be: telefona xwe ji nû ve dest pê bike (an Chrome bi tevahî bigire) û dîsa biceribîne. Piştî deng an motoreke nû ev pir caran pêwîst e.
+voice.info=Sepan li ser vê amûrê çi dibîne?
+voice.count=Hemû deng: {n}
+voice.dutch=Dengên Holendî
+voice.use=Vê bi kar bîne
+voice.used=Niha ev deng tê bikaranîn.
+voice.nodutch=tune
+voice.chrome=Şîret: sepanê di Chrome de veke. Di Samsung Internet û Firefox de xwendina bi deng pir caran baş naxebite.
 `);
 
   add("ckb", `
@@ -2819,7 +2859,7 @@ voice.and.store=لە Play Store بیکەرەوە
 voice.and.2=ڕێکخستنەکانی (Settings) مۆبایلەکەت بکەرەوە و بەدوای "Text-to-speech" (یان "TTS") بگەڕێ.
 voice.and.3=لە "Preferred engine" بزوێنەری Google هەڵبژێرە. لە Samsung زۆرجار "Samsung TTS" هەیە: Google هەڵبژێرە.
 voice.and.4=لە چەرخی ⚙ لای بزوێنەرەکە بدە، پاشان: Install voice data → Dutch (Belgium) یان Dutch (Netherlands). چاوەڕێ بکە تا داگرتنەکە تەواو دەبێت.
-voice.and.5=ئەم ئەپە لە Chrome بکەرەوە و لە خوارەوە لە "دووبارە بپشکنە" بدە.
+voice.and.5=مۆبایلەکەت دووبارە هەڵبکەرەوە (یان Chrome بە تەواوی دابخە). تەنها دوای ئەوە Chrome دەنگە نوێیەکە دەبینێت. پاشان ئەم ئەپە لە Chrome بکەرەوە و لە "دووبارە بپشکنە" بدە.
 voice.ios.1=ئەم ڕێگایە بکەرەوە: Settings → Accessibility → Spoken Content → Voices
 voice.ios.2=Dutch (هۆڵەندی) هەڵبژێرە و دەنگێک دابگرە: Ellen (بەلجیکا) یان Xander (هۆڵەندا).
 voice.ios.3=Safari بە تەواوی دابخە. ئەپەکە دووبارە بکەرەوە و لە "دووبارە بپشکنە" بدە.
@@ -2834,6 +2874,14 @@ voice.dev.and=ئەندرۆید
 voice.dev.ios=ئایفۆن / ئایپاد
 voice.dev.win=Windows
 voice.dev.mac=Mac
+voice.silent=هیچ نابیستیت؟ دەنگی مۆبایلەکە بەرز بکەرەوە. ئەگەر سوودی نەبوو: مۆبایلەکەت دووبارە هەڵبکەرەوە (یان Chrome بە تەواوی دابخە) و دووبارە هەوڵ بدەرەوە. دوای دەنگ یان بزوێنەرێکی نوێ زۆرجار ئەمە پێویستە.
+voice.info=ئەپەکە لەسەر ئەم ئامێرە چی دەبینێت؟
+voice.count=کۆی دەنگەکان: {n}
+voice.dutch=دەنگە هۆڵەندییەکان
+voice.use=ئەمە بەکاربهێنە
+voice.used=ئێستا ئەم دەنگە بەکاردێت.
+voice.nodutch=نییە
+voice.chrome=ئامۆژگاری: ئەپەکە لە Chrome بکەرەوە. لە Samsung Internet و Firefox خوێندنەوەی بە دەنگ زۆرجار باش کار ناکات.
 `);
 
   add("so", `
@@ -3288,7 +3336,7 @@ voice.and.store=Ka fur Play Store
 voice.and.2=Fur Settings-ka telefoonkaaga oo raadi "Text-to-speech" (ama "TTS").
 voice.and.3=Meesha "Preferred engine" dooro engine-ka Google. Samsung-ka badanaa waxaa ku qoran "Samsung TTS": dooro Google.
 voice.and.4=Taabo gear-ka ⚙ ee engine-ka agtiisa → "Install voice data" → Dutch (Belgium) ama Dutch (Netherlands). Sug ilaa soo dejintu dhammaato.
-voice.and.5=App-kan ku fur Chrome oo hoos ka taabo "Mar kale hubi".
+voice.and.5=Dib u shid telefoonkaaga (ama si buuxda u xir Chrome). Kaliya markaas ayuu Chrome arkaa codka cusub. Kadib app-kan ku fur Chrome oo taabo "Mar kale hubi".
 voice.ios.1=Fur Settings → Accessibility → Spoken Content → Voices.
 voice.ios.2=Dooro Dutch (Holandiis) oo soo deji cod: Ellen (Beljiyam) ama Xander (Holland).
 voice.ios.3=Si buuxda u xir Safari. Mar kale fur app-ka oo taabo "Mar kale hubi".
@@ -3303,6 +3351,14 @@ voice.dev.and=Android
 voice.dev.ios=iPhone / iPad
 voice.dev.win=Windows
 voice.dev.mac=Mac
+voice.silent=Waxba ma maqlaysid? Kor u qaad codka. Haddii aysan caawin: dib u shid telefoonkaaga (ama si buuxda u xir Chrome) oo mar kale isku day. Kadib cod ama engine cusub, tan badanaa waa lagama maarmaan.
+voice.info=Maxay app-ku ku arkaysaa qalabkan?
+voice.count=Codadka oo dhan: {n}
+voice.dutch=Codadka Holandiiska
+voice.use=Isticmaal kan
+voice.used=Codkan ayaa hadda la isticmaalayaa.
+voice.nodutch=ma jiro
+voice.chrome=Talo: app-ka ku fur Chrome. Samsung Internet iyo Firefox, akhrinta codka badanaa si fiican uma shaqeyso.
 `);
 
   add("ru", `
@@ -3757,7 +3813,7 @@ voice.and.store=Открыть в Play Store
 voice.and.2=Открой Настройки телефона и найди «Синтез речи» (или «TTS»).
 voice.and.3=В пункте «Предпочитаемая система» выбери систему Google. На Samsung там часто стоит «Samsung TTS»: выбери Google.
 voice.and.4=Нажми на шестерёнку ⚙ рядом с системой → «Установить голосовые данные» → нидерландский (Бельгия) или нидерландский (Нидерланды). Дождись окончания загрузки.
-voice.and.5=Открой это приложение в Chrome и нажми внизу «Проверить снова».
+voice.and.5=Перезапусти телефон (или полностью закрой Chrome). Только после этого Chrome увидит новый голос. Потом открой это приложение в Chrome и нажми «Проверить снова».
 voice.ios.1=Открой Настройки → Универсальный доступ → Устный контент → Голоса.
 voice.ios.2=Выбери нидерландский и загрузи голос: Ellen (Бельгия) или Xander (Нидерланды).
 voice.ios.3=Полностью закрой Safari. Снова открой приложение и нажми «Проверить снова».
@@ -3772,6 +3828,14 @@ voice.dev.and=Android
 voice.dev.ios=iPhone / iPad
 voice.dev.win=Windows
 voice.dev.mac=Mac
+voice.silent=Ничего не слышно? Прибавь громкость. Если не помогло: перезапусти телефон (или полностью закрой Chrome) и попробуй снова. После нового голоса или новой системы это часто нужно.
+voice.info=Что приложение видит на этом устройстве?
+voice.count=Всего голосов: {n}
+voice.dutch=Нидерландские голоса
+voice.use=Использовать
+voice.used=Теперь используется этот голос.
+voice.nodutch=нет
+voice.chrome=Совет: открой приложение в Chrome. В Samsung Internet и Firefox чтение вслух часто работает плохо.
 `);
 
   add("uk", `
@@ -4226,7 +4290,7 @@ voice.and.store=Відкрити в Play Store
 voice.and.2=Відкрий Налаштування телефона і знайди «Синтез мовлення» (або «TTS»).
 voice.and.3=У пункті «Пріоритетна система» вибери систему Google. На Samsung там часто стоїть «Samsung TTS»: вибери Google.
 voice.and.4=Натисни на шестерню ⚙ поруч із системою → «Установити голосові дані» → нідерландська (Бельгія) або нідерландська (Нідерланди). Дочекайся кінця завантаження.
-voice.and.5=Відкрий цей застосунок у Chrome і натисни внизу «Перевірити знову».
+voice.and.5=Перезапусти телефон (або повністю закрий Chrome). Лише після цього Chrome побачить новий голос. Потім відкрий цей застосунок у Chrome і натисни «Перевірити знову».
 voice.ios.1=Відкрий Параметри → Доступність → Озвучений вміст → Голоси.
 voice.ios.2=Вибери нідерландську і завантаж голос: Ellen (Бельгія) або Xander (Нідерланди).
 voice.ios.3=Повністю закрий Safari. Знову відкрий застосунок і натисни «Перевірити знову».
@@ -4241,6 +4305,14 @@ voice.dev.and=Android
 voice.dev.ios=iPhone / iPad
 voice.dev.win=Windows
 voice.dev.mac=Mac
+voice.silent=Нічого не чути? Збільш гучність. Якщо не допомогло: перезапусти телефон (або повністю закрий Chrome) і спробуй знову. Після нового голосу або нової системи це часто потрібно.
+voice.info=Що застосунок бачить на цьому пристрої?
+voice.count=Усього голосів: {n}
+voice.dutch=Нідерландські голоси
+voice.use=Використати
+voice.used=Тепер використовується цей голос.
+voice.nodutch=немає
+voice.chrome=Порада: відкрий застосунок у Chrome. У Samsung Internet і Firefox читання вголос часто працює погано.
 `);
 
   add("hy", `
@@ -4695,7 +4767,7 @@ voice.and.store=Բացել Play Store-ում
 voice.and.2=Բացիր հեռախոսի կարգավորումները (Settings) և որոնիր «Text-to-speech» (կամ «TTS»)։
 voice.and.3=«Preferred engine»-ում ընտրիր Google-ի շարժիչը։ Samsung-ում այնտեղ հաճախ գրված է «Samsung TTS»․ ընտրիր Google։
 voice.and.4=Սեղմիր շարժիչի կողքի ⚙ ատամնանիվը → «Install voice data» → Dutch (Belgium) կամ Dutch (Netherlands)։ Սպասիր, մինչև ներբեռնումն ավարտվի։
-voice.and.5=Բացիր այս հավելվածը Chrome-ում և ներքևում սեղմիր «Կրկին ստուգել»։
+voice.and.5=Վերագործարկիր հեռախոսը (կամ ամբողջությամբ փակիր Chrome-ը)։ Միայն դրանից հետո Chrome-ը կտեսնի նոր ձայնը։ Հետո բացիր այս հավելվածը Chrome-ում և սեղմիր «Կրկին ստուգել»։
 voice.ios.1=Բացիր Settings → Accessibility → Spoken Content → Voices։
 voice.ios.2=Ընտրիր Dutch (հոլանդերեն) և ներբեռնիր ձայն՝ Ellen (Բելգիա) կամ Xander (Նիդեռլանդներ)։
 voice.ios.3=Ամբողջությամբ փակիր Safari-ն։ Նորից բացիր հավելվածը և սեղմիր «Կրկին ստուգել»։
@@ -4710,6 +4782,14 @@ voice.dev.and=Android
 voice.dev.ios=iPhone / iPad
 voice.dev.win=Windows
 voice.dev.mac=Mac
+voice.silent=Ոչինչ չե՞ս լսում։ Բարձրացրու ձայնը։ Եթե չօգնեց՝ վերագործարկիր հեռախոսը (կամ ամբողջությամբ փակիր Chrome-ը) և նորից փորձիր։ Նոր ձայնից կամ շարժիչից հետո դա հաճախ անհրաժեշտ է։
+voice.info=Ի՞նչ է տեսնում հավելվածը այս սարքում։
+voice.count=Ընդամենը ձայներ՝ {n}
+voice.dutch=Հոլանդերեն ձայներ
+voice.use=Օգտագործել սա
+voice.used=Այժմ օգտագործվում է այս ձայնը։
+voice.nodutch=չկա
+voice.chrome=Խորհուրդ՝ բացիր հավելվածը Chrome-ում։ Samsung Internet-ում և Firefox-ում բարձրաձայն կարդալը հաճախ լավ չի աշխատում։
 `);
   add("tr", `
 nav.home=Ana sayfa
@@ -5163,7 +5243,7 @@ voice.and.store=Play Store'da aç
 voice.and.2=Telefonunun Ayarlar'ını aç ve "Metin okuma" (ya da "TTS") ara.
 voice.and.3="Tercih edilen motor" bölümünde Google motorunu seç. Samsung'da orada genellikle "Samsung TTS" yazar: Google'ı seç.
 voice.and.4=Motorun yanındaki ⚙ dişli simgesine dokun → "Ses verilerini yükle" → Felemenkçe (Belçika) ya da Felemenkçe (Hollanda). İndirme bitene kadar bekle.
-voice.and.5=Bu uygulamayı Chrome'da aç ve aşağıda "Tekrar kontrol et" düğmesine dokun.
+voice.and.5=Telefonunu yeniden başlat (ya da Chrome'u tamamen kapat). Chrome yeni sesi ancak bundan sonra görür. Sonra bu uygulamayı Chrome'da aç ve "Tekrar kontrol et" düğmesine dokun.
 voice.ios.1=Ayarlar → Erişilebilirlik → Seslendirilen İçerik → Sesler'i aç.
 voice.ios.2=Felemenkçeyi seç ve bir ses indir: Ellen (Belçika) ya da Xander (Hollanda).
 voice.ios.3=Safari'yi tamamen kapat. Uygulamayı yeniden aç ve "Tekrar kontrol et" düğmesine dokun.
@@ -5178,5 +5258,13 @@ voice.dev.and=Android
 voice.dev.ios=iPhone / iPad
 voice.dev.win=Windows
 voice.dev.mac=Mac
+voice.silent=Hiçbir şey duymuyor musun? Sesi aç. İşe yaramazsa: telefonunu yeniden başlat (ya da Chrome'u tamamen kapat) ve tekrar dene. Yeni bir ses veya motordan sonra bu çoğu zaman gerekir.
+voice.info=Uygulama bu cihazda ne görüyor?
+voice.count=Toplam ses: {n}
+voice.dutch=Hollandaca sesler
+voice.use=Bunu kullan
+voice.used=Artık bu ses kullanılıyor.
+voice.nodutch=yok
+voice.chrome=İpucu: uygulamayı Chrome'da aç. Samsung Internet ve Firefox'ta sesli okuma çoğu zaman iyi çalışmaz.
 `);
 })();
