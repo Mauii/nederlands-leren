@@ -23,8 +23,8 @@ import android.view.WindowInsetsController;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -34,21 +34,16 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Set;
 
 /**
  * Nederlands leren as an Android app.
  *
- * The web app is bundled in the APK (assets/www) and shown in a WebView at https://appassets.androidplatform.net/,
- * so it works without internet. Reading aloud does NOT use the phone's default speech engine (on Samsung phones
+ * The web app is loaded from its website, like the browser version: it updates by itself and its service worker keeps
+ * it on the phone for use without internet. Reading aloud does NOT use the phone's default speech engine (on Samsung phones
  * that is often Samsung TTS, which has no Dutch): the app asks Google's speech engine directly. The web app talks
  * to it through window.AndroidTTS (see js/native.js).
  *
@@ -56,8 +51,14 @@ import java.util.Set;
  * only without internet, download the Dutch voice (one tap). Android does not let any app do these by itself.
  */
 public class MainActivity extends Activity {
-    static final String HOST = "appassets.androidplatform.net";
-    static final String START = "https://" + HOST + "/index.html";
+    static final String SITE_HOST = "mauii.github.io", SITE_PATH = "/nederlands-leren/";
+    static final String START = "https://" + SITE_HOST + SITE_PATH;
+    /* shown only when the app is opened for the very first time without internet (later the service worker has the app) */
+    static final String OFFLINE = "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+        + "<body style='margin:0;font:18px/1.5 sans-serif;background:#f5f7fb;color:#141b2d;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center'>"
+        + "<div style='padding:24px'><div style='font-size:72px'>📶</div>"
+        + "<p>Geen internet · No internet · لا يوجد إنترنت · اینترنت نیست · Înternet tune · ئینتەرنێت نییە · Internet ma jiro · Нет интернета · Немає інтернету · Ինտերնետ չկա · İnternet yok</p>"
+        + "<a href='" + START + "' style='display:inline-block;margin-top:12px;padding:16px 32px;border-radius:14px;background:#21468b;color:#fff;font-size:40px;text-decoration:none'>🔄</a></div>";
     static final String GOOGLE_TTS = "com.google.android.tts";
     static final int REQ_PERMS = 7;
     static final int BRAND = 0xFF21468B, PAPER = 0xFFF5F7FB;
@@ -96,16 +97,17 @@ public class MainActivity extends Activity {
         s.setUserAgentString(s.getUserAgentString() + " NederlandsLerenApp/1");
         web.addJavascriptInterface(new Bridge(), "AndroidTTS");
         web.setWebViewClient(new WebViewClient() {
-            @Override
-            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
-                return asset(req.getUrl());
-            }
+            /* only the app's own pages open inside the app (they may use window.AndroidTTS); everything else opens outside */
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 Uri u = req.getUrl();
-                if (HOST.equals(u.getHost())) return false;
+                if (ours(u)) return false;
                 openExternal(u);
                 return true;
+            }
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
+                if (req.isForMainFrame()) view.loadDataWithBaseURL(null, OFFLINE, "text/html", "utf-8", null);
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -143,38 +145,8 @@ public class MainActivity extends Activity {
         if (p.height != h) { p.height = h; v.setLayoutParams(p); }
     }
 
-    /* ---------- the web app, from the APK ---------- */
-    WebResourceResponse asset(Uri u) {
-        if (!HOST.equals(u.getHost())) return null;
-        String p = u.getPath();
-        if (p == null || p.isEmpty() || p.equals("/")) p = "/index.html";
-        Map<String, String> h = new HashMap<>();
-        h.put("Cache-Control", "no-cache");
-        h.put("Access-Control-Allow-Origin", "*");
-        try {
-            InputStream in = getAssets().open("www" + p);
-            String mime = mime(p);
-            boolean text = mime.startsWith("text/") || mime.contains("javascript") || mime.contains("json") || mime.contains("svg");
-            return new WebResourceResponse(mime, text ? "utf-8" : null, 200, "OK", h, in);
-        } catch (IOException e) {
-            return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h, new ByteArrayInputStream(new byte[0]));
-        }
-    }
-    static String mime(String p) {
-        String x = p.substring(p.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
-        switch (x) {
-            case "html": return "text/html";
-            case "js": return "text/javascript";
-            case "css": return "text/css";
-            case "json": return "application/json";
-            case "webmanifest": return "application/manifest+json";
-            case "svg": return "image/svg+xml";
-            case "png": return "image/png";
-            case "gz": return "application/gzip";
-            case "wasm": return "application/wasm";
-            case "md": case "txt": return "text/plain";
-            default: return "application/octet-stream";
-        }
+    static boolean ours(Uri u) {
+        return "https".equals(u.getScheme()) && SITE_HOST.equals(u.getHost()) && u.getPath() != null && (u.getPath() + "/").startsWith(SITE_PATH);
     }
 
     /* ---------- reading aloud with Google's speech engine ---------- */

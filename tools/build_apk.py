@@ -3,7 +3,8 @@
     python tools/build_apk.py            test build (debuggable: the WebView can be inspected from a computer)
     python tools/build_apk.py --release  build to share
 
-The web app (index.html, css, js, data, icons, vendor) is copied into the APK, so the app also works without internet.
+The app loads the web app from its website (https://mauii.github.io/nederlands-leren/), so the APK is small and the
+lessons update by themselves; the website's service worker keeps them on the phone for use without internet.
 The signing key is kept OUTSIDE this repository (../Android-sleutel): keep a copy of that folder. Without the same key,
 a new version cannot be installed over an older one.
 """
@@ -17,9 +18,8 @@ JDK = pathlib.Path(os.environ.get("JAVA_HOME") or r"C:\Program Files\Android\And
 SRC = ROOT / "android"
 OUT = SRC / "build"
 KEYDIR = ROOT.parent / "Android-sleutel"
-WEB = ["index.html", "manifest.webmanifest", "icon.svg", "css", "js", "data", "icons", "vendor"]
 RELEASE = "--release" in sys.argv
-VERSION_NAME = "0.1" + ("" if RELEASE else "-test")
+VERSION_NAME = "1.0" + ("" if RELEASE else "-test")
 VERSION_CODE = int(datetime.datetime.now().strftime("%y%m%d%H"))   # always higher than the build before
 
 
@@ -49,20 +49,15 @@ def main():
     for p in (BT, ANDROID_JAR, JDK / "bin" / "javac.exe"):
         if not p.exists(): sys.exit(f"Not found: {p}")
     if OUT.exists(): shutil.rmtree(OUT)
-    (OUT / "assets" / "www").mkdir(parents=True)
-    # 1. the web app
-    for name in WEB:
-        s, d = ROOT / name, OUT / "assets" / "www" / name
-        if s.is_dir(): shutil.copytree(s, d, ignore=shutil.ignore_patterns("README.md"))
-        else: shutil.copy2(s, d)
-    # 2. resources and manifest
+    OUT.mkdir(parents=True)
+    # 1. resources and manifest
     run(BT / "aapt2.exe", "compile", "--dir", SRC / "res", "-o", OUT / "res.zip")
     link = [BT / "aapt2.exe", "link", "-o", OUT / "unsigned.apk", "-I", ANDROID_JAR, "--manifest", SRC / "AndroidManifest.xml",
-            "-A", OUT / "assets", "--min-sdk-version", "24", "--target-sdk-version", "35",
+            "--min-sdk-version", "24", "--target-sdk-version", "35",
             "--version-code", str(VERSION_CODE), "--version-name", VERSION_NAME, "--auto-add-overlay", OUT / "res.zip"]
     if not RELEASE: link.insert(2, "--debug-mode")
     run(*link)
-    # 3. Java → classes → dex
+    # 2. Java → classes → dex
     java = sorted(str(p) for p in (SRC / "src").rglob("*.java"))
     run(JDK / "bin" / "javac.exe", "--release", "17", "-encoding", "UTF-8", "-Xlint:-options", "-classpath", ANDROID_JAR, "-d", OUT / "classes", *java)
     classes = sorted(str(p) for p in (OUT / "classes").rglob("*.class"))
@@ -71,7 +66,7 @@ def main():
         "--min-api", "24", "--lib", ANDROID_JAR, "--output", OUT / "dex", *classes)
     with zipfile.ZipFile(OUT / "unsigned.apk", "a", zipfile.ZIP_DEFLATED) as z:
         z.write(OUT / "dex" / "classes.dex", "classes.dex")
-    # 4. align and sign
+    # 3. align and sign
     run(BT / "zipalign.exe", "-p", "-f", "4", OUT / "unsigned.apk", OUT / "aligned.apk")
     ks, pw = key()
     name = "nederlands-leren" + ("" if RELEASE else "-test") + ".apk"
